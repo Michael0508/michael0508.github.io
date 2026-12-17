@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#9dd9f4">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ep-fancy-sound-bijrk6zs.apirest.c-5.ap-southeast-1.aws.neon.tech https://ep-fancy-sound-bijrk6zs.neonauth.c-5.ap-southeast-1.aws.neon.tech; img-src 'self' data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>星芽数学岛 · 一年级数学大冒险</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffcb35' stroke='%23b36b17' stroke-width='5' stroke-linejoin='round' d='m50 6 13 28 31 4-23 22 6 32-27-15-28 15 7-32L6 38l31-4Z'/%3E%3C/svg%3E">
   <style>:root{--beach:url("./art/beach.webp");
@@ -70,6 +70,8 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 .star-count{font:900 clamp(21px,1.79 * var(--u),38px)/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;height:2.2em;min-height:43px;gap:.2em;padding:0 .8em 0 .34em;min-width:4.03em}
 .star-count .sprite{font-size:1.72em;transform:rotate(-9deg)}
 .map-wrap,.map-world,.map-header,.map-bottom,.glints{position:absolute;inset:0}
+.map-wrap.spring{background:radial-gradient(ellipse at 27% 82%,#f5ebad,transparent 45%),linear-gradient(160deg,#b7edff 8%,#afe5b2 64%,#7bc998)}
+.map-wrap.sea{background:radial-gradient(ellipse at 71% 88%,#fff1bb,transparent 48%),linear-gradient(170deg,#bef6ff,#6bcce4 86%)}
 .map-world{background:center/100% 100% no-repeat;isolation:isolate}
 .spring .map-world{background-image:var(--spring)}
 .sea .map-world{background-image:var(--sea)}
@@ -77,6 +79,7 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 .map-header,.map-bottom{inset:clamp(12px,2.8dvh,46px) var(--edge) auto;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;z-index:6}
 .map-header>*,.map-bottom>*{pointer-events:auto}
 .logo{width:clamp(175px,22.8 * var(--u),490px);aspect-ratio:3;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 .3em 0 #8c4e36a1) drop-shadow(0 .3em .5em #30341233);rotate:-4deg;transform-origin:40% 45%;margin-top:-.22em;margin-left:-.4em;pointer-events:none}
+.logo span{position:absolute;right:3%;top:82%;transform:rotate(4deg);border:2px solid white;background:linear-gradient(#36aa95,#117e6d);font-weight:900;font-size:clamp(12px,1.24vw,25px);color:white;letter-spacing:.08em;padding:.13em .52em;border-radius:1.1em;box-shadow:0 2px #176552}
 .map-header>.tools{margin-top:.25em}
 .book-switch{position:absolute;left:50%;transform:translateX(-50%);height:3em;padding:.14em;font-size:clamp(17px,1.52 * var(--u),32px);gap:.07em}
 .book-tab{border-radius:5em;padding:0 .84em;height:100%;gap:.18em;color:#8e6645;letter-spacing:.02em;min-width:5.2em}
@@ -1043,6 +1046,55 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .art-key{font-size:.9em;min-height:39px}
  .art-key .ico{width:1em}
 }
+
+/* 家长设置沿用岛上的奶油纸卡和大按钮。 */
+.sync-controls,.cloud-actions,.cloud-buttons,.cloud-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.86em .72em}
+.sync-controls{margin-top:1em}
+.sync-controls .pill,.cloud-sheet .pill{height:2.85em;min-height:43px;font-size:.96em;gap:.34em;padding:.2em .5em;white-space:nowrap}
+.sync-btn{background:linear-gradient(#edfaff,#c3edff);color:#185477;border-color:white;box-shadow:0 .21em #6da8bc,0 .3em .5em #52411e26}
+.settings .sync-state,.cloud-count .sync-state{font-size:1em;font-weight:750}
+.sync-state{color:#795d42}
+.sync-state[data-sync-status=ready]{color:#087152}
+.sync-state[data-sync-status=failed],.sync-state[data-sync-status=offline],.sync-state[data-sync-status=pending]{color:#a64813}
+[data-cmd=settings]:is([data-sync=failed],[data-sync=offline],[data-sync=pending])::after{content:"";position:absolute;right:-.08em;top:-.06em;background:#ff8836;border:.12em solid white;width:.56em;aspect-ratio:1;border-radius:100%}
+.cloud-sheet{width:min(30em,96vw);text-align:center;overscroll-behavior:contain;gap:.86em;padding-bottom:1.25em}
+.cloud-sheet>*{flex-shrink:0}
+.cloud-sheet h2{margin-inline:1.1em;font-size:1.46em;color:var(--ink)}
+.cloud-hero{display:flex;align-items:center;justify-content:center;gap:.66em;padding:.75em .45em;border-radius:1.1em;background:#dcf6ff;color:#255b70}
+.cloud-hero .ico,.sync-spin .ico{width:2.7em;height:2.7em;color:#247e9c}
+.cloud-stack{display:grid;gap:.9em}
+.cloud-note,.cloud-message{font-weight:600;color:#765038;font-size:max(.9em,15px)}
+.cloud-message{color:#8a4918}
+.cloud-message:empty{display:none}
+.cloud-count{font-size:.89em;margin-top:.35em}
+.cloud-count div{display:grid;align-content:center;gap:.5em;border-radius:.96em;background:#ffedc9;padding:1.1em .2em}
+.cloud-count div+div{background:#dbf5ed}
+.cloud-count b{display:block;font-size:1.04em;color:#13735c}
+.cloud-sheet .sync-code,#cloud-code{font:800 clamp(21px,5.45vw,34px)/1.4 ui-rounded,system-ui,sans-serif;letter-spacing:.075em;border-radius:.62em;padding:.4em .18em;border:2px solid #8bcebc;background:#f5fffb;color:#18564b;outline-color:#148164;text-align:center;user-select:text;-webkit-user-select:text;max-width:100%;width:100%;font-variant-numeric:tabular-nums}
+#cloud-code{font-size:clamp(19px,5vw,25px)}
+.cloud-sheet .recovery-code{font-family:ui-monospace,monospace;font-size:clamp(18px,4.6vw,24px);line-height:1.6;padding:.6em;word-spacing:.3em;letter-spacing:.04em}
+.code-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.code-key{font-size:1.16em;line-height:1;border:2px solid #ffe6b5;min-height:42px;height:clamp(42px,6dvh,58px);border-radius:.7em;background:#fff;box-shadow:0 3px #e0b573;color:#60391f}
+.code-key:is(:nth-child(10),:last-child){font-size:.94em;color:#91502a;background:#fff0cb}
+.code-key:hover{background:#fff4b7}
+@media(max-width:520px),(max-height:555px){
+  .cloud-sheet{padding:1.05em .85em;gap:.76em}
+  .cloud-count{font-size:14px;gap:.48em}
+  .sync-controls,.cloud-actions,.cloud-buttons{column-gap:.46em}
+  .sync-controls .pill,.cloud-sheet .pill{font-size:clamp(14px,3.65vw,16px);padding-inline:.24em}
+}
+@media(max-width:375px){
+  .sync-controls .ico,.cloud-actions .ico{display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .cloud-sheet{font-size:15px;width:min(46em,93vw);max-height:92dvh;gap:.5em;padding:.88em 1.3em 1.12em}
+  .cloud-sheet .ico{max-height:1.8em}
+  .cloud-hero,.cloud-count div{padding:.23em}
+  .code-keys{grid-template-columns:repeat(6,1fr);gap:.51em}
+  .code-key{height:36px;min-height:36px}
+  .settings:has(.sync-controls) .toggles{grid-template-columns:1fr 1fr;gap:0 1em;margin:.2em 0 .5em}
+  .settings:has(.sync-controls){width:min(36em,92vw)}
+}
 </style>
 </head>
 <body>
@@ -1053,6 +1105,31 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 <noscript>请在浏览器里打开游戏，并允许此页面运行 JavaScript。</noscript>
 <script>
 (()=>{'use strict';
+const syncURL="https://ep-fancy-sound-bijrk6zs.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1/rpc/sprout_sync",authURL="https://ep-fancy-sound-bijrk6zs.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth/token/anonymous";
+// 只在网页版使用。插图下载期间先显示可点数的图标，失败时保留它们。
+(()=>{
+  const root=document.documentElement;
+  const icons={
+    treasures:['🍓','⭐','🍎','🥕','🐚','🌰','🌻','🍪','🍰','🐟','🌼','🍄','🧺','📖','🏡','🎡'],
+    friends:['🐱','🐶','🐿️','🐻','🐼','🦌','🐥','🐧','🦭','🐳','🐢','🐙','🦦','🐷','🦄','🦊'],
+    bunny:['🐰','🐰','🐰','🐰']
+  };
+  function standIn(name){
+    const tiles=icons[name];
+    if(!tiles)return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120"><text x="180" y="79" text-anchor="middle" fill="#ffe683" stroke="#8a452a" stroke-width="10" paint-order="stroke" font-weight="900" font-size="62">星芽数学岛</text></svg>';
+    const n=Math.sqrt(tiles.length);
+    const body=tiles.map((s,i)=>'<text x="'+(i%n*100+50)+'" y="'+(Math.floor(i/n)*100+77)+'">'+s+'</text>').join('');
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+n*100+'" height="'+n*100+'"><g text-anchor="middle" font-size="76" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">'+body+'</g></svg>';
+  }
+  for(const name of ['treasures','bunny','logo','friends']){
+    root.style.setProperty('--'+name,'url("data:image/svg+xml,'+encodeURIComponent(standIn(name))+'")');
+    const image=new Image();
+    image.fetchPriority=name==='friends'?'low':'auto';
+    image.onload=()=>root.style.removeProperty('--'+name);
+    image.src='./art/'+name+'.webp';
+  }
+})();
+
 /* 每个地点有一个朋友。每个任务按顺序放三个短挑战，可随时离开、接着玩。 */
 const friends = ['小猫莓莓','小狗布丁','松鼠果果','小熊可可','熊猫团团','小鹿桃桃','小鸡金宝','企鹅阿蓝','海豹船长','小鲸泡泡','海龟豆豆','章鱼博士','海獭圆圆','小猪糖糖','独角兽星星','小狐狸栗子'];
 const items = ['草莓','星星','苹果','胡萝卜','贝壳','松果','向日葵','饼干','蛋糕','小鱼','黄花','蘑菇','篮子','图鉴','小屋','摩天轮'];
@@ -1850,6 +1927,7 @@ function hintText(q,s){
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(box,body,cls='')=>`<svg aria-hidden="true" viewBox="${box}" class="${cls}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const symbols={
+  cloud:'<path d="M9 25a7 7 0 0 1-1-14 9 9 0 0 1 17 2 6 6 0 0 1-1 12H9Z" fill="#a6e6fc" stroke-width="2.3"/><path d="m11 17 3.5 3.5 6-6.5" stroke-width="2.8"/>',
   back:'<path d="M13 6 6 13l7 7M7 13h12c6 0 8 5 8 10"/>',
   close:'<path d="m8 8 16 16M8 24 24 8"/>',
   arrow:'<path d="m12 6 10 10-10 10"/>',
@@ -2456,6 +2534,485 @@ function artAction(name,arg,e,el){
   save();refreshArt(msg);
 }
 
+/* 云存档只接受已知的一年级关卡数据。画作、声音和动画设置各台设备独立保留。 */
+const cloudData=(()=>{
+  const knownSteps=new Set(levels.flatMap(l=>l.steps));
+  const alphabet='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<100000000;
+  const check=ok=>{if(!ok)throw Error('damaged')};
+  function snapshot(p){
+    check(p&&(p.book===0||p.book===1)&&valid(p.seed)&&Array.isArray(p.last)&&p.again&&p.progress&&p.plots);
+    const last=books.slice(0,2).map((cs,i)=>cs.some(c=>c.levels.some(l=>l.id===p.last[i]))?p.last[i]:'');
+    const progress={},again={},plots={};
+    for(const l of levels){
+      const q=p.progress[l.id];if(!q)continue;
+      const {best,step,times,independent,seen}=q,n=l.steps.length;
+      check([best,step,times,independent,seen].every(valid)&&step<n&&best<=n&&independent<=seen);
+      check(seen===times*n+step&&best===Math.min(n,seen));
+      progress[l.id]={best,step,times,independent,seen};
+    }
+    for(const code of knownSteps)if(p.again[code]===true)again[code]=true;
+    for(let i=0;i<21;i++){
+      const item=p.plots[i];
+      if(item==='bunny'||course.some(c=>item==='p'+c.id)||plants.some(n=>item==='i'+n))plots[i]=item;
+    }
+    const resume=levels.some(l=>l.id===p.resume)?p.resume:'';
+    return {book:p.book,seed:p.seed,last,resume,progress,again,plots};
+  }
+  const completed=p=>levels.filter(l=>p.progress[l.id]?.best===l.steps.length).length;
+  // 三方合并。只推进同一关的最高完成位置，两台电脑做同一道题不会重复计星。
+  function merge(base,local,remote){
+    const choose=(before,here,there)=>base&&!equal(here,before)?here:there;
+    const out=snapshot(remote);
+    for(const l of levels){
+      const a=local.progress[l.id],b=out.progress[l.id];
+      if(!a)continue;
+      if(!b||a.seen>b.seen)out.progress[l.id]={...a};
+      if(b)out.progress[l.id].independent=Math.max(a.independent,b.independent);
+    }
+    for(const code of knownSteps){
+      const weak=base?choose(base.again[code],local.again[code],remote.again[code]):local.again[code]||remote.again[code];
+      if(weak)out.again[code]=true;else delete out.again[code];
+    }
+    // 在新设备上首次合并时以云端的上次位置为准。两边独有的花园装饰都保留。
+    out.book=choose(base?.book,local.book,remote.book);
+    out.resume=choose(base?.resume,local.resume,remote.resume);
+    out.last=out.last.map((id,i)=>choose(base?.last[i],local.last[i],id)||local.last[i]);
+    const moved=new Set();
+    out.plots={};
+    for(let i=0;i<21;i++){
+      const a=local.plots[i],b=remote.plots[i];
+      const item=base?choose(base.plots[i],a,b):b||a;
+      if(!item)continue;
+      if(base?a&&a!==base.plots[i]:b)moved.add(String(i));
+      out.plots[i]=item;
+    }
+    const pets=new Set();
+    for(const i of Object.keys(out.plots).sort((a,b)=>Number(moved.has(b))-Number(moved.has(a)))){
+      const item=out.plots[i];if(item[0]==='i')continue;
+      if(pets.has(item))delete out.plots[i];else pets.add(item);
+    }
+    return snapshot(out);
+  }
+  function randomCode(pair=false){
+    if(!pair)return Array.from(crypto.getRandomValues(new Uint8Array(28)),b=>alphabet[b&31]).join('');
+    let digits='';
+    while(digits.length<12){
+      for(const byte of crypto.getRandomValues(new Uint8Array(16)))if(byte<250)digits+=byte%10;
+    }
+    return digits.slice(0,12);
+  }
+  const normalize=text=>text.normalize('NFKC').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  const validCode=s=>s?.length===28&&[...s].every(c=>alphabet.includes(c));
+  const format=s=>s.match(/.{1,4}/g).join(' ');
+  const encode=s=>new TextEncoder().encode(s);
+  const pack=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const unpack=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  async function keys(code){
+    const pair=/^\d{12}$/.test(code);
+    check(pair||validCode(code));
+    const algorithm=pair?'PBKDF2':'HKDF';
+    const raw=await crypto.subtle.importKey('raw',encode(code),algorithm,false,['deriveBits']);
+    const purpose='star-sprout/grade-one/v1/'+(pair?'pair':'save');
+    const params={name:algorithm,hash:'SHA-256',salt:encode(purpose),...(pair?{iterations:600000}:{info:encode('auth,box')})};
+    const bits=new Uint8Array(await crypto.subtle.deriveBits(params,raw,512));
+    const proof=pack(bits.slice(0,32));
+    const key=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt']);
+    const config=(iv,version)=>({name:'AES-GCM',iv,additionalData:encode(purpose+'/'+version)});
+    async function seal(data,version){
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      const bytes=await crypto.subtle.encrypt(config(iv,version),key,encode(JSON.stringify(data)));
+      return pack(iv)+'.'+pack(new Uint8Array(bytes));
+    }
+    async function open(box,version){
+      try{
+        const [iv,data]=box.split('.');
+        const plain=await crypto.subtle.decrypt(config(unpack(iv),version),key,unpack(data));
+        return JSON.parse(new TextDecoder().decode(plain));
+      }catch{throw Error('damaged')}
+    }
+    return {proof,seal,open};
+  }
+  return {snapshot,completed,merge,equal,randomCode,normalize,validCode,format,keys};
+})();
+
+/* 配对要由家长主动开启。未配对的游戏没有云端读写。 */
+const cloud=(()=>{
+  const {keys,snapshot,merge,equal,randomCode,normalize,validCode,format,completed}=cloudData;
+  const binding='star-sprout.grade-one.sync.v1';
+  const backup=binding+'.before';
+  let state=null,session=null,busy=null,queued=false,recheck=false,alarm,backoff=3000,status='off';
+  let pairing=null,action='',message='',input='',pairCode='',refreshMap=false;
+  const available=()=>Boolean(syncURL&&globalThis.crypto?.subtle&&storeOK);
+  const local=()=>snapshot(profile);
+  const dirty=()=>state&&!equal(local(),state.base);
+  const labels={off:'仅保存在本机',saving:'正在同步…',pending:'待同步，已存本机',ready:'云端已同步',failed:'同步暂停，请重试',offline:'离线中，已存本机'};
+  function time(){
+    return state?.at?new Date(state.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
+  }
+  function setStatus(s){
+    status=s;
+    document.querySelectorAll('[data-sync-status]').forEach(el=>{
+      el.textContent=labels[s]+(s==='ready'?' '+time():'');el.dataset.syncStatus=s;
+    });
+    const gear=document.querySelector('[data-cmd="settings"]');
+    if(gear)gear.dataset.sync=s;
+  }
+  function badge(){
+    return '<small class="sync-state" data-sync-status="'+status+'">'+labels[status]+(status==='ready'?' '+time():'')+'</small>';
+  }
+  function controls(){
+    const progress=pill('progress','成长记录','book','green');
+    if(!syncURL)return pill('progress','成长记录','book','green wide-btn');
+    return '<div class="sync-controls">'+progress+pill('cloud','云端同步','cloud','sync-btn')+'</div>';
+  }
+  function tip(){return !syncURL?'进度保存在当前浏览器。':badge()}
+  function messageFor(error){
+    const labels={
+      code:'请填 12 位配对码，或粘贴完整的恢复码。',
+      missing:'配对码可能已用过或过期，请在原电脑重新生成。使用恢复码时请检查是否完整。',
+      damaged:'无法确认存档内容，已保留本机进度。请检查恢复码后再试。',
+      storage:'这台电脑无法保存进度，请允许网站存储后再试。',
+      changed:'另一页更改了同步设置，请刷新页面。',
+      conflict:'另一台设备刚保存了进度，请再同步一次。',
+      limited:'操作有点频繁，请稍等一会儿再试。',
+      offline:'暂时连不上云端。请检查网络，本机进度仍会保留。'
+    };
+    return labels[error?.message]||labels.offline;
+  }
+  let anonymous='',renewAt=0;
+  const requestOptions={mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'};
+  async function api(act,proof,version=0,box='',owner=''){
+    if(!navigator.onLine)throw Error('offline');
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),23000);
+    try{
+      // 匿名令牌只存在当前页面内，不能直接读取数据库表。
+      if(authURL&&(!anonymous||Date.now()>renewAt)){
+        const answer=await fetch(authURL,{...requestOptions,signal:abort.signal});
+        if(!answer.ok)throw Error('offline');
+        const body=await answer.json();
+        if(!body.token)throw Error('offline');
+        anonymous=body.token;renewAt=Date.now()+45*60*1000;
+      }
+      const packet={act,proof,version,box,owner};
+      const res=await fetch(syncURL,{
+        ...requestOptions,method:'POST',keepalive:true,signal:abort.signal,
+        headers:authURL?{'Content-Type':'application/json',Authorization:'Bearer '+anonymous}:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify(authURL?{packet}:packet)
+      });
+      if(res.status===401)anonymous='';
+      if(res.status===409)throw Error('conflict');
+      if(res.status===404)throw Error('missing');
+      if(res.status===429)throw Error('limited');
+      if(!res.ok)throw Error('offline');
+      const msg=await res.json();
+      if(!msg||msg.ok!==true)throw Error(msg?.error||'offline');
+      return msg;
+    }finally{clearTimeout(timer)}
+  }
+  async function read(s){
+    const msg=await api('get',s.proof);
+    if(!Number.isSafeInteger(msg.version)||msg.version<=0||msg.box?.length>32768)throw Error('damaged');
+    return {base:snapshot(await s.open(msg.box,msg.version)),version:msg.version};
+  }
+  function writeBinding(x){
+    try{localStorage.setItem(binding,JSON.stringify(x))}
+    catch{throw Error('storage')}
+    state=x;
+  }
+  function current(s){
+    if(s!==state)throw Error('changed');
+    const saved=JSON.parse(localStorage.getItem(binding));
+    if(!saved||saved.code!==s.code||saved.version>s.version)throw Error('changed');
+  }
+  function update(p){
+    if(equal(local(),p))return;
+    Object.assign(profile,p);save(true);
+    if(!storeOK)throw Error('storage');
+    refreshMap=true;
+    if(view==='map'&&!popup)mapScreen();
+  }
+  function plan(wait){
+    clearTimeout(alarm);
+    if(!state||!navigator.onLine)return;
+    alarm=setTimeout(()=>{if(document.hidden)return;run(true)},wait);
+  }
+  async function exchange(){
+    for(let attempt=0;attempt<6&&state;attempt++){
+      const s=state;
+      const key=await session;
+      if(recheck&&s.version){
+        recheck=false;
+        const remote=await read(key);current(s);
+        if(remote.version<s.version)throw Error('damaged');
+        if(remote.version>s.version){
+          update(merge(s.base,local(),remote.base));
+          writeBinding({...s,...remote,at:Date.now()});
+          continue;
+        }
+        writeBinding({...s,at:Date.now()});
+      }
+      const base=local(),prev=state;
+      if(equal(prev.base,base))break;
+      const version=prev.version+1,box=await key.seal(base,version);
+      current(prev);
+      try{
+        const data=await api('put',key.proof,prev.version,box);
+        if(data.version!==version)throw Error('damaged');
+        current(prev);
+        writeBinding({...prev,version,base,at:Date.now()});
+        break;
+      }catch(e){
+        if(e.message!=='conflict')throw e;
+        const remote=await read(key);current(prev);
+        if(remote.version<=prev.version)throw Error('conflict');
+        update(merge(prev.base,local(),remote.base));
+        writeBinding({...prev,...remote,at:Date.now()});
+        recheck=false;
+        if(attempt===5)throw Error('conflict');
+      }
+    }
+  }
+  // 每次只传一份快照。请求进行中如又答完一题，紧接着上传最新状态。
+  function run(pull=false){
+    if(!state||!available())return Promise.resolve(false);
+    recheck||=pull;
+    if(busy){queued=true;return busy}
+    clearTimeout(alarm);
+    if(!navigator.onLine){setStatus('offline');return Promise.resolve(false)}
+    setStatus('saving');
+    busy=(async()=>{
+      try{
+        do{
+          queued=false;await exchange();
+        }while(state&&(queued||dirty()));
+        backoff=3000;
+        if(state)setStatus('ready');
+        return true;
+      }catch(error){
+        if(state){
+          const fatal=['damaged','missing','storage','changed'].includes(error.message);
+          setStatus(fatal?'failed':navigator.onLine?'pending':'offline');
+          if(error.message==='changed')queueMicrotask(restore);
+          if(!fatal){plan(backoff);backoff=Math.min(90000,backoff*2)}
+        }
+        return false;
+      }finally{busy=null}
+    })();
+    return busy;
+  }
+  function saved(){
+    if(!state)return;
+    try{if(dirty())run()}catch{setStatus('failed')}
+  }
+  function restore(){
+    try{
+      const stored=JSON.parse(localStorage.getItem(binding));
+      if(!stored){state=null;session=null;setStatus('off');return}
+      if(!validCode(stored.code)||!Number.isSafeInteger(stored.version)||stored.version<0)throw Error('damaged');
+      if(stored.version)stored.base=snapshot(stored.base);
+      state=stored;session=keys(stored.code);
+      run(true);
+    }catch{setStatus('failed')}
+  }
+  function init(){
+    if(!available())return;
+    restore();
+    window.addEventListener('online',()=>run(true));
+    window.addEventListener('offline',()=>{if(state)setStatus('offline')});
+    window.addEventListener('pageshow',e=>{if(e.persisted)run(true)});
+    window.addEventListener('focus',()=>{if(state&&Date.now()-state.at>8000)run(true)});
+    document.addEventListener('visibilitychange',()=>{
+      if(!state)return;
+      if(document.hidden)saved();else run(true);
+    });
+    window.addEventListener('storage',e=>{
+      if(e.key===binding){
+        const other=JSON.parse(e.newValue||'null');
+        if(other?.code!==state?.code){restore();return}
+        if(other&&other.version>state.version&&!busy)restore();
+      }
+      if(e.key===saveKey&&e.newValue&&(state||view==='map'&&!popup)){
+        try{
+          const p=snapshot(JSON.parse(localStorage.getItem(saveKey)));
+          if(!equal(p,local())){
+            const next=dirty()?merge(state.base,local(),p):p;
+            Object.assign(profile,next);
+            if(!equal(p,next))save();
+            refreshMap=true;
+            if(view==='map'&&!popup)mapScreen();
+          }
+        }catch{}
+      }
+    });
+  }
+  function onMap(){
+    refreshMap=false;setStatus(status);
+    if(state&&!busy&&Date.now()-state.at>30000)run(true);
+  }
+  function onClose(){
+    if(popup==='cloud'){pairing=null;message='';input='';pairCode=''}
+    if(refreshMap&&view==='map')queueMicrotask(()=>{if(refreshMap&&view==='map'&&!popup)mapScreen()});
+  }
+  async function startAt(id){
+    const cta=app.querySelector('.cta');
+    if(view!=='map'||popup||!state||!cta||id!==cta.dataset.arg)return startLevel(id);
+    if(cta.disabled)return;
+    if(!busy&&Date.now()-state.at>30000)run(true);
+    if(!busy)return startLevel(id);
+    cta.disabled=true;cta.querySelector('span').textContent='读取进度…';
+    let waiting=false;
+    const slow=setTimeout(()=>{
+      if(view!=='map'||popup||!cta.isConnected)return;
+      waiting=true;
+      showLayer('sync-wait','<h2 id="modal-title">正在读取上次进度…</h2>'+
+        note('读好后会自动出发。也可以先从这台电脑上次玩到的地方开始。')+
+        pill('start','先玩本机进度','play','green',id),'cloud-sheet');
+    },2600);
+    const synced=await busy;
+    clearTimeout(slow);
+    if(cta.isConnected){cta.disabled=false;cta.querySelector('span').textContent=cta.getAttribute('aria-label')}
+    if(view==='map'&&(waiting?popup==='sync-wait':!popup)){
+      if(!synced)toast('这次先从本机进度开始，联网后再同步。');
+      startLevel(nextFor(profile.book).id);
+    }
+  }
+  function setLink(code,base,version){
+    const key=keys(code);
+    writeBinding({code,base,version,at:version?Date.now():0});
+    session=key;backoff=3000;recheck=false;
+  }
+  async function connect(result){
+    const before=local(),target=merge(null,before,result.base);
+    try{localStorage.setItem(backup,JSON.stringify(before))}catch{throw Error('storage')}
+    setLink(result.code,result.base,result.version);
+    update(target);pairing=null;input='';
+    if(dirty())await run();else setStatus('ready');
+  }
+  async function redeem(text){
+    let code=normalize(text);
+    if(/^\d{12}$/.test(code)){
+      const key=await keys(code);
+      const data=await api('claim',key.proof);
+      code=await key.open(data.box,1);
+    }
+    if(!validCode(code))throw Error('code');
+    return {code,...await read(await keys(code))};
+  }
+  function count(p){return completed(p)+' 关 · '+Object.values(p.progress).reduce((n,z)=>n+z.best,0)+' 颗星'}
+  function button(mode,label,icon='',css=''){
+    return pill('sync',label,icon,css,mode);
+  }
+  const note=t=>'<p class="cloud-note">'+t+'</p>';
+  const mainButton=(mode,label,icon='cloud')=>button(mode,label,icon,'green');
+  function panel(mode='home',error=''){
+    action=mode;
+    let title='云端同步',content='';
+    if(!available()){
+      content=note(storeOK?'当前浏览器暂时无法加密。请用新版浏览器打开游戏。':'请先允许网站在本机保存进度。');
+    }else if(mode==='busy'){
+      content='<div class="sync-spin">'+icon('cloud')+'</div>'+note('正在连接云端，请稍候…');
+    }else if(mode==='join'){
+      title='连接已有存档';
+      content=note('输入原电脑上的 12 位配对码，也可以粘贴恢复码。')+
+        '<input id="cloud-code" aria-label="配对码或恢复码" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="48" placeholder="0000  0000  0000" value="'+esc(input)+'">'+
+        '<div class="code-keys">'+[1,2,3,4,5,6,7,8,9,'清空',0,'退格'].map(n=>cmd('digit',n,n,'code-key',n)).join('')+'</div>'+
+        '<div class="cloud-buttons">'+button('home','返回','back')+mainButton('claim','连接')+'</div>';
+    }else if(mode==='confirm'&&pairing){
+      title='合并进度';
+      content='<div class="cloud-count"><div>这台电脑<b>'+count(local())+'</b></div><div>云端存档<b>'+count(pairing.base)+'</b></div></div>'+
+        note('每关保留走得更远的进度，不重复加星。接着云端的关卡玩，花园同一位置以云端为准。')+
+        '<div class="cloud-buttons">'+button('home','先不合并')+mainButton('merge','确认合并','check')+'</div>';
+    }else if(mode==='pair'&&pairCode){
+      title='连接新电脑';
+      content=note('在新电脑打开游戏，点齿轮 → 云端同步 → 连接已有存档。')+
+        '<p class="sync-code">'+format(pairCode)+'</p>'+note('配对码 10 分钟内有效，只能用一次。请只给家里人。')+
+        '<div class="cloud-buttons">'+button('home','完成','check')+mainButton('new-pair','换一个码','redo')+'</div>';
+    }else if(mode==='recovery'&&state){
+      title='保存恢复码';
+      content=note('原电脑不在身边时，粘贴恢复码也能接着玩。')+
+        '<p class="sync-code recovery-code">'+format(state.code)+'</p>'+
+        note('拿到它就可以读写存档。请家长私下保管，不要发在群里。')+
+        '<div class="cloud-buttons">'+button('home','返回','back')+mainButton('copy','复制恢复码','book')+'</div>';
+    }else if(mode==='leave'&&state){
+      title='断开这台电脑？';
+      content=note('本机保留当前进度，之后不再同步。云端存档和其他设备不受影响。请先保存好恢复码。')+
+        (dirty()?note('还有进度没传到云端。'):'')+
+        '<div class="cloud-buttons">'+button('home','取消')+button('disconnect','确认断开','','sync-btn')+'</div>';
+    }else if(state){
+      content='<div class="cloud-count"><div>当前进度<b>'+count(local())+'</b></div><div>同步状态<b>'+badge()+'</b></div></div>'+
+        note('答完一个挑战就会自动同步。换电脑前，请确认这里显示“云端已同步”。')+
+        '<div class="cloud-actions">'+mainButton('new-pair','连接新电脑','plus')+
+        button('refresh','立即同步','redo','sync-btn')+
+        button('recovery','保存恢复码','book')+button('leave','断开本机','back')+'</div>';
+    }else{
+      content='<div class="cloud-hero">'+icon('cloud')+'<b>换台电脑，接着玩</b></div>'+
+        note('请家长在有进度的电脑上开启。关卡、星星、复习题和花园在本机加密后存到 Neon（新加坡）。画作和声音设置留在本机。')+
+        '<div class="cloud-stack">'+mainButton('create','用本机进度开启')+button('join','连接已有存档','plus','sync-btn')+'</div>';
+    }
+    showLayer('cloud','<h2 id="modal-title">'+title+'</h2>'+content+'<p role="status" class="cloud-message">'+esc(error||message)+'</p>','cloud-sheet');
+  }
+  function digit(n){
+    const el=$('#cloud-code');if(!el)return;
+    const old=normalize(el.value);
+    const v=n==='清空'?'':n==='退格'?old.slice(0,-1):old.length<12?old+n:old;
+    el.value=input=v?format(v):'';
+  }
+  function show(){
+    if(action==='busy'&&popup==='cloud')return;
+    input='';pairing=null;message='';panel();
+  }
+  let working=false;
+  async function handle(mode){
+    if(working||popup!=='cloud')return;
+    const previous=action;message='';
+    if(mode==='home'){input='';pairing=null;pairCode='';panel();return}
+    if(['join','recovery','leave'].includes(mode)){panel(mode);return}
+    if(mode==='copy'){
+      try{await navigator.clipboard.writeText(format(state.code));message='恢复码已复制，请妥善保管。'}
+      catch{message='请选中上方的恢复码手动复制。'}
+      if(popup==='cloud')panel('recovery');
+      return;
+    }
+    if(mode==='claim')input=$('#cloud-code').value;
+    working=true;panel('busy');
+    let next='home';
+    try{
+      if(mode==='create'&&!state){
+        setLink(randomCode(),null,0);
+        if(!await run())throw Error('offline');
+        message='同步已开启！请把恢复码保存在安全的地方。';
+      }else if(mode==='claim'&&!state){
+        const result=await redeem(input);
+        if(popup!=='cloud'||action!=='busy')return;
+        const before=local();
+        if(Object.keys(before.progress).length||Object.keys(before.plots).length){
+          pairing=result;next='confirm';
+        }else{await connect(result);message='已连接，回到地图就能继续冒险。'}
+      }else if(mode==='merge'&&pairing&&!state){
+        await connect(pairing);message='进度已合并。';
+      }else if(mode==='refresh'&&state){
+        if(!await run(true))throw Error('offline');
+        message='已同步最新进度。';
+      }else if(mode==='new-pair'&&state){
+        if(!await run(true))throw Error('offline');
+        const code=randomCode(true),key=await keys(code);
+        await api('pair',key.proof,0,await key.seal(state.code,1),(await session).proof);
+        pairCode=code;next='pair';
+      }else if(mode==='disconnect'&&state){
+        if(busy)await busy;
+        localStorage.removeItem(binding);clearTimeout(alarm);
+        state=null;session=null;setStatus('off');message='已断开，本机进度仍然保留。';
+      }
+      if(popup==='cloud'&&action==='busy')panel(next);
+    }catch(e){
+      if(popup==='cloud'&&action==='busy')panel(state?'home':previous,messageFor(e));
+    }finally{working=false}
+  }
+  return {init,saved,onClose,onMap,startAt,handle,show,digit,controls,tip};
+})();
+
 const $=s=>document.querySelector(s);
 const app=$('#app'),layer=$('#layer');
 const saveKey='star-sprout.grade-one.v1';
@@ -2465,9 +3022,10 @@ try{
   const prev=JSON.parse(localStorage.getItem(saveKey));
   if(prev?.progress&&prev.last&&prev.plots&&prev.again)profile={...profile,...prev};
 }catch{storeOK=false;}
-function save(){
+function save(fromCloud=false){
   try{localStorage.setItem(saveKey,JSON.stringify(profile));storeOK=true;}
   catch{if(storeOK)toast('浏览器没能保存进度，关掉页面前可以继续玩。');storeOK=false;}
+  if(!fromCloud)cloud.saved();
 }
 function toast(msg){
   const n=$('#announcer');n.textContent=msg;n.classList.add('show');
@@ -2480,6 +3038,8 @@ const starCount=(list=levels)=>list.reduce((sum,l)=>sum+record(l).best,0);
 const earned=id=>progress(course[id])>0;
 const reviewList=()=>Object.keys(profile.again).filter(k=>levels.some(l=>l.steps.includes(k)));
 function nextFor(book){
+  const resume=levelById[profile.resume];
+  if(resume&&(course[resume.area].book===book||resume.area===15)&&record(resume).step)return resume;
   const list=books[book].flatMap(c=>c.levels),entry=levelById[profile.last[book]];
   if(entry&&record(entry).step)return entry;
   const i=entry?list.indexOf(entry):0;
@@ -2535,6 +3095,7 @@ function flyItem(box,item,to,returning=false){
   if(animation)animation.onfinish=()=>travel.remove();else travel.remove();
 }
 function hideLayer(){
+  cloud.onClose();
   layer.hidden=true;layer.innerHTML='';popup='';app.inert=false;
 }
 const paging=()=>`<span class="page-buttons" hidden>${cmd('page','上一页',icon('arrow'),'page-btn',-1)}${cmd('page','下一页',icon('arrow'),'page-btn',1)}</span>`;
@@ -2578,13 +3139,14 @@ function mapScreen(){
     return cmd('area',`${c.name}，${c.unit}，完成 ${p} 关`,label,'node '+(active?'active ':full?'complete ':'')+'node'+c.id,c.id,attrs);
   }).join('');
   const dock=[['album','伙伴图鉴',13],['garden','我的花园',14],['area','游乐场',15]].map(([action,title,i])=>cmd(action,title,`${treasure(i)}<span>${title}</span>`,'dock-item',i)).join('');
-  const nextLabel=done?'再玩一次':intro?'开始冒险':'继续冒险';
+  const nextLabel=record(curr).step?'继续冒险':done?'再玩一次':intro?'开始冒险':'继续冒险';
   scene('map',`<div class="map-wrap ${book?'sea':'spring'}"><div class="map-world">${particles(22)}${nodes}</div></div>
-    <header class="map-header"><h1 class="logo" aria-label="星芽数学岛"></h1><nav class="book-switch raised" aria-label="一年级数学">${tabs}</nav><div class="tools">${counter()}${soundButton()}${tool('settings','设置和成长记录','settings')}${weak?pill('review',`再练练 · ${weak}`,'redo','review-now'):''}</div></header>
+    <header class="map-header"><h1 class="logo" aria-label="星芽数学岛 · 一年级"><span>一年级</span></h1><nav class="book-switch raised" aria-label="一年级数学">${tabs}</nav><div class="tools">${counter()}${soundButton()}${tool('settings','设置和成长记录','settings')}${weak?pill('review',`再练练 · ${weak}`,'redo','review-now'):''}</div></header>
     <div class="map-bottom">${cmd('hello',message,`${bunny()}<span class="speech">${message}</span>`,'guide-btn',message)}
     <nav class="dock" aria-label="小岛乐园">${dock}</nav>
     ${cmd('start',nextLabel,`${icon('play')}<span>${nextLabel}</span>`,'cta raised',curr.id)}</div>
     ${storeOK?'':'<small class="storage-note">本次进度仅保留到关掉页面</small>'}`);
+  cloud.onMap();
 }
 function openArea(i,announce=true){
   const c=course[i],n=progress(c),suggest=c.levels.find(l=>!finished(l))||c.levels[0],line=n===c.levels.length?c.ending:c.story;
@@ -2629,8 +3191,8 @@ function settings(){
   showLayer('settings',`<h2 id="modal-title">小岛设置</h2><div class="toggles">
      ${toggleOption('sound','声音',profile.sound)}${toggleOption('talk','自动读题',profile.talk)}
      ${toggleOption('music','背景音乐',profile.music)}${toggleOption('motion','动画效果',profile.motion)}</div>
-     <p class="status-info">${voice&&!voiceFailed?'读题使用本机普通话语音。':'未检测到本地普通话语音，可点灯泡看提示。'}${storeOK?'进度保存在当前浏览器。':'无法持久保存，关闭页面后进度会丢失。'}</p>
-     ${pill('progress','成长记录','book','green wide-btn')}`,'settings');
+     <p class="status-info">${voice&&!voiceFailed?'读题使用本机普通话语音。':'未检测到本地普通话语音，可点灯泡看提示。'}${storeOK?cloud.tip():'无法持久保存，关闭页面后进度会丢失。'}</p>
+     ${cloud.controls()}`,'settings');
 }
 function progressScreen(book=profile.book){
   const list=books[book],rows=list.flatMap(c=>[`<h3>${c.name}　<small>${c.unit}</small></h3>`,...c.levels.map(l=>{
@@ -2736,8 +3298,9 @@ function putInGarden(i){
 function startLevel(id){
   const l=levelById[id];if(!l)return;
   const c=course[l.area],p=record(l);
+  profile.resume=id;
   if(c.book!==2){profile.book=c.book;profile.last[c.book]=id;}
-  round={l,c,list:l.steps,i:p.step||0,review:false,seed:(profile.seed+levels.indexOf(l)*3011+(p.times||0)*7919)>>>0};
+  round={l,c,list:l.steps,i:p.step||0,cycle:p.times,review:false,seed:(profile.seed+levels.indexOf(l)*3011+(p.times||0)*7919)>>>0};
   save();startChallenge();
 }
 function startReview(){
@@ -2787,10 +3350,16 @@ function registerStep(){
   if(!r.review){
     const p=record(l),hasFriend=earned(c.id),hadAll=progress(c)===c.levels.length;
     const before=starCount();
-    p.step=r.i+1;p.best=Math.max(p.best,p.step);
-    p.seen++;if(clean)p.independent++;
-    if(p.step===l.steps.length){p.times++;p.step=0;}
-    profile.progress[l.id]=p;
+    // 另一台设备可能已经完成当前题。继续本题不会让较新的进度倒退或多计一次。
+    const reached=r.cycle*l.steps.length+r.i+1;
+    if(reached>p.seen){
+      p.step=reached%l.steps.length;p.best=Math.min(reached,l.steps.length);
+      p.seen=reached;p.times=Math.floor(reached/l.steps.length);
+      if(clean)p.independent++;
+      profile.resume=p.step?l.id:'';
+      if(c.book!==2){profile.book=c.book;profile.last[c.book]=l.id;}
+      profile.progress[l.id]=p;
+    }
     r.gotFriend=!hasFriend&&earned(c.id);
     r.gotAll=!hadAll&&progress(c)===c.levels.length;
     r.newPlant=thresholds.findIndex(n=>n>before&&n<=starCount());
@@ -2867,10 +3436,13 @@ function dispatch(cmdName,arg,el,event){
       updatePages();break;
     }
     case 'map':mapScreen();break;
-    case 'book':profile.book=+arg;save();mapScreen();readAloud(+arg?'一年级下册，海岛寻宝！':'一年级上册，森林探险！');break;
+    case 'book':profile.book=+arg;profile.resume='';save();mapScreen();readAloud(+arg?'一年级下册，海岛寻宝！':'一年级上册，森林探险！');break;
     case 'area':case 'lessons':openArea(+arg);break;
-    case 'start':startLevel(arg);break;
+    case 'start':cloud.startAt(arg);break;
     case 'settings':settings();break;
+    case 'cloud':cloud.show();break;
+    case 'sync':cloud.handle(arg);break;
+    case 'digit':cloud.digit(arg);break;
     case 'sound':case 'toggle':{
       const key=cmdName==='sound'?'sound':arg;
       profile[key]=!profile[key];if((key==='music'||key==='talk')&&profile[key])profile.sound=true;
@@ -2922,12 +3494,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('pointermove',previewArt);
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&popup==='cloud'&&e.target.id==='cloud-code'){e.preventDefault();cloud.handle('claim');return}
   if(e.key==='Escape'){
     if(popup){hideLayer();cancelRead();}
     else if(view!=='map')mapScreen();
   }
 });
 mapScreen();
+cloud.init();
 function jump(q,from){
   const who=$('#arena .bunny');if(!who||!profile.motion||matchMedia('(prefers-reduced-motion: reduce)').matches||!who.animate)return;
   const dest=who.getBoundingClientRect(),x=dest.x+dest.width/2,y=dest.bottom;
