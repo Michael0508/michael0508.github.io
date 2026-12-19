@@ -6,9 +6,11 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#9dd9f4">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ep-fancy-sound-bijrk6zs.apirest.c-5.ap-southeast-1.aws.neon.tech https://ep-fancy-sound-bijrk6zs.neonauth.c-5.ap-southeast-1.aws.neon.tech; img-src 'self' data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <title>星芽数学岛 · 一年级数学大冒险</title>
+  <title>星芽数学岛 · 一、二年级数学大冒险</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffcb35' stroke='%23b36b17' stroke-width='5' stroke-linejoin='round' d='m50 6 13 28 31 4-23 22 6 32-27-15-28 15 7-32L6 38l31-4Z'/%3E%3C/svg%3E">
-  <style>:root{--beach:url("./art/beach.webp");
+  <style>:root{--autumn:url("./art/autumn.svg");
+--autumnTall:url("./art/autumnTall.svg");
+--beach:url("./art/beach.webp");
 --berry:url("./art/berry.webp");
 --bunny:url("./art/bunny.webp");
 --friends:url("./art/friends.webp");
@@ -22,9 +24,14 @@
 --sea:url("./art/sea.webp");
 --seaTall:url("./art/seaTall.webp");
 --shop:url("./art/shop.webp");
+--snow:url("./art/snow.svg");
+--souvenirs:url("./art/souvenirs.svg");
 --spring:url("./art/spring.webp");
 --springTall:url("./art/springTall.webp");
---treasures:url("./art/treasures.webp");}</style>
+--treasures:url("./art/treasures.webp");
+--valley:url("./art/valley.svg");
+--winter:url("./art/winter.svg");
+--winterTall:url("./art/winterTall.svg");}</style>
   <style>*{box-sizing:border-box}
 :root{
   --ink:#60391f;--paper:#fff9e9;--cocoa:#895126;--mint:#24a987;
@@ -1095,6 +1102,406 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
   .settings:has(.sync-controls) .toggles{grid-template-columns:1fr 1fr;gap:0 1em;margin:.2em 0 .5em}
   .settings:has(.sync-controls){width:min(36em,92vw)}
 }
+
+/* 四季地图、年级入口与旅行纪念品 */
+.souvenirs{background-image:var(--souvenirs)}
+.autumn{background:linear-gradient(155deg,#a4e3ff,#ffe2a4 46%,#faca60)}
+.winter{background:linear-gradient(165deg,#93c9f3,#e3e6fc 46%,#e4eeff)}
+.autumn .map-world{background-image:var(--autumn)}
+.winter .map-world{background-image:var(--winter)}
+.bg-valley{background:var(--valley) center/cover no-repeat,#fce19c}
+.bg-snow{background:var(--snow) center/cover no-repeat,#c1d9fa}
+.grade-tab,.book-switch .book-tab{height:100%;padding:0 .6em;border-radius:2em;min-width:4.28em;white-space:nowrap}
+.book-switch{font-size:clamp(15px,min(1.43vw,2.56dvh),30px);gap:.11em}
+.grade-tab{color:#815c39;font-weight:850}
+.grade-tab[aria-pressed=true]{background:linear-gradient(#46ceb1,#15937b);box-shadow:inset 0 .1em .13em #14756242,0 .1em .15em #98693128;color:#fff;text-shadow:0 .1em #136855}
+.book-switch .book-tab:last-child[aria-pressed=true]{background:linear-gradient(#68d9ed,#2297ca);text-shadow:0 .1em #1689af}
+.book-divider{height:54%;width:2px;background:#ebd5b6;margin:0 .12em}
+.year3 .grade-tab[aria-pressed=true]{background:linear-gradient(#ff9d6a,#e96741);text-shadow:0 .1em #b74728}
+.year3 .book-tab[aria-pressed=true]{background:linear-gradient(#ffbe47,#ed861c);text-shadow:0 .1em #b96c21}
+.year3 .book-tab:last-child[aria-pressed=true]{background:linear-gradient(#a0a8ff,#7171d8);text-shadow:0 .1em #524eb8}
+.year3,.map-header:has(.year3) .logo span{border-color:#fff3dd}
+.map-header:has(.year3) .logo span{background:linear-gradient(#fa9868,#d85536);box-shadow:0 2px #a3472e}
+.winter .node:not(.active):not(.complete) .node-badge>b{background:linear-gradient(#93b1ff,#5674cb);text-shadow:0 .08em #3d4b94}
+.voyage-photo{background:var(--scene) var(--x) var(--y)/230% auto no-repeat;overflow:hidden;position:relative}
+.voyage-photo .sprite,.prize .voyage-photo .sprite{position:absolute;bottom:0;left:2%;width:34%;filter:drop-shadow(0 2px 1px #ffffff);animation:none}
+.voyage-photo .souvenirs,.prize .voyage-photo .souvenirs{left:auto;right:1%;width:22%;rotate:10deg}
+.album-tabs{justify-content:center;margin:.8em 0 .25em}
+.record-tabs button{white-space:nowrap}
+.progress-sheet .record-tabs>button{padding:.45em .82em}
+.chapter-content>.practice-link{margin:.5em auto 0;flex:none}
+.garden-palette>div:first-child{gap:.16em}
+.garden-palette>div:first-child button{padding:.16em .65em}
+.garden-footer{bottom:2.3%}
+.rhyme-book{text-align:center;align-items:center;gap:.5em;width:min(45em,96vw);padding:1em}
+.rhyme-note{font-size:1.14em;line-height:1.7;min-height:1.75em}
+.rhyme-note b{margin-right:.65em;color:#177a64}
+.rhyme-table{position:relative;display:grid;gap:.24em;--rc:min(7dvh,8.65vw,3.8em)}
+.rhyme-table>div{display:flex;gap:.24em}
+.rhyme-table>div button{width:var(--rc);height:var(--rc);border-radius:.48em;border:1px solid #dbc59c;background:#ffeacc;box-shadow:0 2px #d2ba86;color:#63452c;flex-direction:column;line-height:1.04;font-size:min(2.8dvh,3.85vw,1.3em)}
+.rhyme-table>div button small{font-size:.62em;font-weight:700;margin-bottom:.1em}
+.rhyme-table>div:nth-child(even) button{background:#e1efca}
+.rhyme-table>div button.selected{background:#217c6d!important;color:white}
+.rhyme-sample{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:44%;height:47%;container-type:size;border-radius:.76em;background:#fff1cb;border:1px solid #eccb84}
+.rhyme-sample strong{font-size:min(10.75cqh,11.1cqw);line-height:1.12}
+.rhyme-sample .garden-array{font-size:min(calc(44cqh / var(--rows)),calc(62cqw / var(--cols)),16cqw);border:none;box-shadow:none;padding:.12em .25em;border-radius:.24em}
+.rhyme-sample button{font-size:min(10.9cqh,12cqw);line-height:1.1;border-radius:2em;padding:.33em 1em;background:#19826d;color:#fff;box-shadow:0 .14em #105e50;white-space:nowrap}
+.minute-garden{width:min(46em,94vw);gap:.65em;align-items:center;text-align:center;padding:1.35em 1em}
+.minute-garden .modal-buttons{margin-top:.28em}
+.watch-pair{display:flex;align-items:center;justify-content:center;gap:1.08em;width:100%}
+.watch-face{width:min(17em,37dvh,39vw);flex:none}
+.watch-face>svg{width:100%;display:block}
+.watch-bed .garden-array{font-size:min(2.67vw,2.78em,4.24dvh);padding:.42em;gap:.12em}
+.watch-count{font-size:1.56em;color:#13735f;font-weight:900;font-variant-numeric:tabular-nums}
+.watch-tip{color:#804c2a}
+@media(max-aspect-ratio:4/5){
+ .minute-garden{font-size:clamp(13px,min(3.6vw,2.07dvh),19px);gap:.5em;padding:.96em .65em}
+ .watch-pair{gap:.64em;flex-direction:column}
+ .watch-face{width:min(28dvh,57vw)}
+ .watch-bed .garden-array{font-size:min(6vw,2.9dvh)}
+}
+@media(max-height:530px){
+ .minute-garden{font-size:min(4.1dvh,2.9vw);gap:.32em;padding:.72em}
+ .minute-garden .modal-buttons{margin-top:0}
+ .watch-face{width:min(31dvh,35vw)}
+ .watch-bed .garden-array{font-size:min(3.36vw,3.85dvh)}
+}
+@media(min-aspect-ratio:11/10) and (max-width:950px){
+ .book-switch{font-size:1.73vw}
+ .logo{max-width:22vw}
+ .map-header>.tools{font-size:14px;gap:.48em}
+ .map-header .star-count{min-width:0;padding:0 .55em 0 .25em}
+ .map-header .tool,.map-header .star-count{font-size:clamp(12px,1.8vw,17px);min-width:0}
+ .autumn .node,.winter .node{font-size:clamp(11.6px,1.55vw,15px)}
+}
+@media(max-aspect-ratio:11/10){
+ .autumn .map-world{background-image:var(--autumnTall)}
+ .winter .map-world{background-image:var(--winterTall)}
+ .book-switch{top:8.6dvh;font-size:clamp(13px,min(4.03vw,2.04dvh),22px)}
+ .logo span{font-size:clamp(10px,2.5vw,17px)}
+ .winter .node30{top:23.5%!important}
+ .map-header .review-now{top:calc(100% + .22em);min-height:2em}
+ .progress-sheet .record-tabs{gap:.16em;font-size:.87em}
+ .progress-sheet .record-tabs>button{padding:.55em .52em}
+}
+@media(max-width:600px){
+ .book-switch{top:8.95dvh}
+ .map-header .review-now{top:calc(100% + 9dvh)}
+ .grade-tab,.book-switch .book-tab{min-width:4em;padding:0 .49em}
+ .logo span{top:81%}
+ .garden-footer{bottom:2%}
+ .garden-palette>div:first-child button{padding:.28em .52em}
+ .rhyme-table{gap:.16em;--rc:8.6vw}
+ .rhyme-table>div{gap:.16em}
+ .rhyme-note{font-size:.96em}
+ .rhyme-book{padding:1.3em .5em}
+ .album-tabs{font-size:.9em}
+ .album .album-tabs>button{padding:.5em .9em}
+ .progress-sheet{width:97vw;padding-left:2.7vw;padding-right:2.7vw}
+ .progress-sheet .record-tabs>button{padding:.54em .44em;font-size:3.46vw}
+}
+@media(max-width:374px){
+ .book-switch{font-size:12.7px}
+ .map-header .review-now{font-size:10.8px}
+ .album-tabs{font-size:.8em}
+}
+@media(max-height:480px) and (min-aspect-ratio:11/10){
+ .rhyme-book{font-size:12px;gap:0;padding:.62em}
+ .rhyme-table{--rc:min(6.75dvh,9vw)}
+ .rhyme-table>div button{width:9dvh}
+ .garden-palette>div:first-child button{font-size:12px}
+ .garden-footer>p{display:none}
+}
+/* 游戏板以可用面积为基准，绘图元素和操作键都留在板内。 */
+.second-play .arena{container-type:size;padding:.65em 1.1em .86em;width:min(75vw,127dvh)}
+.year-board{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%;gap:.62em;font-size:min(3.1cqw,6.48cqh);font-weight:800;line-height:1.3;letter-spacing:.01em;text-align:center;--mint:#18836b;--rose:#da5f55;font-variant-numeric:tabular-nums}
+.year-board .sprite{display:inline-block}
+.y-title{color:#684428;font-weight:800;font-size:1.17em;margin:0;line-height:1.4}
+.y-done{font-size:1.26em;color:#168665;font-weight:900}
+.y-tools,.answer-keys,.answer-controls,.number-keys,.lesson-cue,.y-log{display:flex;align-items:center;justify-content:center;gap:.67em}
+.y-key{font-size:1.43em;padding:.23em .64em;min-height:2.08em;min-width:2.4em;border-radius:.63em;color:#69431f;background:linear-gradient(#fff6d4,#ffd77e);border:.085em solid #fffdf2;box-shadow:0 0 0 .07em #f1b459,0 .19em #d08a37,0 .3em .35em #9e65422e;white-space:nowrap;gap:.18em;line-height:1.27;font-weight:850}
+.y-key:disabled:not(.picked){opacity:.55}
+.y-key.mint,.answer-keys .y-key:nth-child(3n+1),.progress-card.picked{background:linear-gradient(#f1ffed,#a9eacf);color:#14664e;box-shadow:0 0 0 .07em #64c7ae,0 .19em #369378,0 .3em .35em #3277472e}
+.answer-keys .y-key:nth-child(3n){background:linear-gradient(#fff5ee,#ffc2af);color:#883b2c;box-shadow:0 0 0 .07em #f5a68c,0 .19em #d4775e,0 .3em .35em #8443232e}
+.y-key.lit{outline:.13em solid #238b53}
+.y-key.fade{opacity:.52}
+.answer-keys{gap:1em;padding-bottom:.42em}
+.answer-keys .y-key{min-width:3.6em;font-size:1.57em;min-height:2.04em}
+.answer-keys.medium .y-key{font-size:1.3em;min-height:2.5em}
+.answer-keys.wordy .y-key{font-size:1.11em;white-space:normal;max-width:8.5em;min-height:2.82em}
+.answer-keys.count-4 .y-key{min-width:3em}
+.lesson-picture{flex:1 1 0;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+.lesson-picture>svg{display:block;max-height:100%;max-width:94%;height:100%}
+.lesson-cue:empty{display:none}
+.y-log{gap:.28em}
+.y-log span{display:grid;place-items:center;min-width:1.8em;padding:.2em .44em;color:#a17746;border-radius:1.1em;background:#ffe4ac;white-space:nowrap;font-size:.86em}
+.y-log span.written{background:#beeed0;color:#115f52}
+.flash-card{display:flex;align-items:center;justify-content:center;gap:.74em;font-size:1.83em;line-height:1.48;letter-spacing:.04em}
+.flash-card strong{font-weight:850}
+.flash-card.equation{font-size:2.03em;white-space:nowrap}
+.flash-card.rhyme{color:#b4512d}
+.flash-card em{display:inline-block;padding:0 .2em;font-style:normal;border:2px dashed #e79b39;border-radius:.33em;background:#ffe99e;min-width:1.22em;color:#b05d25}
+.flash-card.story{font-size:1.32em;max-width:94%;text-align:left;letter-spacing:.02em}
+.flash-card.story strong{max-width:16.8em}
+.flash-card.story .sprite,.flash-card.rhyme .sprite{font-size:3.37em;rotate:-5deg}
+.flash-card.words{font-size:1.63em}
+.number-keys{gap:.44em;margin-bottom:.35em}
+.number-keys .y-key{width:1.92em;min-width:0;padding:0;font-size:1.35em;min-height:1.92em}
+.y-input{font-size:1.65em;font-weight:800;letter-spacing:.1em;background:#fffdf5;border:.09em solid #edc578;box-shadow:inset 0 .12em .16em #b9854526;border-radius:.58em;padding:.14em .45em;min-width:4.8em;color:#167058}
+.y-input.retry-ink{color:#c05032}
+.answer-controls .y-key,.y-tools .y-key{font-size:1.14em;min-height:2.38em}
+.year-board .ok-btn{font-size:1.17em;min-height:2.46em}
+.year-board .ico{font-size:.88em}
+.fruit-tray{display:flex;justify-content:center;gap:.22em;flex-wrap:wrap;max-width:28em;background:#f8e3ae;border:.15em solid #e8bd68;box-shadow:0 .23em #c48845;border-radius:1.3em;padding:.4em .6em}
+.fruit-slot{position:relative;display:grid;place-items:center;width:2.43em;height:2.72em}
+.orchard-fruit{display:block;width:100%;line-height:0}
+.orchard-fruit.tiny{width:60%}
+.fruit-slot.now{background:#fff9bd;border-radius:50%;box-shadow:0 0 0 .18em #f39b21,0 0 1.1em .35em white;scale:1.08}
+.fruit-slot.packed{opacity:.16}
+.fruit-slot b,.step-round{position:absolute;right:-.03em;bottom:0;display:grid;place-items:center;border-radius:50%;width:1.47em;height:1.47em;background:#177e6b;color:white;font-size:.8em}
+.pick-basket{gap:1.23em}
+.basket-key{flex-direction:column;font-size:1.15em;min-width:4.9em;gap:0}
+.basket-key span{position:relative}
+.basket-key .sprite{font-size:2.72em}
+.basket-key b{position:absolute;inset:auto -.3em 0 auto;background:#fffce2;border:2px solid #db952a;border-radius:1em;min-width:1.56em}
+.dot-chart{display:grid;gap:.66em;padding:.68em 1.2em;border-radius:.87em;background:#fff3d5}
+.dot-chart>div{display:flex;align-items:center;gap:.36em}
+.dot-chart b{margin-right:.61em;font-size:1.15em}
+.dot-chart i{display:block;width:1.56em;height:1.56em;border-radius:50%;background:#f1675a;box-shadow:inset 0 -.22em #9f4d212e}
+.dot-chart div+div i{background:#63b441}
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border:2px solid #c29259;border-radius:.47em;gap:2px;background:#e2c08a;font-size:1.26em}
+.data-grid b{background:#fffbeb;padding:.36em 1.12em}
+.data-grid b:nth-child(-n+3),.data-grid b:nth-child(3n+1){background:#ceeed8;color:#265f4c}
+.data-grid.multiplication b:last-of-type{background:#ffe493}
+/* 果园、分组、路线与测量 */
+.visual-array .lesson-picture,.visual-abacus .lesson-picture{container-type:size}
+.garden-array{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:.1em .25em;border-radius:.94em;background:#d9edbb;border:2px solid #9dc47e;box-shadow:0 .16em #79a55b;padding:.36em .62em;font-size:min(2.05em,calc((96cqh - 6px) / (var(--rows) * 1.14 + .68)),calc(67cqw / var(--cols)))}
+.garden-array>span{display:grid;place-items:center;border-radius:.3em;width:1.04em;height:1.04em}
+.garden-array>span.empty{background:#c4da9e;border:.045em dashed #779948}
+.garden-array>span.extra{background:#ffd18d}
+.garden-array>span:not(.empty) .sprite{filter:drop-shadow(0 .05em .035em #40562838)}
+.sow .garden-array{font-size:min(1.94em,calc(43cqh / var(--rows)),calc(68cqw / var(--cols)))}
+.sow .y-tools{margin-top:.24em}
+.pie-plates,.fair-split,.share-stock,.pack-stock,.pack-cart,.lamp-string{display:flex;align-items:center;justify-content:center;gap:.4em}
+.pie-plates>div{display:grid;grid-template-columns:repeat(var(--cols),1fr);border-radius:46%;padding:.46em .54em;font-size:1.38em;background:#fff;box-shadow:inset 0 0 0 .09em #fff,inset 0 0 0 .16em #80cabd,0 .16em #85b9a9}
+.fair-split{flex-direction:column;gap:.26em}
+.fair-split>div{display:flex;align-items:center;gap:.52em}
+.fair-split span{min-width:8.5em;min-height:2.14em;border-radius:1em;background:#f7ebc7;display:flex;align-items:center;justify-content:center}
+.fair-split .sprite{font-size:1.3em}
+.share-stock,.pack-stock{padding:.44em .82em;background:#ffebbb;border:1px dashed #d7a23e;border-radius:1em;gap:.1em;flex-wrap:wrap;max-width:97%;line-height:1.5}
+.share-stock .sprite,.pack-stock .sprite{font-size:1.34em}
+.guest-list>div{display:flex;align-items:center;flex-direction:column;gap:.51em}
+.diner{background:#fff9e6;color:#925034;font-size:1.16em;flex-direction:column;gap:0;padding:.22em .62em}
+.diner .sprite{font-size:3.18em}
+.year-board .diner:disabled{opacity:1}
+.take-back{font-size:.9em;min-height:1.9em}
+.share .group:last-child .y-key,.walk-board .y-key{font-size:1.05em}
+.pack-cart{min-height:3em}
+.pack-cart>span{position:relative;font-size:2.32em;line-height:1}
+.pack-cart b{position:absolute;inset:auto -.17em -.04em auto;font-size:.46em;background:#fffbe5;border-radius:1em;min-width:1.36em;border:1px solid #c38041}
+.compass-rose{display:flex;align-items:center;justify-content:center;gap:.85em;height:100%}
+.compass-rose svg{height:98%;max-width:68cqw}
+.compass-rose strong{max-width:6em;line-height:1.65;color:#334ca2}
+.campus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.38em;position:relative}
+.campus-grid>button,.campus-grid>span{display:flex;gap:.22em;align-items:center;justify-content:center;min-width:6em;background:#dcedbc;border:2px solid #9ac683;border-radius:.65em;padding:.22em .38em}
+.campus-grid .sprite{font-size:1.96em}
+.campus-grid .went{background:#94dfc5}
+.campus-grid .goal{border-color:#d8972c;background:#ffedb0}
+.campus-grid .here{background:#ffdb75;border-color:#eeac35}
+.campus-grid>strong{position:absolute;left:103%;top:0;font-size:1.14em;white-space:nowrap;color:#176a57}
+.walk-board .campus-grid>button{box-shadow:0 .14em #75a35a;min-height:3em}
+.walk-board .campus-grid{gap:.66em}
+.scale-bar{width:93%;position:relative;padding:0;max-width:min(93cqw,165cqh)}
+.scale-bar svg{display:block;width:100%}
+.scale-bar b{position:absolute;right:0;top:0;color:#ac6730;font-size:1.1em}
+.mark-line{width:8.7%;position:absolute;top:12%;height:86%;border-radius:.42em;transform:translateX(-50%)}
+.mark-line:hover,.mark-line:focus-visible{background:#f494421f;outline:2px solid #e4813e}
+.little-tools{display:flex;align-items:center;gap:1em;justify-content:center}
+.little-tools .sprite{font-size:5em}
+.little-tools .scale-bar{width:53%}
+.little-tools .scale-bar b{display:none}
+/* 时钟、数线、数位和算盘 */
+.clock-book{display:flex;align-items:center;font-size:min(6em,42cqh)}
+.time-setter,.time-setter>div>div,.schedule,.schedule>div{display:flex;align-items:center;justify-content:center}
+.time-setter{height:73%;max-width:100%;gap:1.8em}
+.time-setter .train-watch{height:100%;max-width:51%}
+.time-setter>div{display:grid;gap:.65em}
+.time-setter>div>div{gap:.68em}
+.time-setter .y-key{font-size:1.22em;padding:0;min-width:2.3em;min-height:2.23em}
+.time-setter span{width:2.66em;white-space:nowrap;font-size:1.25em}
+.schedule{gap:.8em}
+.schedule>div{flex-direction:column;gap:.11em;background:#ffedc5;width:6em;border-radius:1em;padding:.44em}
+.schedule .sprite{font-size:2.33em}
+.schedule b{font-size:1.23em;color:var(--mint)}
+.lamp-string{font-size:2.2em;gap:.2em}
+.lamp-string span{white-space:nowrap;border-bottom:.1em solid #e6b349;padding-bottom:.15em}
+.times-bars{display:grid;gap:.55em}
+.times-bars>div{display:flex;align-items:center;gap:.5em}
+.times-bars>div>span{display:flex}
+.times-bars>div>span>i{display:flex;width:min(4.33em,calc(60cqw / var(--n)));align-items:center;justify-content:center;background:#ffe293;border:2px solid #d89335;height:2.4em;overflow:hidden;border-radius:.32em}
+.times-bars>div:last-child>span>i{background:#b5e1cf;border-color:#51ae97}
+.times-bars .sprite{font-size:min(1.52em,calc(3.95em / var(--size)),calc(54cqw / var(--n) / var(--size)))}
+.times-bars b{white-space:nowrap}
+.ticket-line,.digit-sign{display:flex;gap:.58em;justify-content:center}
+.ticket-line b,.digit-sign span,.ten-bundles b{background:#ffebbe;display:grid;place-items:center;padding:.5em .56em;color:#7c4623;border-radius:.5em;border:2px solid #ebbc74}
+.ticket-line b{font-size:1.25em;min-width:4.1em;border-style:dashed}
+.ticket-line .now{background:#ffc450}
+.ten-bundles{display:grid;gap:.3em;grid-template-columns:repeat(5,1fr);font-size:1.25em}
+.digit-sign span{min-width:4em}
+.digit-sign b{font-size:1.79em;color:#127363}
+.number-rail{width:72%;position:relative;display:flex;justify-content:space-between;border-top:.19em solid #16776c;padding-top:.75em;margin-top:3.4em}
+.number-rail b:first-child{transform:translateX(-50%)}
+.number-rail b:nth-child(2){transform:translateX(50%)}
+.number-rail:before,.number-rail:after,.number-rail strong:after{content:"";width:.2em;height:1em;border-radius:1em;background:#16776c;position:absolute;left:0;top:-.63em}
+.number-rail:after{left:auto;right:0}
+.number-rail strong{position:absolute;bottom:calc(100% + .88em);transform:translateX(-50%);color:#c75625;font-size:1.4em}
+.number-rail strong:after{left:50%;top:110%;background:#e7883b}
+.soroban{position:relative;display:flex;font-size:min(1.42em,9.35cqh,7.06cqw);border:.28em solid #9d6030;box-shadow:0 .18em #663e23;border-radius:.48em;padding:.36em .4em;background:#ffe8b8;gap:.46em;margin-top:1.55em}
+.soro-rod{position:relative;width:2.72em;height:7.34em;background:linear-gradient(90deg,transparent 45%,#935827 46%,#d49558 53%,transparent 55%)}
+.soro-rod>b{position:absolute;top:-1.98em;left:50%;transform:translateX(-50%);white-space:nowrap;color:#703a1a}
+.soroban:after{content:"";position:absolute;background:#91532c;top:2.4em;left:0;width:100%;height:.24em;pointer-events:none}
+.soro-bead{position:absolute;left:0;top:calc(var(--off) - var(--shift,0em));width:100%;height:1em;display:grid;place-items:center;min-height:0}
+.soro-bead.against{--shift:1.06em}
+.peg-0{--off:0em}
+.peg-0.against{--shift:-1.04em}
+.peg-1{--off:3.34em}
+.peg-2{--off:4.34em}
+.peg-3{--off:5.34em}
+.peg-4{--off:6.34em}
+.soro-bead i{display:block;height:.95em;width:2.52em;border-radius:48%;border:1px solid #83502d;background:linear-gradient(#f6d295,#ba763b);box-shadow:inset 0 -.12em #75310030;pointer-events:none}
+.soro-bead.against i{background:linear-gradient(#ffb47a,#f36e4b);border-color:#b25430;box-shadow:inset 0 -.11em #af4417}
+.soroban.active{font-size:min(1.51em,7cqh)}
+/* 笔算、试商与数独 */
+.long-work{flex-direction:row;align-items:center;justify-content:center;gap:2.6em}
+.long-work .number-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.68em .57em}
+.wide-keypad,.division>div:last-child{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1em}
+.wide-paper,.divide-paper{font-size:min(2.28em,12.5cqh);font-family:"Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;letter-spacing:0;font-weight:750;color:#513420}
+.wide-paper{padding-left:1.04em;line-height:1.19}
+.wide-paper>div{display:grid;grid-template-columns:repeat(var(--width),1.16em);position:relative;gap:.05em}
+.wide-paper .carry-line{height:.68em;align-items:end}
+.wide-paper .carry-line small{font-size:.43em;color:#c95333;white-space:nowrap}
+.wide-paper .now{background:#ffebba}
+.wide-paper b{position:absolute;right:102%;font-weight:inherit}
+.answer-row{margin-top:.1em;padding-top:.18em;color:#1b8068}
+.answer-row:before{content:"";position:absolute;inset:0 -.05em auto -1.05em;border-top:.073em solid #6b4529}
+.year-board .cursor{background:#ffdf7d;color:#96541f;border-radius:.19em;box-shadow:0 0 0 .06em #f1a53e}
+.divide-paper{display:grid;text-align:right;font-size:min(2.25em,12.4cqh);padding-left:1.56em;line-height:1.24}
+.divide-paper>div,.divide-paper>span{position:relative;min-width:2.03em;padding-right:.17em;letter-spacing:.064em}
+.divide-paper>div{margin-top:.11em;border-top:.077em solid #754a31}
+.divide-paper>div:before{content:"";width:.48em;height:1.25em;border-right:.083em solid #754a31;position:absolute;right:100%;top:0;transform:skewX(-16deg);transform-origin:top}
+.divide-paper b{position:absolute;top:0;right:114%}
+.divide-paper>span:last-child{margin-top:.11em;color:#127562}
+.divide-paper>span:last-child:before{content:"";border-top:.071em solid #754a31;position:absolute;inset:-.085em 0 auto -.27em}
+.division .answer-keys{gap:.74em}
+.division .y-key{font-size:1.4em;min-width:2.72em}
+.sudoku{flex-direction:row;gap:2.33em}
+.snow-puzzle{display:grid;grid-template-columns:repeat(4,1fr);border:.12em solid #37615b;background:#fffdf7;font-size:min(2em,11.5cqh);line-height:1}
+.snow-puzzle>span{width:1.68em;height:1.68em;display:grid;place-items:center;border:1px solid #b6d3cd}
+.snow-puzzle>span:nth-child(4n+2){border-right:.09em solid #37615b}
+.snow-puzzle>span:nth-child(n+5):nth-child(-n+8){border-bottom:.09em solid #37615b}
+.snow-puzzle .cursor{border-radius:0;box-shadow:none}
+.snow-puzzle .written{background:#cef0d9;color:#106859}
+.sudoku .answer-keys{display:grid;grid-template-columns:repeat(2,1fr)}
+.progress-card{position:relative;font-size:1.45em;min-height:3em;border-style:dashed}
+.ticket-cards{gap:.88em}
+.step-round{right:-.43em;bottom:-.45em}
+.strip-cards .progress-card{background:#ffefcd;border:0;padding:.18em;font-size:1.03em}
+.story-panels,.story-frame{display:flex;align-items:center;justify-content:center;gap:.57em}
+.story-frame{flex-direction:column;justify-content:space-around;background:linear-gradient(#c6edfd 56%,#cbeba9 56%);padding:.36em .25em;width:8.12em;border:.12em solid #b87748;border-radius:.64em;box-shadow:inset 0 0 0 .18em #fff9dd;gap:.24em}
+.story-frame>b,.story-frame>small{background:#fff8df;color:#71462c;padding:.18em .5em;border-radius:.42em;white-space:nowrap;font-size:.95em}
+.story-frame>div{height:3.5em;display:grid;place-items:center}
+.story-frame>div>.sprite{font-size:3.45em}
+.story-frame>span{height:1.43em}
+.story-frame>span .sprite{font-size:1.18em}
+.tale-items{display:flex;flex-wrap:wrap;width:3.2em;gap:.04em;justify-content:center}
+.tale-items .sprite{font-size:1.44em}
+.make-story .answer-keys .sprite{font-size:1.72em}
+.comic-modal{text-align:center;gap:.88em;align-items:center}
+.comic-modal .story-panels{font-size:min(3.13vw,1.22em)}
+@media(max-aspect-ratio:11/10){
+ .autumn{--portrait:var(--autumnTall)}
+ .winter{--portrait:var(--winterTall)}
+ .map-wrap.autumn{background:linear-gradient(#97d6fd 0,#ccedfe 12%,#fee58b 54%,#e5c663 94%,#a6c344)}
+ .map-wrap.winter{background:linear-gradient(#537dcb 0,#d2e5fb 14%,#d8e6fa 52%,#c6d3f7 96%)}
+ :is(.autumn,.winter) .map-world:before{inset:-11% 0 auto;height:13%;background:var(--portrait) center top/100% 1100% no-repeat;mask-image:linear-gradient(black 40%,transparent)}
+ :is(.autumn,.winter) .map-world{top:9%;bottom:8.4%;background:none}
+ :is(.autumn,.winter) .map-world:after{content:"";position:absolute;inset:0;background:var(--portrait) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 8%,#000 93%,transparent);z-index:-1}
+ .map-header .review-now{position:fixed;right:3vw;top:auto;bottom:13.55dvh}
+ .guide-btn{bottom:9.4dvh}
+ .guide-btn .speech{max-width:48vw}
+ .guide-btn .sprite{font-size:min(22vw,12.4dvh)}
+ .second-play .arena{width:94vw;top:25.6%;height:53%;padding:.86em .6em 1.05em}
+ .year-board{font-size:min(4.05cqw,5.57cqh);gap:1.12em}
+ .lesson-cue{flex-direction:column;gap:.33em}
+ .y-title{font-size:1.16em}
+ .answer-keys{gap:.74em}
+ .answer-keys .y-key{font-size:1.46em;min-width:3.23em;padding:.38em .55em;min-height:2.42em}
+ .answer-keys.medium .y-key{font-size:1.16em;min-height:3.08em;padding:.3em .37em}
+ .answer-keys.wordy .y-key{max-width:30cqw;font-size:1.08em;min-height:3.18em;padding:.4em .4em}
+ .answer-keys.count-4 .y-key{min-width:2.76em}
+ .flash-card.equation{font-size:1.76em}
+ .flash-card.story{font-size:1.25em;line-height:1.56}
+ .flash-card.story .sprite{font-size:2.52em}
+ .number-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.64em}
+ .number-keys .y-key{font-size:1.46em;width:2.31em;min-height:2.16em}
+ .number-keys .y-key,.y-tools .y-key,.answer-controls .y-key{min-height:max(2.16em,38px)}
+ .answer-controls .ok-btn,.year-board .ok-btn{font-size:1.22em}
+ .fruit-tray{max-width:16.8em;gap:.43em}
+ .fruit-slot{width:2.58em}
+ .bins{gap:.48em}
+ .basket-key{font-size:1.08em;min-width:4.78em;padding:.42em}
+ .basket-key .sprite{font-size:2.62em}
+ .pie-plates{flex-wrap:wrap;max-width:20em;gap:.54em}
+ .pie-plates>div{font-size:1.15em}
+ .diner{font-size:1.06em;padding:.38em}
+ .take-back{font-size:1em;min-height:2.3em}
+ .campus-grid{font-size:1.02em}
+ .campus-grid>strong{left:auto;right:0;top:-1.53em}
+ .walk-board .campus-grid{margin-top:1em}
+ .time-setter{height:auto;gap:.67em}
+ .time-setter>div>div{gap:.32em}
+ .time-setter .y-key{min-width:2.28em}
+ .time-setter span{font-size:1.08em}
+ .visual-dial .train-watch{max-width:90%}
+ .ticket-line{gap:.28em}
+ .ticket-line b{font-size:1.05em;padding:.55em .29em}
+ .digit-sign{gap:.29em}
+ .digit-sign span{padding:.61em .38em}
+ .soroban.active{font-size:min(1.68em,7.28cqh)}
+ .long-work,.sudoku{flex-direction:column;gap:1.05em}
+ .long-work .number-keys{gap:.52em}
+ .wide-keypad,.division>div:last-child{gap:.52em}
+ .wide-paper{font-size:min(2.27em,10.52cqh)}
+ .divide-paper{font-size:min(2.33em,11.42cqh)}
+ .snow-puzzle{font-size:min(2.05em,10cqh)}
+ .sudoku .answer-keys{display:flex}
+ .story-frame{width:7.28em}
+ .story-frame>span .sprite{font-size:1em}
+ .strip-cards .progress-card{font-size:.94em}
+ .ticket-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.26em}
+ .scale-bar{width:100%;max-width:none}
+ .mark-line{height:126%;top:-6%}
+}
+@media(max-height:600px) and (min-aspect-ratio:11/10){
+ .second-play .prompt-bubble{font-size:min(3.8dvh,2.65vw);padding:.22em .6em}
+ .second-play .prompt-bubble .listen{min-height:30px;min-width:30px}
+ .second-play .arena{width:83vw}
+ .second-play .feedback .explain{font-size:min(3.3dvh,2.1vw)}
+ .year-board{font-size:min(2.56cqw,6.45cqh)}
+ .year-board .ok-btn{min-height:2.45em}
+}
+@media(max-width:370px){
+ .guide-btn .speech{font-size:.88em}
+ .guide-btn{bottom:10.15dvh}
+ .guide-btn .sprite{font-size:11.35dvh}
+ .second-play .arena{height:52%}
+ .number-keys .y-key{min-height:2em}
+ .year-board{gap:.73em}
+ .long-work{gap:.6em}
+ .second-play .prompt-bubble{font-size:4.38vw}
+ .answer-keys.wordy .y-key{max-width:29cqw;font-size:1.03em}
+ .second-play .explain{font-size:3.75vw;padding:.44em .54em}
+}
 </style>
 </head>
 <body>
@@ -1107,11 +1514,12 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 (()=>{'use strict';
 const syncURL="https://ep-fancy-sound-bijrk6zs.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1/rpc/sprout_sync",authURL="https://ep-fancy-sound-bijrk6zs.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth/token/anonymous";
 // 只在网页版使用。插图下载期间先显示可点数的图标，失败时保留它们。
-(()=>{
+const preparePicture=(()=>{
   const root=document.documentElement;
   const icons={
     treasures:['🍓','⭐','🍎','🥕','🐚','🌰','🌻','🍪','🍰','🐟','🌼','🍄','🧺','📖','🏡','🎡'],
     friends:['🐱','🐶','🐿️','🐻','🐼','🦌','🐥','🐧','🦭','🐳','🐢','🐙','🦦','🐷','🦄','🦊'],
+    souvenirs:['🍎','🌾','🥧','🔔','🌉','🧵','🎠','🎈','⏰','🎁','🏠','🎄','📮','📚','🏰','🚂'],
     bunny:['🐰','🐰','🐰','🐰']
   };
   function standIn(name){
@@ -1121,13 +1529,20 @@ const syncURL="https://ep-fancy-sound-bijrk6zs.apirest.c-5.ap-southeast-1.aws.ne
     const body=tiles.map((s,i)=>'<text x="'+(i%n*100+50)+'" y="'+(Math.floor(i/n)*100+77)+'">'+s+'</text>').join('');
     return '<svg xmlns="http://www.w3.org/2000/svg" width="'+n*100+'" height="'+n*100+'"><g text-anchor="middle" font-size="76" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">'+body+'</g></svg>';
   }
-  for(const name of ['treasures','bunny','logo','friends']){
+  const requested=new Set();
+  function load(name){
+    if(requested.has(name))return;
+    requested.add(name);
+    const url=getComputedStyle(root).getPropertyValue('--'+name).match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+    if(!url)return;
     root.style.setProperty('--'+name,'url("data:image/svg+xml,'+encodeURIComponent(standIn(name))+'")');
     const image=new Image();
     image.fetchPriority=name==='friends'?'low':'auto';
     image.onload=()=>root.style.removeProperty('--'+name);
-    image.src='./art/'+name+'.webp';
+    image.src=url;
   }
+  load('logo');
+  return load;
 })();
 
 /* 每个地点有一个朋友。每个任务按顺序放三个短挑战，可随时离开、接着玩。 */
@@ -1270,17 +1685,165 @@ const course=[
     ['彩虹项链','重复图案、数字规律、纠错','pattern patternHard oddPattern'],
     ['跳格子','数列的增减规律与递推','jump2 jump5 jumpDown'],
     ['小括号列车','比较运算顺序、先算小括号里的式子','plainTrain innerPlus innerMinus']
+  ]),
+  // 二年级沿用前 16 个地点的编号，新增地点只往后接。
+  place('苹果小屋','一 · 分类与整理',[17.8,74.7],'彩云王宫的花火落进了苹果园！先帮莓莓整理行李，一起去飞行节。','篮子排好啦！莓莓送你一颗系着蝴蝶结的苹果。',[
+    ['分好果篮','给同一批物品按不同标准分类','fruitKind fruitSize fruitBoth'],
+    ['贴纸记录员','象形统计图、数一数、填一填','fruitChart fruitTable fruitMost'],
+    ['两层小货架','逐层分类、按两个条件找物品','fruitRed fruitGreen fruitPair'],
+    ['出发清单','同一批物品的总数、比较和推理','fruitDiff fruitTotal fruitSame']
+  ]),
+  place('麦穗农场','二 · 1～6 的表内乘法',[22.7,37.3],'小狗布丁种了好多向日葵。怎样才能很快数完一整片花田？','麦穗闪起了金光！带上它，给下一站的馅饼添点香气。',[
+    ['一排又一排','相同加数、几个几、连加','rowBuild rowRead rowPlus'],
+    ['加法变魔术','乘法的含义、算式读法和各部分名称','rowTimes rowWords rowParts'],
+    ['五瓣花','从五个五个数到 5 的乘法口诀','plant5 chant5 mul5'],
+    ['双生叶','2 的乘法口诀，1 和几相乘','plant2 chant2 mul1'],
+    ['三叶草','3 的乘法口诀和交换因数','plant3 chant3 flip3'],
+    ['四方田','4 的乘法口诀、按行或列计算','plant4 chant4 flip4'],
+    ['多了一朵','乘加，分组后还有多的','rowExtra extraCalc extraStory'],
+    ['缺角花田','乘减，先补齐再减去','rowMiss missCalc missStory'],
+    ['六格蛋盒','6 的乘法口诀和相邻口诀','plant6 chant6 mul6'],
+    ['农场小铺','区分加法与乘法、购物与计算','addOrTimes farmBill farmBudget']
+  ]),
+  place('馅饼工坊','三 · 1～6 的表内除法',[36.5,58.5],'刚出炉的馅饼香喷喷！小松鼠想让每位客人都分到同样多。','每个人都尝到了甜馅饼。咦，盘子底下有一张校园邀请卡！',[
+    ['公平地分','判断平均分、动手等分','fairPick fairShare fairAgain'],
+    ['每袋装几个','按指定个数分一份，求份数','bag3 bag4 bagCount'],
+    ['认识除号','除法的含义、读写、被除数、除数和商','divWrite divRead divParts'],
+    ['同一盘点心','等分和包含两种分法与算式','pieEach pieBags pieCompare'],
+    ['找口诀','用 2～5 的乘法口诀求商','missingProd div3 div5'],
+    ['乘除好朋友','乘除法的联系、一句口诀写算式','family4 family5 family6'],
+    ['六人茶会','用 6 的乘法口诀求商、验证','div6 divFactor divCheck'],
+    ['派对账单','求每份、求份数、区分乘除法','pieBill pieMoney timesOrDiv']
+  ]),
+  place('铃铛学校','实践 · 校园小导游',[48,34.2],'校园铃铛叮咚响！小熊可可想请你带大家走到南边的彩带桥。','路线牌画好啦！把金铃铛系在篮子上，听，风吹过来了。',[
+    ['太阳升起','东南西北和相对方向','sunEast faceEast faceTurn'],
+    ['做方向牌','方向牌、地图方位、确定北方','compass compassMap compassBack'],
+    ['校园访客','说清参照物和相反方向','schoolEast schoolWest schoolOther'],
+    ['跟我走','两步路线、自主选择路线和读出口图','tourPath tourFree tourExit']
+  ]),
+  place('彩带桥','四 · 厘米和米',[49.2,77.8],'桥上的彩带短了一截。团团带来一把尺，我们一起量一量吧。','彩带绕过了小桥，系成一个大大的蝴蝶结。',[
+    ['一样长吗','比较长度和统一计量单位','unitSame unitCm unitStart'],
+    ['小尺量量','从 0 或其他刻度起测量，读出长度','ruleZero ruleGap ruleDiff'],
+    ['寻找一米','米、厘米和单位选择','unitMetre unitPick unitChange'],
+    ['换把尺子','1 米等于 100 厘米，比较与换算','metres metreJoin metreCompare'],
+    ['画小桥','认识线段、数线段、画指定长度线段','segmentPick segmentCount drawLine'],
+    ['彩带够吗','选测量方法、估量、解决长度问题','ruleTool ruleEstimate ruleCut']
+  ]),
+  place('云朵裁缝店','实践 · 身体上的尺子',[61,55.6],'桃桃要为气球缝一面旗。没带尺子时，身体也能帮上忙！','针线盒里送出一卷云朵线。再过一站，就能坐上热气球啦！',[
+    ['藏起来的尺','认识一拃、一步、一庹','spanName stepName armName'],
+    ['我的小记录','测量和记录身体尺、理解人的差异','spanRead stepRead spanDiff'],
+    ['旗子的长度','用身体尺估测，选择方法、检验','spanUse stepUse spanCheck']
+  ]),
+  place('木马乐园','五 · 7～9 的表内乘、除法',[81.4,72.8],'每匹木马要挂一串灯。金宝邀请你来点灯，让气球找到起飞的路！','木马转了一圈又一圈，整座山谷都亮起来了。',[
+    ['七色灯','7 的乘法口诀、点阵和应用','plant7 chant7 mul7'],
+    ['八音盒','8 的乘法口诀和相邻推算','plant8 chant8 mul8'],
+    ['九颗星','9 的乘法口诀、和十的联系','plant9 chant9 mul9'],
+    ['口诀风车','乘法口诀表、补因数、乘法比较','tableHole mulFactor mulCompare'],
+    ['七彩座位','用 7 的乘法口诀求商','div7 family7 seat7'],
+    ['八辆马车','用 8 的乘法口诀求商','div8 family8 seat8'],
+    ['九串铃铛','用 9 的乘法口诀求商','div9 family9 seat9'],
+    ['反向小火车','乘除互逆、填数和验算','divHole divSwap divJudge'],
+    ['游园套票','求总数、每份数、份数和余钱','ticketTotal ticketEach ticketCount'],
+    ['两站的路','连续两问和乘除法综合应用','seatStory seatStay seatNext']
+  ]),
+  place('心愿气球','六 · 复习与关联',[82.7,39.6],'星星把花火装进了心愿气球。把三盏航灯点亮，就能飞向雪地车站！','气球飞过白云，落在极光镇。快看，雪地里的小火车在等你！',[
+    ['装好行李','数与运算、数据分类','fruitBoth mul6 div8'],
+    ['缆绳和航向','图形的位置与测量','tourPath drawLine metreJoin'],
+    ['飞向雪镇','数量关系、乘除联系与两问','family9 flightBags flightLights']
+  ]),
+  place('雪地车站','实践 · 时间在哪里',[14.6,76.5],'还记得那只心愿气球吗？阿蓝接住了你。先拨好车站的钟，才赶得上星光列车。','当！钟声响了。把小闹钟装进口袋，一起去送冬日礼物吧！',[
+    ['车站大钟','钟面、整时、时针和分针','timeHands timeHour timeHalf'],
+    ['拨好分针','大格小格、几时几分、读写时刻','timeFive timeFine timeSet'],
+    ['一秒有多长','秒、分、时，进率和选择单位','timeSecond timeUnits timeSixty'],
+    ['时间的故事','经过时间、推算出发和到达时刻','timePast timeLater timeBefore'],
+    ['时间小书','整理作息、选择时刻、分享计时经验','timeBook timeTrip timeTool']
+  ]),
+  place('礼物货站','一 · 有余数的除法',[24,38],'海豹船长捎来一车礼物。最后几个装不满一箱，怎么办呢？','礼物一件也没落下！小小的余数，原来这么重要。',[
+    ['最后一盒','摆一摆、分一分，从整除到有余数','packFull packLeftover remRead'],
+    ['余数的秘密','余数小于除数、确定可能的余数','remBound remMax remDivisor'],
+    ['第一张货单','认识除法竖式，商、积、差各自的意义','longFull longStart longName'],
+    ['试一试商','用乘法口诀试商，调大或调小','tryBig trySmall longTrial'],
+    ['验货员','被除数、除数、商、余数之间的关系','remBack remCheck longMore'],
+    ['都要坐上车','有余数的实际问题，按需要多一辆','remCar remBoat remBox'],
+    ['装满再发车','最多和至少，结合情境舍余或进一','remBuy remFull remChoice'],
+    ['彩灯列车','按周期排列，余数为零和不为零','cycleStart cycleEnd cycleMore']
+  ]),
+  place('姜饼小屋','二 · 数量间的乘除关系',[36.4,58.8],'小鲸泡泡画了两盘姜饼。你发现了吗？大盘里正好有好几个小盘那么多。','姜饼屋亮灯了。糖霜在雪地里画出了一条指向星树的小路。',[
+    ['比一比','一份量、几份、认识倍','timesUnit timesGroup timesDraw'],
+    ['正好几倍','求一个数是另一数的几倍','timesHow timesBars timesWord'],
+    ['变出几倍','求一个数的几倍是多少','timesMake timesMore timesCook'],
+    ['找回一份','已知一个数的几倍是多少，反求这个数','timesBase timesBack timesFind'],
+    ['几倍还是多几','区分倍数和相差关系、选择运算','timesDiff timesChoose timesLess'],
+    ['再问一句','两问有联系，先求倍数对应量再求和差','timesSum timesGap timesLeft'],
+    ['小小提问家','根据条件提出能解答的问题','askEach askTotal askTimes'],
+    ['缺的一句话','根据问题补条件、检查和验证','needEach needTotal needTimes']
+  ]),
+  place('万灯星树','三 · 万以内数的认识',[52.5,34.5],'海龟豆豆数着树上的灯，数到九百九十九就停下了。下一颗叫什么？','一万盏灯把雪地照得亮晶晶，邮局的招牌也能看见啦。',[
+    ['数到一千','十个百是一千、跨百和跨千数数','count100 countFull countNext'],
+    ['千以内的灯','数位、数的组成、千以内读写','placeSmall writeSmall readSmall'],
+    ['再多一颗','千、万的进率，数位顺序表、满万','countK placeOrder countWan'],
+    ['认识算盘','上珠和下珠的值，靠梁计数、定位','beadTop beadRead beadSet'],
+    ['万灯齐亮','万以内数的组成与数位值','placeValue placeBuild placeZero'],
+    ['读给星星听','万以内读数，中间和末尾的零','readFour readZero readEnd'],
+    ['写上灯牌','按读法写数，空位补零','writeFour writeZero writeEnd'],
+    ['排好车号','比较大小、排序、在数线上找位置','bigCompare bigOrder bigLine'],
+    ['差不多多少','估数、近似数、准确数','nearHundred nearGroup nearChoose'],
+    ['整百快算','整百整千加减和跨千运算','easyAdd easySub easyAcross'],
+    ['谁的灯更多','规律、组成、简单加减综合应用','countDown placeSwap easyStory']
+  ]),
+  place('星光邮局','四 · 万以内的加法和减法',[52.5,78.8],'章鱼博士想给四季的朋友寄信。先来帮它算清楚两车信件有多少封！','信件都寄走啦。最后一个空信封，留给你自己的故事。',[
+    ['对齐邮票','相同数位对齐，不进位加法和不退位减法','wideAlign widePlain widePlainSub'],
+    ['进一颗星','一次进位加法，进位的位置','wideCarry wideCarry10 wideCarryK'],
+    ['星光接力','连续进位、和的位数增加','wideChain wideGrow wideFour'],
+    ['借一束光','退位减法，从高一位退一作十','wideBorrow wideBorrow10 wideBorrowK'],
+    ['穿过零','连续退位、隔位退位减法','wideAcross wideZero wideZeros'],
+    ['检查加法','加数与和、未知加数、验算','partSum partAdd addVerify'],
+    ['检查减法','差、被减数与减数、验算','partSub partMin subVerify'],
+    ['够不够','估算、判断、选择估算或精确计算','estAdd estSub estExact'],
+    ['信件到站','解决实际问题和检验结果','mailCount mailRemain mailCheck'],
+    ['四格数独','数独游戏，横行、竖列、小宫不重复','sudokuOne sudokuPair sudokuFour']
+  ]),
+  place('绘本小站','实践 · 数学连环画',[69.2,56.2],'小猪糖糖找出一本空白书。把飞行节和列车上的经历，画给一年级的朋友看！','你的连环画装订好啦！翻开最后一页，极光正从纸上升起来。',[
+    ['分享会','读图、找条件和问题，讲清图意','comicRead comicQuestion comicMath'],
+    ['我是小画家','按条件摆图、补画、编数学故事','comicDraw comicPack comicFinish'],
+    ['小小故事会','排好画面、选算式、讲结局','comicOrder comicExpr comicEnd']
+  ]),
+  place('极光宫殿','五 · 复习与关联',[85.5,28.1],'独角兽星星还带着第一颗花火。用你学到的办法，点亮四季的天空吧！','春天的草莓、夏天的贝壳、秋天的气球，在冬夜变成了极光。星光列车开回花园啦！',[
+    ['星光车票','时间、万以内读写与比较','timeSet writeZero bigCompare'],
+    ['雪花密码','数与运算、试商、笔算和验算','longMore wideChain wideZero'],
+    ['四季重逢','数量关系和实际问题','timesSum remCar lastLights']
   ])
 ];
-const books = [course.slice(0,7),course.slice(7,15),course.slice(15)];
+const books = [course.slice(0,7),course.slice(7,15),course.slice(15,16),course.slice(16,24),course.slice(24)];
+const mainBooks=[0,1,3,4]; // 2 是原来的游乐场，保留旧存档位置。
+const bookNames=['一年级上册','一年级下册','游乐场','二年级上册','二年级下册'];
+const mapNames=['spring','sea','','autumn','winter'];
+const routes=['森林探险','海岛寻宝','','风铃谷飞行节','极光镇星光列车'];
+const guests=[0,1,2,3,4,5,6,14,7,8,9,10,11,13,14];
+const souvenirs=['蝴蝶结苹果','金麦穗','苹果馅饼','金铃铛','彩带桥','云朵线','旋转木马','心愿气球','玫瑰闹钟','冬日礼物','姜饼屋','万灯星树','星光邮箱','故事书','极光宫殿','星光列车'];
+const hostId=i=>i<16?i:guests[i-16];
 course.forEach((c,i)=>{
   c.id=i;
-  c.book=i<7?0:i<15?1:2;
+  if(i>=16)for(const level of c.levels)level.steps=level.steps.map(k=>'y2_'+k);
+  c.book=books.findIndex(list=>list.includes(c));
   c.no=books[c.book].indexOf(c)+1;
   c.levels.forEach((l,j)=>{l.id=`${i}-${j}`;l.area=i;l.index=j;});
 });
 const levels = course.flatMap(c=>c.levels);
 const levelById = Object.fromEntries(levels.map(l=>[l.id,l]));
+
+const comicPicks=[[0,1,5],[0,2,7],[2,3,4],[2,3,5]];
+
+// 各年级各记一本最近翻开的书，旧存档按当前正在玩的那册补齐。
+function recentBooks(p){
+  return [0,3].map((first,i)=>{
+    const valid=b=>b===first||b===first+1;
+    if(valid(p.book))return p.book;
+    const saved=p.recent?.[i];
+    if(valid(saved))return saved;
+    return first+Number(!!p.last?.[first+1]&&!p.last?.[first]);
+  });
+}
 
 const range = (n,from=0)=>Array.from({length:n},(_,i)=>i+from);
 const tens = n=>Math.floor(n/10);
@@ -1308,6 +1871,7 @@ function makeTask(code,seed=1){
     return mix([n,...alt.slice(0,2)]);
   };
   const game=(kind,ask,guide,why,params)=>({code,kind,ask,guide,why,...params});
+  if(code.startsWith('y2_'))return secondTask(code.slice(3),{game,rand,one,mix,nearby});
   const choose=(ask,view,answer,choices,guide,why)=>game('choose',ask,guide,why,{answer,view,choices});
   const number=(ask,view,n,guide,why,lo=0,hi=100,extra=[])=>choose(ask,view,n,nearby(n,lo,hi,extra),guide,why);
   const order=(list,desc=false)=>{
@@ -1781,6 +2345,427 @@ const rel=(mode)=>{
   }
 }
 
+// 二年级的题面、操作和讲解共用同一份数据。课内以 1～9 为因数。
+function readWan(n){
+  if(n===10000)return '一万';
+  if(n<100)return chinese(n);
+  let text='',zero=false;
+  for(const [i,c] of [...String(n).padStart(4,'0')].entries()){
+    if(+c){text+=(zero?'零':'')+chinese(+c)+'千百十个'[i].replace('个','');zero=false;}
+    else if(text)zero=true;
+  }
+  return text;
+}
+function rhyme(a,b){
+  const v=a*b;
+  return chinese(Math.min(a,b))+chinese(Math.max(a,b))+(v<10?'得':v===10?'一':'')+chinese(v);
+}
+const watchText=(h,m)=>h+':'+String(m).padStart(2,'0');
+const sayTime=(h,m)=>h+' 时'+(m?' '+m+' 分':'整');
+const cardinal=['北','东','南','西'];
+const campus=['花坛','书屋','食堂','音乐室','操场','校门','画室','礼堂','出口'];
+function secondTask(code,{game,rand,one,mix,nearby}){
+  const alt=(n,extra=[],limit=10000)=>{
+    const candidates=[...new Set([...extra,...mix([n+1,n-1,n+2,n-2]),n+10,n-10])].filter(v=>v!==n&&v>=0&&v<=limit);
+    return mix([n,...candidates.slice(0,2)]);
+  };
+  // 每一小步只问一个问题。做完的步骤保留在画面上。
+  const trail=(ask,pic,parts,why)=>{
+    const prompts=parts.map(p=>p[0]),hints=parts.map(p=>p[3]);
+    const answer=parts.map(p=>p[1]),options=parts.map(p=>p[2]||alt(p[1]));
+    return game('trail',ask,hints[0],why,{pic,prompts,hints,answer,options});
+  };
+  const quiz=(ask,pic,answer,choices,guide,why)=>trail(ask,pic,[['',answer,choices,guide]],why);
+  const pick=(ask,pic,correct,wrong,guide,why)=>quiz(ask,pic,correct,mix([correct,...wrong]),guide,why);
+  const entry=(ask,pic,n,guide,why)=>game('entry',ask,guide,why,{pic,n});
+  const task=(ask,story,a,b,op,unit='个')=>{
+    const n=op==='×'?a*b:op==='÷'?a/b:op==='＋'?a+b:a-b;
+    const method={'×':'已知每份数和份数，求总数用乘法。','÷':'把总数平均分，用除法。','＋':'两部分合起来，用加法。','−':'从总数中去掉一部分，用减法。'}[op];
+    return trail(ask,['story',story],[['先选运算符号',op,['＋','−','×','÷'],method],[a+' '+op+' '+b+' ＝ 多少'+unit+'？',n,null,`算一算 ${a}${op}${b}。`]],`${a}${op}${b}＝${n}，答案是 ${n} ${unit}。`);
+  };
+  const facts=(a,b)=>`${a}×${b}＝${a*b}。${rhyme(a,b)}。`;
+  const solveDiv=(a,b)=>`想 ${b}×几＝${a}。${rhyme(b,a/b)}，所以 ${a}÷${b}＝${a/b}。`;
+  if(code.startsWith('fruit')){
+    // 0 小红、1 大红、2 小绿、3 大绿，每盘至少各有一个。
+    const fruit=mix([0,1,2,3,...range(rand(3,6)).map(()=>rand(0,3))]);
+    const red=fruit.filter(v=>v<2).length,green=fruit.length-red;
+    const big=fruit.filter(v=>v%2).length,small=fruit.length-big;
+    const counts=range(4).map(i=>fruit.filter(v=>v===i).length);
+    const boxes=['小红果','大红果','小绿果','大绿果'];
+    if(['fruitKind','fruitSize','fruitBoth'].includes(code)){
+      const k=code==='fruitKind'?0:code==='fruitSize'?1:2;
+      const labels=[['红果','绿果'],['小果','大果'],boxes][k];
+      const answer=fruit.map(v=>[v>>1,v%2,v][k]);
+      const guide=['看果皮的颜色，点红果篮或绿果篮。','这次只看大小，不用管颜色。','先认颜色，再比大小，点两个条件都对的篮子。'][k];
+      return game('basketSort',['按颜色，把苹果送进果篮','换个分法，这次按大小分','先看颜色，再按大小分'][k],guide,labels.map((name,i)=>name+' '+answer.filter(v=>v===i).length+' 个').join('，')+'。',{fruit,labels,answer});
+    }
+    const tray=['fruit',fruit],chart=['chart2',red,green];
+    const table=['tally',counts];
+    const countOf=i=>[boxes[i]+'有几个？',counts[i],alt(counts[i]),'找到颜色相同的，再看大小。'];
+    switch(code){
+      case 'fruitChart':return quiz('每个圆点代表一个苹果，红果有几个？',chart,red,null,'先找到红果这一行。','一个点算一个，红果有 '+red+' 个。');
+      case 'fruitTable':return trail('看着苹果，填好收货单',tray,[['红果有几个？',red,null,'只数红苹果。'],['绿果有几个？',green,null,'只数绿苹果。']],`红果 ${red} 个，绿果 ${green} 个，一共 ${fruit.length} 个。`);
+      case 'fruitMost':return quiz('哪一篮的苹果多？',chart,red===green?'一样多':red>green?'红果':'绿果',['红果','一样多','绿果'],'上下一一对齐，看哪行伸得更长。',`红果 ${red} 个，绿果 ${green} 个。${red===green?'两篮一样多。':(red>green?'红果':'绿果')+'多。'}`);
+      case 'fruitRed':return trail('只看红果，分别数一数',tray,[countOf(0),countOf(1)],`小红果加大红果，${counts[0]}＋${counts[1]}＝${red}。`);
+      case 'fruitGreen':return trail('只看绿果，分别数一数',tray,[countOf(2),countOf(3)],`小绿果加大绿果，${counts[2]}＋${counts[3]}＝${green}。`);
+      case 'fruitPair':return quiz('表里一共有几个大果？',table,big,null,'只看大果那一列，把两种颜色的数量相加。',`${counts[1]}＋${counts[3]}＝${big} 个大果。`);
+      case 'fruitDiff':return quiz('红果和绿果相差几个？',chart,Math.abs(red-green),null,'用较多的数量减去较少的数量。',`${Math.max(red,green)}−${Math.min(red,green)}＝${Math.abs(red-green)}。`);
+      case 'fruitTotal':return quiz('这批苹果一共有几个？',table,fruit.length,null,'可以把四格相加，每个苹果只数一次。',`按颜色算 ${red}＋${green}，按大小算 ${small}＋${big}，都是 ${fruit.length}。`);
+      case 'fruitSame':return pick('同一批苹果换种分法，什么不变？',tray,'总个数',['每篮个数','分类标准'],'苹果只换篮子，没有增加，也没有拿走。','分类标准变了，苹果总数还是 '+fruit.length+' 个。');
+    }
+  }
+  const pattern=code.match(/^(plant|chant|mul|flip|div|family|seat)([1-9])$/);
+  if(pattern){
+    const kind=pattern[1],b=Number(pattern[2]),a=rand(kind==='plant'?2:1,b===1?5:b),n=a*b;
+    const help=`每行 ${b} 朵，有 ${a} 行。可以一行一行地数。`;
+    if(kind==='plant')return game('sow',`种 ${a} 行花，每行 ${b} 朵`,'每点一次种下一行。数够行数，点“好了”。',`${a} 个 ${b}。${facts(a,b)}`,{a,b,item:6});
+    if(kind==='chant'){
+      return trail('补上花田里的口诀',['array',a,b,0],[[chinese(a)+chinese(b)+'……',n,nearby(n,1,81,[n+b,n-b]),help],[`${a}×${b}＝？`,n,nearby(n,1,81,[a+b]),'刚才说的口诀可以帮忙。']],facts(a,b));
+    }
+    if(kind==='mul')return entry('点数字，算出花田的总数',['equation',`${a} × ${b} ＝ ?`],n,b===1?'一个几还是几。':help,facts(a,b));
+    if(kind==='flip')return trail('转个方向看花田',['array',a,b,0],[[`按行看，${a}×${b} 是多少？`,n,null,help],[`按列看，${b}×${a} 是多少？`,n,null,'没有增加，也没有拿走。']],`${a}×${b} 和 ${b}×${a} 都是 ${n}。`);
+    if(kind==='div')return entry('想乘法口诀，求商',['equation',`${n} ÷ ${b} ＝ ?`],a,`想 ${b} 乘几得 ${n}。`,solveDiv(n,b));
+    if(kind==='family')return trail('一句口诀，接好乘法和除法',['rhyme',rhyme(a,b)],[[`${a} × ${b} ＝ ?`,n,null,help],[`${n} ÷ ${a} ＝ ?`,b,null,`${a} 乘几得 ${n}？`],[`${n} ÷ ${b} ＝ ?`,a,null,`几乘 ${b} 得 ${n}？`]],`积除以一个因数，就得到另一个因数。${rhyme(a,b)}。`);
+    return task('可以坐满几排？',`${n} 位客人，每排坐 ${b} 人。`,n,b,'÷','排');
+  }
+  if(code.startsWith('row')||['extraCalc','extraStory','missCalc','missStory'].includes(code)){
+    const a=rand(2,4),b=rand(3,5),n=a*b;
+    const pic=['array',a,b,0],help=`每行 ${b} 朵，每行一样多。数数有几行。`;
+    const repeated=Array(a).fill(b).join('＋');
+    const product=`${a}×${b}`;
+    switch(code){
+      case 'rowBuild':return game('sow',`每行 ${b} 朵，种好 ${a} 行`,'点“种一行”，每次增加同样多的花。',`${a} 个 ${b}，连起来是 ${repeated}＝${n}。`,{a,b,item:6});
+      case 'rowRead':return trail('读懂这片小花田',pic,[['每行有几朵？',b,null,'只数第一行。'],['一共有几行？',a,null,'从上往下数。']],`有 ${a} 行，每行 ${b} 朵，就是 ${a} 个 ${b}。`);
+      case 'rowPlus':return pick('按行数，哪道加法算式合适？',pic,repeated,[b+'＋'+(b+1),Array(a+1).fill(b).join('＋')],help,`${repeated}＝${n}，加数都一样！`);
+      case 'rowTimes':return pick('把这道连加写成乘法',['equation',repeated],product,[a+'＋'+b,a+'×'+(b+1)],`数一数有几个 ${b} 相加。`,`${repeated} 可以写成 ${a}×${b} 或 ${b}×${a}。`);
+      case 'rowWords':return pick('这道算式怎样读？',['equation',product],a+' 乘 '+b,[a+' 加 '+b,a+' 减 '+b],'两条斜线交叉的符号是乘号，读作“乘”。',`${product} 读作 ${a} 乘 ${b}，得 ${n}。`);
+      case 'rowParts':return trail('给算式里的数字找名字',['equation',product+'＝'+n],[[a+' 和 '+b+' 叫什么？','因数',['因数','和','积'],'相乘的两个数都叫因数。'],['结果 '+n+' 叫什么？','积',['差','积','因数'],'乘法计算出的结果叫积。']],'因数乘因数，得到积。');
+    }
+    const plus=code.includes('Extra')||code.startsWith('extra'),d=rand(1,b-1),op=plus?'＋':'−',result=n+(plus?d:-d);
+    const expr=product+op+d;
+    const guide=plus?'先算整齐的几行，再加上单独的花。':'先把空位补齐，再减掉空位的数量。';
+    if(code.startsWith('row'))return pick('图上的花，可以怎样算？',['array',a,b,plus?d:-d],expr,[product+(plus?'−':'＋')+d,product],guide,`先算 ${product}，再算 ${n}${op}${d}＝${result}。`);
+    const view=code.endsWith('Story')?['story',`${a} 排花，每排 ${b} 朵。${plus?'又种了':'摘走了'} ${d} 朵。`]:['equation',expr];
+    return trail('现在一共有多少朵？',view,[['先算乘法，得几？',n,null,'先算整齐的几排。'],[`再${plus?'加上':'减去'} ${d} 朵，得几？`,result,null,guide]],`${expr}＝${result}，先算乘法。`);
+  }
+  const share=(groups,each)=>game('shareOut',`把 ${groups*each} 块饼干平均分给 ${groups} 人`,'点伙伴送一块。每人一块，轮流分，每人一样多。点撤销可以收回。',`${groups*each}÷${groups}＝${each}，每人 ${each} 块。`,{groups,each});
+  const box=(b,full,left,item=7)=>game('boxUp',`每盒装 ${b} ${units[item]}，尽量装满盒`,'点“装一盒”，直到剩下的不够再装满一盒。',`${b*full+left}÷${b}＝${full}${left?'……'+left:''}，装满 ${full} 盒，${left?'剩 '+left+' '+units[item]+'。':'正好装完。'}`,{b,full,left,item,n:b*full+left});
+  {
+    const a=rand(2,5),b=rand(2,5),n=a*b;
+    const pies=['portions',a,b];
+    switch(code){
+      case 'addOrTimes':return pick('每篮都有 5 个，3 篮一共多少个？',['portions',3,5],'3×5',['3＋5','5−3'],'3 篮里每篮都有 5 个，求 3 个 5 相加。','3×5＝15。3 个和 5 个合起来才是 3＋5。');
+      case 'farmBill':return task('买这些面包一共多少元？',`每个面包 ${b} 元，买 ${a} 个。`,b,a,'×','元');
+      case 'farmBudget':return trail('用 30 元买花',['story',`每束 ${b} 元，买 ${a} 束。`],[['要付多少元？',n,null,'每束价格乘束数。'],['找回多少元？',30-n,null,'用 30 减去花费。']],`${a}×${b}＝${n}，30−${n}＝${30-n}。`);
+      case 'fairPick':{
+        const split=mix([-1,0,1]),right='甲乙丙'[split.indexOf(0)];
+        return quiz('哪一种分法是平均分？',['fair',b,split],right,['甲','乙','丙'],'每一份都同样多，就是平均分。',`${right}的两份都是 ${b} 块，分得一样多。`);
+      }
+      case 'fairShare':return share(2,b);
+      case 'fairAgain':return share(rand(3,4),rand(2,4));
+      case 'bag3':return box(3,a,0);
+      case 'bag4':return box(4,b,0);
+      case 'bagCount':return quiz('每份一样多，图里分成了几份？',pies,a,null,'每个盘子里的是一份，数一数盘子。',`${n} 块，每 ${b} 块一份，分成 ${a} 份。`);
+      case 'divWrite':return pick('平均分给 '+a+' 人，求每人几块',['story',`共有 ${n} 块饼干。`],n+'÷'+a,[n+'−'+a,n+'×'+a],'平均分用除法，总数写在除号前面。',`${n}÷${a}＝${b}，每人 ${b} 块。`);
+      case 'divRead':return pick('这道算式怎样读？',['equation',n+'÷'+b],n+' 除以 '+b,[b+' 除以 '+n,n+' 乘 '+b],'从左向右读，“÷”读作“除以”。',`${n} 除以 ${b}，等于 ${a}。`);
+      case 'divParts':return trail('认识除法的三个名字',['equation',`12 ÷ 3 ＝ 4`],['被除数','除数','商'].map((label,i)=>[label+'是几？',[12,3,4][i],[12,3,4],['被分的总数叫被除数。','除号后面是除数。','除得的结果叫商。'][i]]),'被除数除以除数，得到商。');
+      case 'pieEach':return task('每人分到几块？',`${n} 块饼干，平均分给 ${a} 人。`,n,a,'÷','块');
+      case 'pieBags':return task('一共可以装几袋？',`${n} 块饼干，每袋 ${b} 块。`,n,b,'÷','袋');
+      case 'pieCompare':return trail('同样 12 块饼干，两种分法',['portions',3,4],[['平均分给 3 人，每人几块？',4,null,'每人一个盘子。'],['每份 4 块，有几份？',3,null,'这次要数盘子。']],'12÷3＝4，12÷4＝3。看清问题求的是每份数还是份数。');
+      case 'missingProd':return entry('哪一个因数藏起来了？',['equation',`${b} × ? ＝ ${n}`],a,`想哪句口诀的积是 ${n}。`,facts(a,b));
+      case 'divFactor':return entry('用同一句口诀求商',['equation',`${a*6} ÷ ${a} ＝ ?`],6,'想一想 6 的乘法口诀。',solveDiv(a*6,a));
+      case 'divCheck':return pick('用哪道乘法检查得对不对？',['equation',`${6*a} ÷ 6 ＝ ${a}`],a+'×6',['6＋'+a,a+'×5'],'商乘除数，应该等于被除数。',facts(a,6));
+      case 'pieBill':return task('每块馅饼多少元？',`买 ${a} 块相同的馅饼共付 ${n} 元。`,n,a,'÷','元');
+      case 'pieMoney':return task('一共能买几块？',`带了 ${n} 元，每块馅饼 ${b} 元。`,n,b,'÷','块');
+      case 'timesOrDiv':return task('请算出一共有几块饼干',`${a} 袋饼干，每袋 ${b} 块。`,a,b,'×','块');
+    }
+  }
+  const compass=(ask,idx,guide,pic=['rose'])=>quiz(ask,pic,cardinal[idx],cardinal,guide,`${guide}答案是${cardinal[idx]}。`);
+  const path=(ask,start,end,via,route)=>game('walk',ask,via?'先找第一站，再走到终点。地图上北下南，左西右东。':'只走相邻的一格，横着或竖着走，找一条短路线。',`从${campus[start]}出发，到达${campus[end]}啦！`,{start,end,via,route});
+  const draw=(start,size)=>game('ruler',`从刻度 ${start} 画 ${size} 厘米的线段`,'先点起点，再往右数够长度，点终点。两个刻度之间才是一格。',`${start+size}−${start}＝${size}。长 ${size} 厘米，线段有两个端点。`,{answer:[start,start+size],prompts:['点起点','再点右边的终点']});
+  switch(code){
+    case 'sunEast':return compass('清晨，太阳从哪边升起？',1,'早晨面向太阳，前面大致是东。',['sun']);
+    case 'faceEast':return compass('面向东，左手指向哪里？',0,'面向东，背后是西，左北右南。',['face',1]);
+    case 'faceTurn':return compass('背对北站好，左手指向哪里？',1,'背对北就是面向南，左东右西。',['face',2]);
+    case 'compass':return trail('把方向牌补完整',['rose',true],[['北的对面是什么方向？','南',cardinal,'南和北相对。'],['右边是什么方向？','东',cardinal,'北朝上，东在右边。'],['左边是什么方向？','西',cardinal,'西和东相对。']],'北朝上时，下南、左西、右东。');
+    case 'compassMap':return compass('这张地图左边是什么方向？',3,'指北针向上，左边是西。',['campus',4]);
+    case 'compassBack':return compass('向西走，原路返回要向哪里走？',1,'回去的方向和来时相反，东和西相对。');
+    case 'schoolEast':return compass('校门在操场的哪边？',1,'先找操场，再看校门在它右边。',['campus',4]);
+    case 'schoolWest':return compass('花坛在书屋的哪边？',3,'以书屋为中心，左边是西。',['campus',1]);
+    case 'schoolOther':return compass('站在礼堂看，操场在什么方向？',0,'以礼堂为起点，向上看。',['campus',7]);
+    case 'tourPath':return path('从操场出发，先向北，再向东',4,2,1,[1,2]);
+    case 'tourFree':return path('从花坛到操场，选一条两步的路',0,4,null,[1,4]);
+    case 'tourExit':return path('从操场经过校门，走到出口',4,8,5,[5,8]);
+    case 'unitSame':return pick('想让大家量出的结果一样，怎么办？',['story','同一张桌子，芽芽量了 6 拃，布丁量了 5 拃。'],'用同一把尺',['各用各的手','多量一拃'],'手有大有小，先选一样长的单位。','用统一的长度单位，才能准确交流。');
+    case 'unitCm':return quiz('尺上相邻两个数字之间长几厘米？',['scale',2,3],1,null,'从 2 到 3，正好相差 1。','从 2 到 3 和从 0 到 1 一样长，都是 1 厘米。');
+    case 'unitStart':return quiz('通常从哪个刻度开始量？',['scale',0,5],0,[0,1,5],'让物品的一端和 0 刻度对齐。','从 0 开始，另一端对着几，就是几厘米。');
+    case 'ruleZero':case 'ruleGap':case 'ruleDiff':case 'spanRead':{
+      const a=code==='ruleZero'?0:rand(1,4),len=rand(3,6);
+      if(code==='spanRead')return quiz('布丁的一拃长几厘米？',['scale',0,12,'span'],12,[12,11,13],'一拃量大拇指尖到中指尖的距离。','这次从 0 刻度到 12 刻度，一拃长 12 厘米。');
+      if(code==='ruleDiff')return pick('哪一道算式能求彩带的长度？',['scale',a,a+len],(a+len)+'−'+a,[(a+len)+'＋'+a,(a+len)+'−0'],'用右端刻度减去左端刻度。',`${a+len}−${a}＝${len} 厘米。`);
+      return quiz('尺上的彩带长几厘米？',['scale',a,a+len],len,alt(len,a?[a+len]:[]),'从彩带左端开始，数大格，不要把起点算进去。',`${a+len}−${a}＝${len}，长 ${len} 厘米。`);
+    }
+    case 'unitMetre':return pick('哪一种长度最接近 1 米？',['story','帮裁缝找一把大约 1 米长的尺。'],'米尺的长度',['铅笔的长度','操场一圈'],'一米比一本书的长度长得多。','一把米尺长 1 米，适合量较长的物品。');
+    case 'unitPick':return trail('补上合适的长度单位',['measure'],[['橡皮长约 4 …','厘米',['米','厘米'],'橡皮比手掌短。'],['教室长约 8 …','米',['厘米','米'],'想想教室能站下多少人。'],['铅笔长约 15 …','厘米',['米','厘米'],'和你手中的尺子比一比。']],'量小物品常用厘米，量较长的距离常用米。');
+    case 'unitChange':return pick('一米尺上有几个 1 厘米？',['equation','1 米 ＝ ? 厘米'],100,[10,1000],'每段 10 厘米，10 段合起来是 1 米。','1 米＝100 厘米。');
+    case 'metres':return entry('算一算，合多少厘米？',['equation','3 米 ＝ ? 厘米'],300,'1 米有 100 厘米，3 个 100 是几？','3 米＝300 厘米。');
+    case 'metreJoin':return quiz('接好后有多长？接头不重叠。',['story','一条彩带长 1 米，另一条长 35 厘米。'],'135 厘米',['36 厘米','135 厘米','135 米'],'先把米化为厘米，再相加。','100＋35＝135 厘米，也就是 1 米 35 厘米。');
+    case 'metreCompare':return quiz('两条彩带，哪条长？',['equation','98 厘米 ? 1 米'],'＜',['＞','＜','＝'],'把右边化成 100 厘米。','98 厘米＜100 厘米，右边的彩带更长。');
+    case 'segmentPick':return quiz('哪条是线段？',['segments'],'甲',['甲','乙','丙'],'线段直直的，有两个端点。','甲是线段。乙是曲线，丙中间有拐弯。');
+    case 'segmentCount':return quiz('小屋的轮廓由几条线段围成？',['outline'],5,[4,5,6],'从屋顶出发，沿着边走一圈，每拐一次弯就换一条线段。','屋顶两条、墙边两条、底下一条，共五条。');
+    case 'drawLine':return draw(rand(0,3),rand(3,6));
+    case 'ruleTool':return pick('量小桥的长度，用什么方便？',['story','小桥大约十几米长。'],'长卷尺',['一块橡皮','一支铅笔'],'用刻度清楚、比较长的测量工具。','长卷尺可以一次量较长的距离。');
+    case 'ruleEstimate':return pick('大门大约有多高？',['door'],'2 米',['2 厘米','20 米'],'门旁的标尺长 1 米，看看门有几个这么高。','大约两个 1 米，就是 2 米。');
+    case 'ruleCut':return entry('剪掉一些，还剩多少厘米？',['story','1 米长的彩带剪掉 40 厘米。'],60,'先把 1 米换成 100 厘米。','100−40＝60 厘米。');
+    case 'spanName':return pick('张开手，图中这段长度叫作什么？',['span'],'一拃',['一步','一庹'],'大拇指尖和中指尖之间的距离。','手掌尽量张开，大拇指尖到中指尖的距离叫一拃。');
+    case 'stepName':return pick('哪一种身体尺适合量操场边？',['steps'],'一步',['一拃','一指宽'],'走一走，比用手指比划快多了。','自然走一步，两脚后跟之间的距离就是一步长。');
+    case 'armName':return pick('两臂向两边平伸，两手中指尖相距多远？',['arms'],'一庹',['一拃','一步'],'张开双臂，两手中指尖之间的距离。','这是一庹，常用来估量较长的绳子。');
+    case 'stepRead':return quiz('芽芽一步大约多少厘米？',['story','芽芽走了 3 步，共 150 厘米。每步差不多长。'],50,[30,50,150],'可以试试哪个数加 3 次得到 150。','50＋50＋50＝150，一步大约 50 厘米。');
+    case 'spanDiff':return pick('量同一条丝带，谁量的拃数少？',['story','莓莓一拃 12 厘米，布丁一拃 15 厘米。'],'布丁',['莓莓','一样多'],'同样长的路，步子越大，走的步数越少。','布丁的一拃更长，量的拃数就更少。');
+    case 'spanUse':return entry('旗面宽约多少厘米？',['story','桃桃的一拃约 15 厘米，旗面宽 4 拃。'],60,'4 个 15 相加，可以两两凑成 30。','15＋15＋15＋15＝60，约 60 厘米。');
+    case 'stepUse':return quiz('这条路大约长几米？',['story','金宝走 2 步约 1 米，小路长 8 步。'],4,[2,4,8],'每 2 步圈成一组，看有几组。','8÷2＝4，路长约 4 米。');
+    case 'spanCheck':return pick('想检查估得准不准，可以怎么做？',['story','桃桃估出窗台长约 1 米。'],'用尺再量',['只写答案','换个单位猜'],'估过后，用标准工具量一量。','量一量再比较。你也可以和家人量一量自己的一拃！');
+  }
+  {
+    const a=rand(3,8),b=rand(7,9),n=a*b;
+    const bill=(story,prompt,first,second,why)=>trail(prompt,['story',story],[first,second],why);
+    switch(code){
+      case 'tableHole':return quiz('哪一个积被风吹走了？',['table',a,b],n,alt(n,[n-a,n-b]),'先看这一行和这一列的因数，把它们相乘。',facts(a,b));
+      case 'mulFactor':return entry('把乘法补完整',['equation',`? × ${b} ＝ ${n}`],a,'想想哪句口诀的积和右边相同。',facts(a,b));
+      case 'mulCompare':return quiz('哪边亮的灯多？',['equation',`${a}×${b} ? ${b}×${a-1}`],'＞',['＞','＜','＝'],`把左边看作 ${a} 个 ${b}，右边有几个 ${b}？`,`左边比右边多一个 ${b}，所以左边大。`);
+      case 'divHole':return entry('找出被除数',['equation',`? ÷ ${b} ＝ ${a}`],n,'被除数等于商乘除数。',facts(a,b));
+      case 'divSwap':return entry('除数去哪儿了？',['equation',`${n} ÷ ? ＝ ${a}`],b,'想想几乘这个商等于被除数。',solveDiv(n,a));
+      case 'divJudge':return pick('用乘法验算，哪张车票正确？',['rhyme',rhyme(a,b)],`${n}÷${b}＝${a}`,[`${n}÷${b}＝${a+1}`,`${n}÷${b}＝${a-1}`],'用每张票上的商乘除数，看看是不是被除数。',solveDiv(n,b));
+      case 'ticketTotal':return task('一共要付多少元？',`每张票 ${b} 元，买 ${a} 张。`,a,b,'×','元');
+      case 'ticketEach':return task('一张票多少元？',`${a} 张同样的票共 ${n} 元。`,n,a,'÷','元');
+      case 'ticketCount':return task('正好够买几张票？',`有 ${n} 元，每张票 ${b} 元。`,n,b,'÷','张');
+      case 'seatStory':return bill(`${a} 排木马，每排 ${b} 个座位，空了 3 个。`,'坐木马的有几人？',['共有几个座位？',n,null,'每排座位数乘排数。'],['坐了几人？',n-3,null,'从总数减去空位。'],`${a}×${b}＝${n}，${n}−3＝${n-3}。`);
+      case 'seatStay':return bill(`带了 80 元，买 ${a} 张票，每张 ${b} 元。`,'买票后还剩多少元？',['花了多少元？',n,null,'票价乘张数。'],['还剩多少元？',80-n,null,'从带来的钱里减去花销。'],`${a}×${b}＝${n}，80−${n}＝${80-n}。`);
+      case 'seatNext':return bill(`${n} 颗星平均分给 ${a} 人，每人送出 2 颗。`,'每人还剩几颗？',['开始每人几颗？',b,null,'总数除以人数。'],['每人还剩几颗？',b-2,null,'每人分到的数量减去 2。'],`${n}÷${a}＝${b}，${b}−2＝${b-2}。`);
+      case 'flightBags':return task('行李正好装满几篮？',`${n} 件行李，每篮装 ${b} 件。`,n,b,'÷','篮');
+      case 'flightLights':return bill('气球两边各有 4 串灯，每串 9 盏。','一共有几盏灯？',['两边共几串？',8,null,'两边都有 4 串。'],['共几盏灯？',72,null,'求 8 个 9 相加是多少。'] ,'4＋4＝8，8×9＝72，72 盏灯一起亮啦！');
+    }
+  }
+  // 下册的时钟遵守时针随分针连续转动的关系。
+  if(code.startsWith('time')){
+    const h=rand(2,10),m=code==='timeHour'?0:code==='timeHalf'?30:code==='timeFive'?one([5,10,15,20,25,40,55]):rand(1,11)*5+rand(1,4);
+    const face=['dial',h,m];
+    const time=sayTime(h,m);
+    const reader='短针刚走过几就是几时，长针从 12 往右走，每大格 5 分，每小格 1 分。';
+    const earlier=rand(1,4)*5,later=earlier+rand(3,7)*5;
+    switch(code){
+      case 'timeHands':return trail('钟面上有哪些秘密？',face,[['短而粗的针叫什么？','时针',['分针','时针','秒针'],'时针最短，一小时走一大格。'],['长的蓝针叫什么？','分针',['分针','时针','秒针'],'分针转一圈是 1 小时。'],['钟面一共有几个大格？',12,[10,12,60],'相邻两个数字之间是一大格。']],'钟面有 12 大格，每大格 5 小格，共 60 小格。');
+      case 'timeHour':case 'timeHalf':case 'timeFive':case 'timeFine':
+        return pick('车站的钟指着几时几分？',face,watchText(h,m),[watchText(h+1,m),watchText(h,(m+5)%60)],reader,`${time}，写作 ${watchText(h,m)}。${m===30?'也可以说 '+h+' 时半。':''}`);
+      case 'timeSet':return game('setTime',`把钟拨到 ${time}`,'先调小时，再用 5 分和 1 分的小按钮拨准长针。',`${time}，写作 ${watchText(h,m)}。`,{h,m});
+      case 'timeSecond':return trail('秒针走动了',['dial',3,0,15],[['红色细针走 1 小格用多久？','1 秒',['1 分','1 秒','1 时'],'细细的红针是秒针。'],['秒针走 1 圈是几秒？',60,[12,30,60],'每大格有 5 小格。']],'秒针走 60 小格，分针走 1 小格。1 分＝60 秒。');
+      case 'timeUnits':return trail('小小时间记录员',['timeBook'],[['拍一下手，约 1 …','秒',['时','分','秒'],'很短很短的时间。'],['上一节课约 40 …','分',['时','分','秒'],'比 1 小时短一些。'],['每晚睡觉约 10 …','时',['时','分','秒'],'从晚上睡到第二天早晨。']],'时间有长短，单位要合适。1 时比 1 分长，1 分比 1 秒长。');
+      case 'timeSixty':return trail('一圈又一圈',['dial',9,0,0],[['1 小时等于几分？',60,[6,12,60],'分针走一整圈。'],['1 分等于几秒？',60,[60,12,100],'秒针转一圈也是 60 小格。']],'1 时＝60 分，1 分＝60 秒。');
+      case 'timePast':return quiz('列车开了多少分钟？',['story',`${watchText(h,earlier)} 开车，${watchText(h,later)} 到站。`],later-earlier,alt(later-earlier,[later,earlier+later]),'在同一个小时内，用后面的分钟数减去前面的分钟数。',`${later}−${earlier}＝${later-earlier} 分钟。`);
+      case 'timeLater':return pick('下一站几点到？',['story',`${h}:50 开车，过 20 分钟到站。`],watchText(h+1,10),[watchText(h,10),watchText(h+1,20)],'先走 10 分到整时，再走 10 分。',`${h}:50 再过 10 分钟是 ${h+1}:00，再过 10 分钟就是 ${h+1}:10。`);
+      case 'timeBefore':return pick('列车几点出发？',['story',`${watchText(h,later)} 到站，路上走了 ${later-earlier} 分钟。`],watchText(h,earlier),[watchText(h,later),watchText(h-1,earlier)],'同一个小时里，往前推，做减法。',`${later}−${later-earlier}＝${earlier}，出发时是 ${watchText(h,earlier)}。`);
+      case 'timeBook':return trail('把早晨的三页小书排好',['schedule'],[['先做哪件事？','起床',['早餐','上学','起床'],'先找最早的时刻。'],['接下来呢？','早餐',['起床','上学','早餐'],'7 时比 7 时 30 分早。'],['最后呢？','上学',['上学','起床','早餐'],'最后看 7 时 30 分的那张图。']],'6 时 30 分起床，7 时早餐，7 时 30 分上学。');
+      case 'timeTrip':return pick('选一个能坐上车的到站时刻',['story','8:15 开车，要提前至少 5 分钟到站。'],'8:08',['8:12','8:16'],'先往前推 5 分钟，最晚 8:10 到。','8:08 比 8:10 早，这时已经到站就来得及。');
+      case 'timeTool':return pick('想看 1 分钟能拍几下手，用哪件工具？',['timeBook'],'秒表',['卷尺','算盘'],'这次要测一段时间。','用秒表计时 60 秒。也可以和家人试试 1 分钟能拍几次手。');
+    }
+  }
+  if(/^(pack|rem|long|try|cycle)/.test(code)){
+    const b=rand(3,8),a=rand(2,8),r=rand(1,b-1),n=a*b+r;
+    const why=`${n}÷${b}＝${a}……${r}，余数 ${r} 比除数 ${b} 小。`;
+    const expr=['equation',`${n} ÷ ${b} ＝ ${a} …… ${r}`];
+    const trial=`想 ${b} 乘几最接近 ${n}，又不超过 ${n}。`;
+    if(['longFull','longStart','longTrial','longMore'].includes(code)){
+      const d=code==='longFull'?a*b:code==='longStart'?17:n;
+      const divisor=code==='longStart'?5:b,q=Math.floor(d/divisor),v=q*divisor;
+      const prompts=['第一步，试商','商和除数相乘','相减，得到余数'];
+      const hints=[`${divisor} 乘几，最接近 ${d} 又不超过它？`,`商 ${q} 乘除数 ${divisor}，求分掉了多少。`,`用 ${d} 减 ${v}。余数一定比 ${divisor} 小。`];
+      return game('longDiv','分三步，写好除法竖式',hints[0],`${d}÷${divisor}＝${q}${d===v?'，正好分完':'……'+(d-v)}。${divisor}×${q}＋${d-v}＝${d}。`,{n:d,b:divisor,answer:[q,v,d-v],options:[alt(q,[q+1,q-1]),alt(v,[v-divisor,v+divisor]),alt(d-v,[divisor,d-v+1])],prompts,hints});
+    }
+    switch(code){
+      case 'packFull':return box(4,3,0,2);
+      case 'packLeftover':return box(4,3,rand(1,3),2);
+      case 'remRead':return trail('读一读货单上的除法',expr,[['装满了几盒？',a,null,'等号后面第一个数是商。'],['剩下几个？',r,null,'看省略号后面的数。']],why);
+      case 'remBound':return quiz('余数和除数谁大？',expr,'余数小',['余数大','相等','余数小'],'如果还够装一盒，就还能再分。','余数一定比除数小。');
+      case 'remMax':return quiz('最大的余数是几？',['equation',`? ÷ ${b} ＝ 5 …… ?`],b-1,[b,b-1,b+1],'余数最大只能比除数小 1。',`再多 1 个就够装一盒了，所以余数最大是 ${b-1}。`);
+      case 'remDivisor':return quiz('除数最小是几？',['equation',`? ÷ ? ＝ 4 …… ${r}`],r+1,[r,r+1,r+2],'除数要比余数大，先试一试大 1 的数。',`余数是 ${r}，最小的除数是 ${r+1}。`);
+      case 'longName':return pick('竖式里乘出来的数表示什么？',['story',`${n} 件礼物，每盒 ${b} 件，装满 ${a} 盒。`],'已装的件数',['剩下的件数','每盒的件数'],'每盒件数乘装好的盒数。',`${b}×${a}＝${a*b}，表示装进盒子的礼物数。`);
+      case 'tryBig':return quiz('试商太大还是太小？',['story',`${n}÷${b}，试商 ${a+1}，乘积是 ${(a+1)*b}。`],'太大',['太小','正好','太大'],'乘积不能超过被除数。',`乘积比 ${n} 大，要把商调小。${why}`);
+      case 'trySmall':return quiz('试商合适吗？',['story',`${n}÷${b}，试商 ${a-1}，余下 ${r+b}。`],'太小',['太大','太小','正好'],'剩下的礼物还够装一盒。',`余数至少还有一个 ${b}，商要调大。${why}`);
+      case 'remBack':return entry('被除数是多少？',['equation',`? ÷ ${b} ＝ ${a} …… ${r}`],n,'商和除数相乘，再加上余数。',`${a}×${b}＋${r}＝${n}。`);
+      case 'remCheck':return pick('哪张货单写对了？',['equation',`${n} ÷ ${b}`],`${a}余${r}`,[`${a-1}余${r+b}`,`${a+1}余${r}`],'先检查余数，再用商乘除数加余数。',why);
+      case 'remCar':case 'remBoat':case 'remBox':case 'remBuy':case 'remFull':{
+        const [story,ask,up]={
+          remCar:[`${n} 人坐车，每辆最多坐 ${b} 人。`,'全部坐下，至少几辆车？',true],
+          remBoat:[`${n} 位旅客，每条船限坐 ${b} 位。`,'一次全坐上，至少几条船？',true],
+          remBox:[`${n} 件礼物，每箱最多放 ${b} 件。`,'全部装好，至少要几箱？',true],
+          remBuy:[`带 ${n} 元，每个礼盒 ${b} 元。`,'最多可以买几个礼盒？',false],
+          remFull:[`${n} 封信，每 ${b} 封扎一捆。`,'最多扎几整捆？',false]
+        }[code];
+        const clue=up?'剩下的也要安排，商要加 1。':'剩下的不够再凑一份，只取商。';
+        return trail(ask,['story',story],[[`先算 ${n}÷${b}，商是几？`,a,null,trial],['余下几？',r,null,`${n} 减去 ${a} 个 ${b}。`],[ask,up?a+1:a,alt(up?a+1:a,[up?a:a+1]),clue]],`${n}÷${b}＝${a}……${r}。${clue}所以是 ${up?a+1:a}。`);
+      }
+      case 'remChoice':return trail('同一道除法，两种答案',['story','17 件礼物，每箱最多装 5 件。'],[['最多装满几箱？',3,[2,3,4],'不满一箱的不算。'],['全部装走，至少几箱？',4,[3,4,5],'余下的 2 件也要装好。']],'17÷5＝3……2，能装满 3 箱，全部装走需要 4 箱。');
+      case 'cycleStart':case 'cycleEnd':case 'cycleMore':{
+        const k=code==='cycleMore'?4:3,pos=code==='cycleEnd'?0:rand(1,k-1);
+        const index=k*a+pos,labels=['苹果','星星','鲜花','贝壳'].slice(0,k);
+        return trail(`第 ${index} 个挂件是什么？`,['cycle',k],[['几个挂件是一组？',k,[2,3,4],'找到重复出现的小组。'],['再选出挂件',labels[(index-1)%k],labels,`用 ${index} 除以 ${k}。余几就从头数到几，整除看最后一个。`]],`${index}÷${k}＝${a}${pos?'……'+pos+'，看每组的第 '+pos+' 个':'，正好看一组最后一个'}，是${labels[(index-1)%k]}。`);
+      }
+    }
+  }
+  if(/^(times|ask|need)/.test(code)){
+    const a=rand(2,5),b=rand(2,5),n=a*b;
+    const base=`小盘有 ${a} 块，大盘是小盘的 ${b} 倍。`;
+    const both=`小盘有 ${a} 块，大盘有 ${n} 块。`;
+    const large=`大盘有 ${n} 块，是小盘的 ${b} 倍。`;
+    const model=['bars',a,b],find=`把 ${a} 块看作一份，数数 ${n} 里有几份。`;
+    const fact=`${n}÷${a}＝${b}，大盘是小盘的 ${b} 倍。`;
+    const timesPic=['story',base];
+    switch(code){
+      case 'timesUnit':return quiz('小盘当作一份，一份有几块？',model,a,null,'看上面的短条，里面有几块饼干？',`把 ${a} 块看作一份，${b} 份就是 ${b} 个 ${a}。`);
+      case 'timesGroup':return quiz('大盘是小盘的几倍？',model,b,null,find,fact);
+      case 'timesDraw':return game('sow',`小盘 ${a} 块，摆出它的 ${b} 倍`,'小盘是一份，点一次摆一份。要几倍就摆几份。',`${b} 个 ${a} 是 ${n}，大盘要摆 ${n} 块。`,{a:b,b:a,item:7});
+      case 'timesHow':return task('大盘是小盘的几倍？',both,n,a,'÷','倍');
+      case 'timesBars':return entry('大盘是小盘的几倍？',model,b,find,fact);
+      case 'timesWord':return pick('求大盘是小盘的几倍，怎样列式？',['story',both],n+'÷'+a,[n+'−'+a,n+'＋'+a],find,fact);
+      case 'timesMake':return quiz('大盘有几块？',['bars',a,b,'product'],n,null,'求几个几相加，可以用乘法。',`${a}×${b}＝${n} 块。`);
+      case 'timesMore':return task('大盘有几块？',base,a,b,'×','块');
+      case 'timesCook':return entry('做多少个苹果派？',['story',`做了 ${a} 个梨派，苹果派是梨派的 ${b} 倍。`],n,'把梨派个数看成一份，求几份就用乘法。',`${a}×${b}＝${n} 个。`);
+      case 'timesBase':return quiz('小盘原来有几块？',['bars',a,b,'base'],a,alt(a,[b,n]),'用大盘的总数，除以它含有的份数。',`${n}÷${b}＝${a} 块，这是一份的数量。`);
+      case 'timesBack':return task('小盘有几块？',large,n,b,'÷','块');
+      case 'timesFind':return entry('莓莓有几块饼干？',['story',`布丁有 ${n} 块，是莓莓的 ${b} 倍。`],a,`把 ${n} 平均分成 ${b} 份。`,`${n}÷${b}＝${a}，再乘 ${b} 就能检查。`);
+      case 'timesDiff':return trail('多几和几倍一样吗？',model,[['大盘比小盘多几块？',n-a,null,'求相差，用减法。'],['大盘是小盘的几倍？',b,null,'看大盘里有几个小盘那么多。']],`求相差算 ${n}−${a}＝${n-a}，求倍数算 ${n}÷${a}＝${b}。`);
+      case 'timesChoose':return pick('大盘有几块？选出算式。',timesPic,a+'×'+b,[a+'＋'+b,a+'−'+b],'求一个数的几倍，用乘法。',`有 ${b} 个 ${a}，用 ${a}×${b}。`);
+      case 'timesLess':return entry('小盘比大盘少几块？',['story',both],n-a,'这里求相差的数量，做减法。',`${n}−${a}＝${n-a} 块。`);
+      case 'timesSum':case 'timesGap':case 'timesLeft':{
+        const sum=code==='timesSum',left=code==='timesLeft',z=left?2:a;
+        return trail(sum?'两盘一共有几块？':left?'大盘吃掉 2 块，还剩几块？':'大盘比小盘多几块？',timesPic,[['先求大盘原来有几块',n,null,'求几个几相加，用乘法。'],[sum?'两盘合起来是多少？':left?'再去掉吃掉的 2 块':'两盘相差多少？',sum?n+z:n-z,null,sum?'合起来用加法。':'从大盘的数量里减去相应的块数。']],`先算 ${a}×${b}＝${n}，再算 ${n}${sum?'＋':'−'}${z}＝${sum?n+z:n-z}。`);
+      }
+      case 'askEach':return pick('哪个问题可以直接用除法解决？',['story',`${n} 块姜饼平均放在 ${b} 个盘子里。`],'每盘几块',['每块几元','几人来吃'],'已知总数和份数。',`每盘 ${n}÷${b}＝${a} 块。价格和人数都不知道。`);
+      case 'askTotal':return pick('能提出哪个乘法问题？',['story',`每盒 ${b} 块，买了 ${a} 盒。`],'共几块',['共几元','吃掉几块'],'想想每盒有几块，买了几盒。',`${b}×${a}＝${n} 块，没说单价和吃掉的数量。`);
+      case 'askTimes':return pick('哪个问题可以用除法回答？',['story',both],'大盘是小盘几倍',['两盘共几块','大盘多几块'],'求倍数时，看大的数里有几个小的数。',fact);
+      case 'needEach':return pick('求每人几块，还要知道什么？',['story',`把 ${n} 块饼干平均分给小伙伴。`],'有几人',['饼干颜色','每块几元'],'分给几个人就是分成几份。','知道人数，才能用总数除以人数。');
+      case 'needTotal':return pick('想算总价，还少什么条件？',['story',`买 ${a} 盒同样的饼干。`],'每盒几元',['每盒几块','每块多大'],'想想什么数乘盒数就能得到总价。','知道每盒价格，乘盒数就能算出总价。');
+      case 'needTimes':return pick('想求大盘有几块，补什么条件？',['story',`大盘是小盘的 ${b} 倍。`],'小盘有几块',['盘子多重','每块几元'],'要知道一份是多少。','知道小盘的块数，乘倍数就能求出大盘的块数。');
+    }
+  }
+  {
+    const a=rand(1,8),b=rand(1,9),c=rand(1,9),d=rand(1,9);
+    const n=1000*a+100*b+10*c+d;
+    const panel=v=>['place',v];
+    const read=v=>pick('选出正确的读法',['equation',String(v)],readWan(v),[readWan(v+1),readWan(v-10)],'从最高位读起，中间连续的零只读一个零，末尾的零不读。',`${v} 读作${readWan(v)}。`);
+    const write=v=>entry('听一听，把灯牌上的数写出来',['words',readWan(v)],v,'从高位写起，哪一位一个也没有，就写 0 占位。',`${readWan(v)}写作 ${v}。`);
+    const sequence=(start,step,i)=>{
+      const list=range(5).map(k=>start+k*step);
+      return entry('补上车票号码',['sequence',list,i],list[i],`每次${step<0?'少':'多'} ${Math.abs(step)}。注意数位的变化。`,list.join('、')+'。');
+    };
+    switch(code){
+      case 'count100':return sequence(600,100,3);
+      case 'countFull':return quiz('10 个一百是多少？',['bundles',100],1000,[100,1000,10000],'百位满十，向千位进 1。','10 个一百就是一千，写作 1000。');
+      case 'countNext':return sequence(one([198,398,998]),1,2);
+      case 'placeSmall':return entry('这些数位上合起来是多少？',panel(100*a+10*c+d),100*a+10*c+d,'从百位起，按顺序写下每一位上的数字。',`${a} 个百、${c} 个十和 ${d} 个一，合起来是 ${100*a+10*c+d}。`);
+      case 'writeSmall':return write(100*a+d);
+      case 'readSmall':return read(100*a+10*b);
+      case 'countK':return sequence(6000,1000,3);
+      case 'placeOrder':return trail('从右往左找邻居',['placeRow'],[['百位左边是哪一位？','千位',['千位','十位','万位'],'个、十、百，再往左。'],['千位左边呢？','万位',['十位','万位','百位'],'10 个千是一万。']],'从右往左，个位、十位、百位、千位、万位。');
+      case 'countWan':return entry('最大的四位数再加一是多少？',['equation','9999 ＋ 1 ＝ ?'],10000,'个位满十，十位、百位、千位也跟着进一。','9999 再添 1 就是一万，10 个千也是一万。');
+      case 'beadTop':return trail('算盘上的珠子怎样算？',['abacus',1005,1001],[['个位上，一颗上珠靠梁表示几？',5,[1,5,10],'梁上每颗珠代表 5 个这一位的单位。'],['个位上一颗下珠靠梁表示几？',1,[1,5,10],'下珠一个算一。']],'上珠一当五，下珠一当一，只有靠梁的珠子才计数。');
+      case 'beadRead':return entry('读一读算盘上的数',['abacus',n],n,'看靠近横梁的珠子，上珠表示 5，下珠每颗表示 1。',`从千位起读，${readWan(n)}，写作 ${n}。`);
+      case 'beadSet':{
+        const target=1000*a+10*c+d;
+        return game('beadSet',`在算盘上拨出 ${target}`,'点上珠加五或减五，点第几颗下珠就拨入几颗。再点最后一颗可退一颗。',`${readWan(target)}。百位空着，所以百位写 0。`,{n:target});
+      }
+      case 'placeValue':return quiz(`${n} 的百位上的 ${b} 表示多少？`,panel(n),b*100,mix([b*10,b*100,b*1000]),'百位上的数字表示有几个百。',`${b} 个百是 ${b*100}。`);
+      case 'placeBuild':return entry('用这些灯拼出一个数',['words',`${a} 个千、${b} 个百和 ${d} 个一`],a*1000+b*100+d,'没有说十位，那里就写 0。',`十位用 0 占位，得到 ${a*1000+b*100+d}。`);
+      case 'placeZero':return quiz('这个数的十位上是几？',['equation',String(a*1000+b*100+d)],0,mix([0,b,b===d?(b%9+1):d]),'从右往左，第二位是十位。','十位上是 0，说明一个十也没有。');
+      case 'readFour':return read(n);
+      case 'readZero':return read(a*1000+d);
+      case 'readEnd':return read(a*1000+b*100);
+      case 'writeFour':return write(n);
+      case 'writeZero':return write(a*1000+c*10+d);
+      case 'writeEnd':return write(a*1000+b*100);
+      case 'bigCompare':{
+        const x=one([n,n-100,n+10,999]);
+        return quiz('车票号码比一比',['equation',`${n} ? ${x}`],sign(n,x),['＞','＜','＝'],'先比位数，位数相同就从最高位依次比较。',`${n} ${sign(n,x)} ${x}。`);
+      }
+      case 'bigOrder':{
+        const answer=[n-100,n-10,n,n+1];
+        return game('numberPath','从小到大，依次点亮车票','先看千位，再比较百位、十位和个位。',answer.join('＜')+'。',{choices:mix(answer),answer});
+      }
+      case 'bigLine':return sequence(1000*a,100,rand(1,3));
+      case 'nearHundred':{
+        const low=n-n%100,v=low+one([16,22,78,93]),ans=v-low<50?low:low+100;
+        return quiz('更接近哪一个整百数？',['near',v,low,low+100],ans,[low,low+100],'比较车票号离左右两端各有多远。',`${v} 和 ${ans} 相差 ${Math.abs(v-ans)}，离它更近。`);
+      }
+      case 'nearGroup':return pick('估一估，三筐大约有多少颗灯？',['story','第一筐约 100 颗，另外两筐和它差不多。'],300,[30,3000],'把每一筐都看成 100 颗。','3 个 100 是 300，三筐大约有 300 颗。');
+      case 'nearChoose':return pick('哪一个说的是近似数？',['story','邮票有 203 张，信件约 500 封。'],'约 500 封',['203 张'],'找一找表示大约的词。','约 500 封是近似数。203 张是这里的准确数。');
+      case 'easyAdd':return entry('整千数加一加',['equation',`${a*1000} ＋ 1000 ＝ ?`],(a+1)*1000,'把一千看作一个单位。',`${a} 个千加 1 个千，是 ${a+1} 个千。`);
+      case 'easySub':return entry('整百数减一减',['equation',`${(b+2)*100} − 200 ＝ ?`],b*100,'先数一共有几个百，再去掉 2 个百。',`${b+2} 个百减去 2 个百，还剩 ${b} 个百。`);
+      case 'easyAcross':return entry('过一千，算快些',['equation','800 ＋ 700 ＝ ?'],1500,'8 个百加 7 个百，是 15 个百。','15 个百，也就是 1 个千和 5 个百，写作 1500。');
+      case 'countDown':return sequence(10000,-100,1);
+      case 'placeSwap':return entry('交换千位和十位，变成多少？',['equation','4026'],2046,'千位的 4 和十位的 2 交换，其他数字不动。','交换后，2 个千、4 个十、6 个一，写作 2046。');
+      case 'easyStory':return entry('还差多少盏灯？',['story','要点亮 10000 盏灯，已经点亮 8000 盏。'],2000,'把 10000 看成 10 个千。','10000−8000＝2000，还差 2000 盏灯。');
+    }
+  }
+  if(code.startsWith('wide')){
+    if(code==='wideAlign')return pick('写竖式，58 的 8 对齐哪一位？',['equation','364 ＋ 58'],'个位',['十位','百位'],'相同数位要对齐。','8 在个位，和 364 的 4 对齐，从个位开始算。');
+    // 每种数型限制发生进位或退位的位置，个位轻微变化不改变数型。
+    const [a,b,sub]={
+      widePlain:[312+rand(0,3),243],widePlainSub:[876+rand(0,3),352,true],
+      wideCarry:[235+rand(0,4),148],wideCarry10:[364+rand(0,3),251],wideCarryK:[668+rand(0,1),500],
+      wideChain:[375+rand(0,4),268],wideGrow:[687+rand(0,2),458],wideFour:[3475+rand(0,4),2658],
+      wideBorrow:[482+rand(0,2),157,true],wideBorrow10:[635+rand(0,3),261,true],wideBorrowK:[1574+rand(0,4),723,true],
+      wideAcross:[741+rand(0,2),268,true],wideZero:[603+rand(0,2),178,true],wideZeros:[rand(2,8)*1000,rand(2,8)*100+67,true]
+    }[code];
+    const sum=sub?a-b:a+b,op=sub?'−':'＋',length=String(sum).length;
+    const answer=[],hints=[],prompts=[],flow=[0];
+    for(let i=0;i<length;i++){
+      const u=Math.floor(a/10**i)%10,v=Math.floor(b/10**i)%10,f=flow[i];
+      const out=sub?u-f-v<0:u+f+v>=10;
+      const col='个十百千万'[i]+'位';
+      const x=sub?u-f+10*Number(out):u+f;
+      const digit=(sub?x-v:x+v)%10;
+      answer.push(digit);flow.push(Number(out));
+      const prior=f?(sub?'已借给右边 1。':'加上进来的 1。'):'';
+      const help=sub?(out?'不够减，向左借 1 当 10。':'')+prior+`算 ${x}−${v}。`:prior+`算 ${x}＋${v}。`+(out?'满十，写个位上的数，向前进 1。':'');
+      prompts.push(`${col}写几？`);hints.push(help);
+    }
+    return game('wide',sub?'从个位开始，完成减法竖式':'从个位开始，完成加法竖式',hints[0],`${a}${op}${b}＝${sum}。可以算 ${sub?sum+'＋'+b+'＝'+a:sum+'−'+b+'＝'+a} 来检查。`,{a,b,sub:!!sub,flow,answer,hints,prompts});
+  }
+  if(code.startsWith('sudoku')){
+    const digits=mix([1,2,3,4]);
+    const grid=range(16).map(i=>digits[([0,2,1,3][Math.floor(i/4)]+i)%4]);
+    const holes=code==='sudokuOne'?[rand(0,15)]:code==='sudokuPair'?[2,9]:[0,1,6,10];
+    const hints=holes.map(i=>`横行、竖列和每个粗线小宫都要有 1 到 4。找一找第 ${i%4+1} 列或第 ${Math.floor(i/4)+1} 行缺谁。`);
+    return game('sudoku','点数字填黄格，行、列、小宫不重复',hints[0],'横行、竖列和每个小宫里，1、2、3、4 各一次！',{grid,holes,answer:holes.map(i=>grid[i]),hints});
+  }
+  const story=s=>['story',s];
+  switch(code){
+    case 'partSum':return pick('想求另一个加数，怎么办？',['equation','356 ＋ ? ＝ 825'],'825−356',['825＋356','356−825'],'总和减去已知的加数。','和减去一个加数，等于另一个加数。');
+    case 'partAdd':return entry('找回不见的加数',['equation','? ＋ 245 ＝ 600'],355,'用和减去已知的加数。','600−245＝355，355＋245＝600。');
+    case 'addVerify':return pick('用减法检查算得对不对',['equation','268＋137＝405'],'405−137',['268−137','405＋137'],'从和里减去一个加数，看看能否得到另一个加数。','405−137＝268，说明加法算对了。');
+    case 'partSub':return entry('找回减数',['equation','850 − ? ＝ 320'],530,'从被减数里减去差。','被减数−差＝减数，850−320＝530。');
+    case 'partMin':return entry('找回被减数',['equation','? − 268 ＝ 432'],700,'原来的数等于减去的部分加剩下的部分。','差＋减数＝被减数，432＋268＝700。');
+    case 'subVerify':return pick('怎样用加法验算？',['equation','905−267＝638'],'638＋267',['905＋638','905＋267'],'差加上减数，应该回到原来的数。','638＋267＝905，减法算对了。');
+    case 'estAdd':return pick('500 个信封够不够？',story('第一车 189 封信，第二车 276 封。每封用 1 个信封。'),'够',['不够','正好用完'],'分别往大估，不到 200 封和不到 300 封。','两车一共不到 500 封，一定够。');
+    case 'estSub':return pick('发完后能剩下 200 张吗？',story('有 610 张邮票，要发出 397 张。'),'能',['不能','正好剩 200'],'往少看有 600 张，往多看只发 400 张。','600−400＝200，实际剩下的比 200 张多。');
+    case 'estExact':return pick('寄信时，哪件事必须算准确？',story('小小邮局今天很忙。'),'实际找零',['信件约几百封','路程大约多远'],'钱不能多找也不能少找。','给客人找零要准确，估计数量时可以用近似数。');
+    case 'mailCount':return entry('两车一共多少封信？',story('第一车装了 384 封，第二车装了 278 封。'),662,'相同数位对齐，个位和十位都要向前进一。','384＋278＝662 封。');
+    case 'mailRemain':return entry('还要送多少封信？',story('一共有 662 封，送出了 385 封。'),277,'用总数减去送出的封数。个位和十位都要退位。','662−385＝277 封。');
+    case 'mailCheck':return pick('这张邮单对吗？',story('共有 662 封，送出 385 封，写着还剩 287 封。'),'多写了 10 封',['刚好正确','少写了 10 封'],'用剩下的加上送出的，看看是不是 662。','287＋385＝672，比 662 多 10。应该还剩 277 封。');
+    case 'comicRead':return quiz('第一幅里，莓莓带了几个苹果？',['comic',0],6,[4,6,8],'先读第一幅，把果子一一点数。','第一幅有 6 个，第二幅才送走 2 个。');
+    case 'comicQuestion':return pick('哪一个问题能接着故事问？',['comic',1],'还剩几个',['每个几元','种了几棵树'],'找图里能数出来的信息。','知道原有多少和拿走多少，就能算剩下多少。');
+    case 'comicMath':return pick('选一句算式当旁白',['comic',1],'6−2＝4',['6＋2＝8','6×2＝12'],'送出去的要从原来的数量中去掉。','带来 6 个，送出 2 个，还剩 4 个。');
+    case 'comicDraw':return game('sow','给第 2 幅画添上 3 行苹果，每行 2 个','点一下添一行，画满三行就好。','3 行，每行 2 个，一共画了 6 个苹果。',{a:3,b:2,item:2});
+    case 'comicPack':return share(3,2);
+    case 'comicFinish':return game('comicMake','选主角和道具，编一本乘法小书','每页选一张卡。最后把每盒的个数乘盒数，给故事写结尾。','你的数学故事完成啦！回到绘本小站可以再听一遍。',{choices:mix([0,1,2]),prompts:['谁是故事的主角？','准备什么礼物？','每盒装几个？','送出几盒？','一共送出几个？']});
+    case 'comicOrder':return game('stripOrder','先后发生了什么？点画面排一排','先带来，接着送出，最后看还剩几个。','三幅图按时间连起来，就能讲出一个完整的故事。',{choices:mix([0,1,2]),answer:[0,1,2]});
+    case 'comicExpr':return pick('把 6 个苹果平均分给 3 人，选旁白',['portions',3,2,2],'6÷3＝2',['6−3＝3','3＋6＝9'],'用总数除以人数。','每人 2 个，可以用 2×3＝6 检查。');
+    case 'comicEnd':return quiz('选出故事的结尾',['comic',1],'还剩 4 个',['还剩 3 个','还剩 4 个','还剩 8 个'],'看第二幅，送出去 2 个。','原来有 6 个苹果，送给布丁 2 个，莓莓还剩 4 个。');
+    case 'lastLights':return trail('最后，把花火分给四季的伙伴',story('有 8 盒花火，每盒 9 颗。平均分给 9 位伙伴。'),[['一共有几颗？',72,null,'先求 8 个 9 是多少。'],['每位伙伴分得几颗？',8,null,'用总数除以 9。']],'8×9＝72，72÷9＝8。每人 8 颗，一起点亮四季！');
+  }
+  throw Error('Unknown grade two task '+code);
+}
+
 /* 关卡只接收点按。提示、纠错、渲染与自动检查都使用同一局面。 */
 /* 每个点同时保存路径的下一段，亮星走过的地方才会落笔。两笔数字用 M 抬笔。 */
 const strokes=[
@@ -1796,7 +2781,7 @@ const strokes=[
   [[77,39,'M77 39'],[50,12,'Q76 12 50 12'],[22,39,'Q23 12 22 39'],[47,67,'Q21 66 47 67'],[49,109,'Q70 68 77 39 L49 109']]
 ];
 const tracePoints=n=>n===10?[...strokes[1],...strokes[0].map(([x,y,d])=>[x+100,y,d])]:strokes[n];
-const freshBoard=()=>({selected:[],record:[],paid:[],counted:[],digits:[0,0,0],step:0,mistakes:0,help:0,solved:false});
+const freshBoard=()=>({selected:[],record:[],minutes:0,beads:[0,0,0,0],replaceInput:false,paid:[],counted:[],digits:[0,0,0],step:0,mistakes:0,help:0,solved:false});
 const boardNumber=s=>s.digits[0]*100+s.digits[1]*10+s.digits[2];
 const paidTotal=s=>s.paid.reduce((a,b)=>a+b,0);
 const hasStage2=(q,s)=>q.kind==='split'?s.selected.length===q.b:q.kind==='bridge'&&s.selected.length===(q.sub?q.a:10-q.a);
@@ -1826,6 +2811,84 @@ function playAction(q,s,action,value){
     else a.push(value);
   };
   switch(q.kind){
+    case 'basketSort':case 'trail':case 'ruler':case 'numberPath':case 'stripOrder':
+    case 'wide':case 'longDiv':case 'sudoku':{
+      if(value!==q.answer[s.step])return fail(hintText(q,s));
+      if(q.kind==='basketSort')return advance(s.step+1+' 个放好啦！');
+      if(q.kind==='ruler')return advance('从这里开始，往右数格子。');
+      return advance(q.prompts?.[s.step+1]||'');
+    }
+    case 'sow':case 'boxUp':{
+      const sow=q.kind==='sow',max=sow?9:q.full;
+      if(action==='ok'){
+        if(!sow)return s.step===max?done():fail('还够装满一盒，继续装吧。');
+        return s.step===q.a?done():fail(`现在有 ${s.step} 行，${s.step<q.a?'还要再添':'需要收回'} ${Math.abs(s.step-q.a)} 行。`);
+      }
+      s.step=Math.max(0,Math.min(max,s.step+value));
+      return move(sow?`${s.step} 行，共 ${s.step*q.b} ${units[q.item]}。`:`装好 ${s.step} 盒，剩下 ${q.n-s.step*q.b} ${units[q.item]}。`,'count');
+    }
+    case 'shareOut':{
+      const total=q.groups*q.each;
+      if(action==='ok'){
+        if(a.length!==total)return fail('还有饼干没分完，每人都要分到。');
+        return range(q.groups).every(i=>a.filter(v=>v===i).length===q.each)?done():fail('再比一比，有的伙伴分得多了。点“收回”可以取回一块。');
+      }
+      if(action==='undo'){a.pop();return move();}
+      if(action==='take'){const i=a.lastIndexOf(value);if(i>=0)a.splice(i,1);return move();}
+      if(a.length===total)return move('分完了，点好了。');
+      a.push(value);
+      return move(`${friends[value]}有 ${a.filter(v=>v===value).length} 块。`,'count');
+    }
+    case 'walk':{
+      const at=a.at(-1)??q.start;
+      if(action==='undo'){a.pop();return move();}
+      if(Math.abs(value%3-at%3)+Math.abs(Math.floor(value/3)-Math.floor(at/3))!==1)return fail('只能向上、下、左、右走到相邻的一格。');
+      if(q.via!==null&&!a.length&&value!==q.via)return fail('第一步要先到'+campus[q.via]+'，看清北方在哪里。');
+      if(q.via===null&&!a.length&&![1,3].includes(value))return fail(q.guide);
+      if(a.length&&value!==q.end)return fail('再走一步去'+campus[q.end]+'。');
+      a.push(value);
+      return value===q.end?done('经过'+campus[a[0]]+'，到达了'+campus[value]+'！'):move('来到'+campus[value]+'。接着走。','good');
+    }
+    case 'entry':{
+      if(action==='ok'){
+        if(!a.length)return move('先点下面的数字。');
+        if(a.join('')===String(q.n))return done();
+        s.replaceInput=true;
+        return fail(a.length>1&&a[0]===0?'最前面不用写零，重新写一次。':q.guide);
+      }
+      if(action==='undo'){a.pop();s.replaceInput=false;return move();}
+      if(s.replaceInput){a.length=0;s.replaceInput=false;}
+      if(a.length===5)return move('写满了，可以退一格修改。');
+      a.push(value);return move(String(value),'tap');
+    }
+    case 'setTime':{
+      if(action==='ok'){
+        if(s.minutes===(q.h%12)*60+q.m)return done();
+        return fail(Math.floor(s.minutes/60)!==q.h%12?'先把短针对准 '+q.h+' 时附近。':'时针差不多到位了，再看长针走了几小格。');
+      }
+      s.minutes=(s.minutes+value+720)%720;
+      return move(sayTime(Math.floor(s.minutes/60)||12,s.minutes%60));
+    }
+    case 'beadSet':{
+      if(action==='ok'){
+        if(Number(s.beads.join(''))===q.n)return done();
+        const col=s.beads.findIndex((v,i)=>v!==Number(String(q.n)[i]));
+        return fail('看看'+'千百十个'[col]+'位。上珠算 5，下珠每颗算 1，靠梁才算。');
+      }
+      const i=Math.floor(value/5),part=value%5,v=s.beads[i];
+      s.beads[i]=!part?v+(v>=5?-5:5):v-v%5+part-Number(part===v%5);
+      return move('千百十个'[i]+'位，'+s.beads[i]+'。','count');
+    }
+    case 'comicMake':{
+      if(s.step===4){
+        const [who,it,k,m]=a;
+        if(value!==k*m)return fail(`每盒 ${k} ${units[it]}，有 ${m} 盒。算一算 ${k}×${m}。`);
+        return done(comicLine(a));
+      }
+      a.push(value);s.step++;s.help=0;
+      return move(q.prompts[s.step],'good');
+    }
+
     case 'choose':case 'target':case 'clock':case 'matrix':case 'hop':
       if(value!==q.answer)return fail();
       s.chosen=value;return done();
@@ -1908,6 +2971,11 @@ function playAction(q,s,action,value){
   throw Error('Unknown action '+action);
 }
 function hintText(q,s){
+  if(q.hints)return q.hints[s.step]||q.guide;
+  if(q.kind==='ruler'&&s.step)return '从 '+q.answer[0]+' 起向右数 '+(q.answer[1]-q.answer[0])+' 格，停在刻度几？';
+  if(q.kind==='basketSort')return q.guide+'现在轮到第 '+(s.step+1)+' 个。';
+  if(q.kind==='setTime')return '目标是'+sayTime(q.h,q.m)+'。钟面上每大格 5 分，每小格 1 分。';
+  if(q.kind==='comicMake'&&s.step<4)return '这一页由你来选！'+q.prompts[s.step];
   if(q.kind==='column'){
     if(s.step===2)return '10 个十就是 1 个百，在百位写 1。';
     if(s.step===1)return `十位算 ${q.second}。${q.n===100?'满十写 0，向百位进 1。':''}`;
@@ -1922,6 +2990,10 @@ function hintText(q,s){
   if(q.kind==='steps')return `${q.prompts[s.step]}。${q.guide}`;
   if(q.kind==='order')return `找找还没点亮的石头里，${q.answer[0]>q.answer[1]?'最大':'最小'}的数。`;
   return q.guide;
+}
+
+function comicLine([who,it,k,m]){
+  return `${friends[who]}准备了 ${m} 盒${items[it]}，每盒 ${k} ${units[it]}，一共 ${k}×${m}＝${k*m} ${units[it]}。`;
 }
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1952,7 +3024,11 @@ const symbols={
   crown:'<path d="M5 23 2 8 10 14 16 4 22 14 30 8 27 23Z" fill="#ffd146" stroke="#bc7125" stroke-width="2"/><path d="M6 27h20" stroke="#bc7125"/>'
 };
 const icon=name=>svg('0 0 32 32',`<g stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</g>`,`ico ic-${name}`);
-const sprite=(sheet,i,label,size=4)=>`<i class="sprite ${sheet}" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'} style="--sx:${(i%size)*100/(size-1)}%;--sy:${Math.floor(i/size)*100/(size-1)}%"></i>`;
+const sprite=(sheet,i,label,size=4)=>{
+  if(typeof preparePicture==='function')preparePicture(sheet);
+  return `<i class="sprite ${sheet}" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'} style="--sx:${(i%size)*100/(size-1)}%;--sy:${Math.floor(i/size)*100/(size-1)}%"></i>`;
+};
+const souvenir=i=>sprite('souvenirs',i,souvenirs[i]);
 const pet=i=>sprite('friends',i,friends[i]);
 const treasure=i=>sprite('treasures',i,items[i]);
 const bunny=(pose=0)=>sprite('bunny',pose,'小兔芽芽',2);
@@ -2212,6 +3288,7 @@ function columnView(q,s){
   return `<div class="column-board"><div class="vertical ${hundred?'hundred-column':''}">${hundred?'<div>百</div>':''}<div>十</div><div>个</div>${hundred?`<b>${s.step>=2?'<i class="carry">＋1</i>':''}</b>`:''}<b>${tens(q.a)}${mark}</b><b>${q.a%10}</b>${hundred?'<b class="hundred-line"></b>':''}<b class="vop" data-op="${sign}">${tens(q.b)||''}</b><b>${q.b%10}</b>${hundred?slot(2,1):''}${slot(1,tens(q.n)%10)}${slot(0,q.n%10)}</div><div class="column-control">${titleStrip(`${place}位　${op}`)}${options(q,s,q.options[index],q.answer[index])}</div></div>`;
 }
 function board(q,s){
+  if(q.code?.startsWith('y2_'))return secondBoard(q,s);
   switch(q.kind){
     case 'choose':return chooseView(q,s);
     case 'pick':case 'match':case 'bundle':return pickView(q,s);
@@ -2284,6 +3361,290 @@ function pondView(q,s){
   return `<div class="hop-question">${formula(q.expr+' ＝ '+(s.solved?q.answer:'?'))}</div>${group(pads,q.len===6?'pond short':'pond')}`;
 }
 
+// 二年级操作板。钟针、刻度、点阵和竖式都按题目中的数值绘制。
+const yBox=(body,cls='')=>`<div class="year-board ${cls}">${body}</div>`;
+const yTitle=msg=>msg?`<h3 class="y-title">${esc(msg)}</h3>`:'';
+const yBtn=(value,label,body,extra='',action='select',off=false)=>moveButton(value,label,body,'y-key '+extra,action,off);
+function answerKeys(q,s,list,correct,graphic=null){
+  const longest=Math.max(...list.map(x=>String(x).length));
+  return `<div class="answer-keys ${longest>5?'wordy':longest>3?'medium':''} count-${list.length}">${list.map(v=>yBtn(v,graphic?graphic(v,true):v,graphic?graphic(v):esc(v),v===correct&&(s.solved||s.help>1)?'lit':s.solved?'fade':'')).join('')}</div>`;
+}
+function numKeys(s,wanted){
+  return `<div class="number-keys">${range(10).map(i=>yBtn(i,String(i),i,s.help>1&&wanted===i?'lit':'')).join('')}</div>`;
+}
+function yApple(v){
+  const c=v>1?'#64b539':'#ed5252';
+  return `<span class="orchard-fruit ${v%2?'large':'tiny'}" role="img" aria-label="${v%2?'大':'小'}${v>1?'绿':'红'}果">${svg('0 0 70 72',`<path d="M35 25Q35 12 29 5" stroke="#895129" stroke-linecap="round" stroke-width="5" fill="none"/>
+    <path d="M35 18Q36 5 55 5Q53 17 35 18Z" fill="#75bb45" stroke="#406934" stroke-width="2"/>
+    <path d="M35 23C6 7 -2 42 17 63Q24 71 35 65Q49 72 57 58C72 31 59 11 35 23Z" fill="${c}" stroke="#8b5032" stroke-width="2.2"/>
+    <path d="M12 41Q13 62 31 64C55 71 66 41 60 32Q55 51 39 53Q16 57 12 41" fill="#902d2528"/>
+    <path d="M17 37Q18 30 24 29" fill="none" stroke="#fff9df" stroke-width="5" stroke-linecap="round"/>`)}</span>`;
+}
+function fruitStrip(fruit,s,sorting=false){
+  return `<div class="fruit-tray">${fruit.map((v,i)=>{
+    if(!sorting)return moveButton(i,'给苹果 '+(i+1)+' 编号',yApple(v)+(s.counted.includes(i)?`<b>${s.counted.indexOf(i)+1}</b>`:''),'fruit-slot','count');
+    return `<span class="fruit-slot ${i<s.step?'packed':i===s.step?'now':''}">${yApple(v)}</span>`;
+  }).join('')}</div>`;
+}
+function arrayPatch(rows,cols,more=0,item=6,filled=rows){
+  const h=rows+Number(more>0);
+  return `<div class="garden-array" style="--cols:${cols};--rows:${h}">${repeat(rows*cols+Math.max(0,more),i=>{
+    const missing=i>=rows*cols+more,extra=i>=rows*cols;
+    return `<span class="${missing||i>=filled*cols&&!extra?'empty':extra?'extra':''}">${missing||i>=filled*cols&&!extra?'':treasure(item)}</span>`;
+  })}</div>`;
+}
+function plateRow(count,per,item=7){
+  return `<div class="pie-plates">${repeat(count,()=>`<div style="--cols:${Math.min(3,Math.ceil(Math.sqrt(per)))}">${repeat(per,treasure(item))}</div>`)}</div>`;
+}
+function rose(v,s){
+  const masked=v[0]==='rose'&&v[1],facing=v[0]==='face';
+  const dirs=cardinal.map((t,i)=>!masked||i===0||[1,2,0,3][i]<s.step?t:'？');
+  return `<div class="compass-rose">${svg('0 0 220 220',`<circle cx="110" cy="110" r="79" fill="#ffefba" stroke="#bb7339" stroke-width="4"/>
+    ${repeat(4,i=>`<g transform="rotate(${90*i} 110 110)"><path d="M110 32 123 101 110 110 97 101Z" fill="${!i?'#f06046':'#45b69e'}" stroke="#704326" stroke-width="2"/><path d="M110 32 110 109 97 101Z" fill="#fff8df8a"/></g>`)}
+    <circle cx="110" cy="110" r="13" fill="#ffce4e" stroke="#925836" stroke-width="3"/>
+    ${dirs.map((t,i)=>`<text x="${[110,204,110,16][i]}" y="${[25,119,216,119][i]}" font-weight="800" text-anchor="middle" font-size="25" fill="#613b23">${t}</text>`).join('')}
+    ${facing?`<path transform="rotate(${90*v[1]} 110 110)" d="M110 42 132 78H119V117H101V78H88Z" fill="#435fb6" stroke="#fff" stroke-width="3"/>`:''}`)}${facing?'<strong>蓝箭头是你面向的方向</strong>':''}</div>`;
+}
+function schoolGrid(start,s,walk){
+  const position=walk?s.selected.at(-1)??start:start;
+  const cells=campus.map((label,i)=>{
+    const classes=[position===i?'here':'',walk&&(i===start||s.selected.includes(i))?'went':'',i===walk?.end?'goal':'',walk&&s.help>1&&i===walk.route[s.selected.length]?'lit':''].join(' ');
+    const tile=(position===i?bunny():treasure([10,13,8,1,6,14,11,15,0][i]))+`<span>${label}</span>`;
+    return walk?moveButton(i,label,tile,classes):`<span class="${classes}">${tile}</span>`;
+  });
+  return `<div class="campus-grid">${cells.join('')}<strong>↑ 北</strong></div>`;
+}
+function scaleBar(a,b,span=false,click=false,s){
+  const n=span?12:10,W=n*60+60;
+  const x=30+a*60,x2=30+b*60;
+  const ticks=repeat(n*10+1,i=>`<path d="M${30+i*6} 108v${i%10===0?38:i%5===0?26:15}" stroke="#755024" stroke-width="${i%10===0?3:1.5}"/>`);
+  const strip=span?`<path d="M30 74H${W-30}M30 64v20M${W-30} 64v20" stroke="#c56523" stroke-width="5"/><text x="${W/2}" y="55" font-size="34" fill="#693e20" text-anchor="middle">张开手的一拃</text>`:click?s.solved?`<path d="M${x} 70H${x2}" stroke-width="6" stroke="#159e88"/>`:'':`<rect x="${x}" y="43" rx="6" width="${x2-x}" height="42" fill="#f68091" stroke="#b64660" stroke-width="3"/><path d="M${x+4} 63H${x2-4}" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>`;
+  const guides=[x,x2].map((v,i)=>click&&s.step<=i?'':`<path d="M${v} 86v24" stroke="#ae5231" stroke-width="3" stroke-dasharray="5 4"/>${click?`<circle cx="${v}" cy="70" r="8" fill="#138f79"/>`:''}`).join('');
+  const labels=repeat(n+1,i=>`<text x="${30+i*60}" y="179" text-anchor="middle" fill="#60391f" font-size="28" font-weight="800">${i}</text>`);
+  return `<div class="scale-bar">${svg(`0 0 ${W} 206`,`<rect x="1" y="107" rx="8" width="${W-2}" height="90" fill="#ffdc86" stroke="#ae732a" stroke-width="2"/>${ticks}${labels}${strip}${guides}`)}
+     ${click?repeat(n+1,i=>`<button data-play="select" data-n="${i}" class="mark-line ${s.help>1&&[a,b][s.step]===i?'lit':''}" aria-label="刻度 ${i}" style="left:${100*(30+i*60)/W}%"></button>`):''}<b>厘米</b></div>`;
+}
+function movingClock(h,m,sec=null){
+  const hand=(angle,len,color,w)=>`<path transform="rotate(${angle} 120 120)" d="M120 129V${120-len}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  return svg('0 0 240 240',`<circle cx="120" cy="120" r="115" fill="#f9917c" stroke="#a65b47" stroke-width="3"/>
+   <circle cx="120" cy="120" r="106" fill="#fffdf2" stroke="#fbd680" stroke-width="5"/>
+   ${repeat(60,i=>`<path transform="rotate(${i*6} 120 120)" d="M120 19V${i%5?24:29}" stroke="#795336" stroke-width="${i%5?1.6:4}"/>`)}
+   ${range(12,1).map(i=>`<text x="${120+79*Math.sin(i*Math.PI/6)}" y="${127-79*Math.cos(i*Math.PI/6)}" fill="#493528" font-family="system-ui" text-anchor="middle" font-weight="750" font-size="21">${i}</text>`).join('')}
+   ${hand(30*(h%12)+m*.5,50,'#633526',10)}${hand(m*6,92,'#168aac',6)}${sec==null?'':hand(sec*6,95,'#db3d46',3)}
+   <circle cx="120" cy="120" r="7" fill="#ffbf3b" stroke="#764928" stroke-width="3"/>`,'train-watch');
+}
+function rods(digits,s){
+  return `<div class="soroban ${s?'active':''}">${digits.map((value,i)=>{
+    const bead=(idx,on)=>{
+      const label='千百十个'[i]+'位'+(idx?'下珠 '+idx:'上珠')+(on?'，已靠梁':'，未靠梁');
+      const cls='soro-bead peg-'+idx+(on?' against':'');
+      return s?moveButton(i*5+idx,label,'<i></i>',cls):`<span class="${cls}"><i></i></span>`;
+    };
+    return `<div class="soro-rod"><b>${'千百十个'[i]}</b>${bead(0,value>=5)}${range(4,1).map(k=>bead(k,k<=value%5)).join('')}</div>`;
+  }).join('')}</div>`;
+}
+function comicScene(i,hide=false){
+  const title=['带来','送给布丁','还剩'][i];
+  return `<div class="story-frame scene-${i}"><b>${hide?'猜结尾':title}</b><div>${hide?'？':pet(i===1?1:0)}</div><span>${hide?'':repeat([6,2,4][i],treasure(2))}</span></div>`;
+}
+function comicBook(picks,full){
+  const [who,it,k,m]=picks;
+  const frame=(title,content,label)=>`<div class="story-frame"><b>${title}</b><div>${content}</div><small>${label}</small></div>`;
+  return `<div class="story-panels">${frame('小主角',who==null?bunny():pet(who),who==null?'选一位朋友':friends[who])}
+   ${frame('装礼物',it==null?treasure(12):`<span class="tale-items">${repeat(k||1,treasure(it))}</span>`,it==null?'选礼物':k?'每盒 '+k+' '+units[it]:items[it])}
+   ${frame('送给大家',m==null?'？':`<span class="tale-items">${repeat(m,souvenir(9))}</span>`,full?'共 '+k*m+' '+units[it]:m?'送出 '+m+' 盒':'选盒数')}</div>`;
+}
+function bodyRuler(key){
+  const arrow=(x,y,d)=>`<path d="M${x} ${y}h${d}M${x} ${y-7}v14M${x+d} ${y-7}v14" stroke="#167d74" stroke-width="4"/>`;
+  const hand='<path d="M81 146C71 136 67 119 56 111L19 87C9 78 15 65 27 69L69 87 43 39C38 26 52 20 59 30L90 76 91 15C91 2 108 2 108 16L112 75 134 22C140 11 155 18 151 30L133 88 158 60C166 51 179 62 171 74L149 113Q143 139 130 146Z" fill="#ffc593" stroke="#9f5935" stroke-width="3" stroke-linejoin="round"/>';
+  if(key==='span')return svg('0 0 198 158',hand+'<path d="M16 64 91 6" stroke="#167d74" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 6"/><circle cx="17" cy="65" r="5" fill="#167d74"/><circle cx="95" cy="6" r="5" fill="#167d74"/>','body-ruler');
+  if(key==='arms')return svg('0 0 260 160',arrow(17,12,226)+'<g stroke="#855239" stroke-width="3"><circle cx="130" cy="54" r="28" fill="#ffcd9d"/><path d="M108 83H152L162 148H98Z" fill="#75c9ab"/><path d="M18 93H106M154 93H242" stroke="#b66843" stroke-width="22" stroke-linecap="round"/><path d="M18 93H106M154 93H242" stroke="#ffcd9d" stroke-width="16" stroke-linecap="round"/></g><g fill="#6d3d27"><circle cx="120" cy="53" r="3"/><circle cx="140" cy="53" r="3"/><path d="M122 63Q130 72 138 63Z"/></g>','body-ruler');
+  return svg('0 0 250 150',arrow(46,135,150)+repeat(2,i=>`<g transform="translate(${i*150+5} ${i?0:46})"><path d="M42 21Q78 21 88 44 97 65 57 67L15 67Q2 60 12 31Q18 12 42 21" fill="#f08a62" stroke="#ae563b" stroke-width="3"/><path d="M10 57H86" stroke="#fff" stroke-width="7"/></g>`),'body-ruler');
+}
+function yImage(pic,s){
+  const [type,a,b,c]=pic;
+  switch(type){
+    case 'equation':case 'words':case 'story':case 'rhyme':return `<div class="flash-card ${type}">${type==='story'?pet(0):type==='rhyme'?souvenir(1):''}<strong>${esc(a).replaceAll('?','<em>?</em>')}</strong></div>`;
+    case 'fruit':return fruitStrip(a,s);
+    case 'tally':return `<div class="data-grid">${['苹果','小果','大果','红果',a[0],a[1],'绿果',a[2],a[3]].map(x=>`<b>${x}</b>`).join('')}</div>`;
+    case 'chart2':return `<div class="dot-chart">${[a,b].map((n,k)=>`<div><b>${k?'绿':'红'}果</b>${repeat(n,'<i></i>')}</div>`).join('')}</div>`;
+    case 'array':return arrayPatch(a,b,c);
+    case 'portions':return plateRow(a,b,c);
+    case 'fair':return `<div class="fair-split">${b.map((d,i)=>`<div><b>${'甲乙丙'[i]}</b><span>${repeat(a+d,treasure(7))}</span><span>${repeat(a-d,treasure(7))}</span></div>`).join('')}</div>`;
+    case 'sun':return svg('0 0 360 150','<path fill="#ace5f7" d="M10 130Q10 12 113 23Q220 -4 320 58L352 130Z"/><circle cx="178" cy="101" r="51" fill="#ffcc53" stroke="#ff9745" stroke-width="4"/><path d="M0 144Q56 78 194 107Q254 65 360 138Z" fill="#7bc484"/><path d="M19 144Q86 89 195 124L321 146Z" fill="#b8db67"/>','body-ruler');
+    case 'rose':case 'face':return rose(pic,s);
+    case 'campus':return schoolGrid(a,s);
+    case 'scale':return scaleBar(a,b,c==='span');
+    case 'measure':return `<div class="little-tools">${treasure(13)}${scaleBar(0,4)}</div>`;
+    case 'segments':return svg('0 0 420 120',`<g stroke="#248d7b" fill="none" stroke-width="5" stroke-linecap="round"><path d="M15 54H125M155 54Q205 -26 265 54M295 54 350 13 405 54"/></g>${[15,125,155,265,295,405].map(x=>`<circle cx="${x}" cy="54" r="7" fill="#643925"/>`).join('')}${[70,210,350].map((x,i)=>`<text x="${x}" y="104" text-anchor="middle" font-size="25" fill="#673921">${'甲乙丙'[i]}</text>`).join('')}`,'body-ruler');
+    case 'outline':return svg('0 0 180 156','<path d="M90 10 163 66V145H17V66Z" fill="#ffe596" stroke="#b76a30" stroke-width="6" stroke-linejoin="round"/>','body-ruler');
+    case 'door':return svg('0 0 215 170','<rect x="20" y="10" width="79" height="148" rx="6" fill="#53b6aa" stroke="#864929" stroke-width="5"/><rect x="34" y="23" width="51" height="55" rx="4" fill="#ffe9ab"/><circle cx="82" cy="95" r="6" fill="#ffe16f"/><path d="M117 82H139M128 82V158M117 158H139" stroke="#ab552a" stroke-width="5"/><text x="147" y="129" font-size="25" fill="#764322">1 米</text>','body-ruler');
+    case 'span':case 'arms':case 'steps':return bodyRuler(type);
+    case 'table':return `<div class="data-grid multiplication">${['×',b-1,b,a-1,(a-1)*(b-1),(a-1)*b,a,a*(b-1),s.solved?a*b:'？'].map(x=>`<b>${x}</b>`).join('')}</div>`;
+    case 'dial':return movingClock(a,b,c);
+    case 'timeBook':return `<div class="clock-book">${souvenir(8)}${souvenir(13)}</div>`;
+    case 'schedule':return `<div class="schedule">${[['上学','7:30',13],['起床','6:30',14],['早餐','7:00',8]].map(([name,time,id])=>`<div>${treasure(id)}${name}<b>${time}</b></div>`).join('')}</div>`;
+    case 'cycle':return `<div class="lamp-string">${repeat(2,`<span>${[2,1,10,4].slice(0,a).map(treasure).join('')}</span>`)}…</div>`;
+    case 'bars':{
+      const row=(k,n,txt)=>`<div><strong>${k}盘</strong><span>${repeat(n,`<i>${c?'':repeat(a,treasure(7))}</i>`)}</span><b>${txt} 块</b></div>`;
+      return `<div class="times-bars" style="--n:${b};--size:${a}">${row('小',1,c==='base'?'？':a)}${row('大',b,c==='product'?'？':a*b)}</div>`;
+    }
+    case 'sequence':return `<div class="ticket-line">${a.map((v,i)=>`<b class="${i===b?'now':''}">${i===b&&!s.solved?'？':v}</b>`).join('')}</div>`;
+    case 'bundles':return `<div class="ten-bundles">${repeat(10,`<b>${a}</b>`)}</div>`;
+    case 'place':case 'placeRow':{
+      const names=type==='place'?'千百十个':'万千百十个';
+      const digits=type==='place'?String(a).padStart(4,' '):'? ?  ';
+      return `<div class="digit-sign">${[...names].map((t,i)=>`<span>${type==='placeRow'&&i<2&&!s.solved&&!(s.step&&i===1)?'？':t+'位'}<b>${type==='place'?digits[i]:['万','千','百','十','一'][i].replace(/万|千/,'·')}</b></span>`).join('')}</div>`;
+    }
+    case 'abacus':return rods([...String(s.step&&b?b:a)].map(Number),null);
+    case 'near':return `<div class="number-rail"><b>${b}</b><b>${c}</b><strong style="left:${a-b}%">${a}</strong></div>`;
+    case 'comic':return `<div class="story-panels">${comicScene(0)}${comicScene(1)}${comicScene(2,!s.solved||a===0)}</div>`;
+  }
+  throw Error('Missing drawing '+type);
+}
+function widePaper(q,s){
+  const width=Math.max(String(q.a).length,q.answer.length);
+  const row=num=>String(num).padStart(width,' ').split('').map((v,i)=>`<span class="${i===width-1-s.step?'now':''}">${v}</span>`).join('');
+  const answer=repeat(width,i=>{
+    const k=width-1-i;
+    return `<span class="${k===s.step?'cursor':''}">${k>=q.answer.length?'':k<s.step?q.answer[k]:k===s.step?'?':'·'}</span>`;
+  });
+  const carry=repeat(width,i=>{
+    const k=width-1-i;
+    return `<small>${k<=s.step&&q.flow[k]?(q.sub?'退1':'进1'):''}</small>`;
+  });
+  return `<div class="wide-paper" style="--width:${width}"><div class="carry-line">${carry}</div><div>${row(q.a)}</div><div><b>${q.sub?'−':'＋'}</b>${row(q.b)}</div><div class="answer-row">${answer}</div></div>`;
+}
+function divisionPaper(q,s){
+  const line=i=>`<span class="${s.step===i?'cursor':''}">${s.step>i?q.answer[i]:s.step===i?'?':'·'}</span>`;
+  return `<div class="divide-paper">${line(0)}<div><b>${q.b}</b>${q.n}</div>${line(1)}${line(2)}</div>`;
+}
+function secondBoard(q,s){
+  const i=q.answer?Math.min(s.step,q.answer.length-1):s.step;
+  const cue=()=>yTitle(q.prompts?.[i]);
+  const keys=()=>answerKeys(q,s,q.options[i],q.answer[i]);
+  const solved=()=>s.solved?'<span class="y-done">完成啦！</span>':'';
+  const adjust=(label,off)=>`<div class="y-tools">${yBtn(-1,'收回',icon('undo')+'收回','','select',!s.step)}${yBtn(1,label,icon('plus')+label,'mint','select',off)}${okButton()}</div>`;
+  const undo=()=>yBtn(0,'退一步',icon('undo'),'','undo',!s.selected.length);
+  switch(q.kind){
+    case 'trail':{
+      const prev=q.answer.length>1?`<div class="y-log">${q.answer.map((v,j)=>`<span class="${j<s.step?'written':''}">${j<s.step?'✓ '+esc(v):j+1}</span>`).join('')}</div>`:'';
+      return yBox(`<div class="lesson-picture">${yImage(q.pic,s)}</div><div class="lesson-cue">${prev}${cue()}</div>${keys()}`,'trail visual-'+q.pic[0]);
+    }
+    case 'entry':{
+      const show=`<strong class="y-input ${s.replaceInput?'retry-ink':''}">${s.selected.join('')||'?'}</strong>`;
+      return yBox(`<div class="lesson-picture">${yImage(q.pic,s)}</div><div class="answer-controls">${show}${undo()}${okButton('确定')}</div>${numKeys(s,Number(String(q.n)[s.replaceInput?0:s.selected.length]))}`,'entry visual-'+q.pic[0]);
+    }
+    case 'sow':{
+      const label=q.item===6?'种一行':q.item===2?'画一行':'摆一行';
+      return yBox(yTitle('每行 '+q.b+' '+units[q.item]+'　已摆 '+s.step+' 行')+arrayPatch(Math.max(q.a,s.step),q.b,0,q.item,s.step)+adjust(label,s.step===9),'sow');
+    }
+    case 'basketSort':{
+      const bins=q.labels.map((name,j)=>{
+        const placed=q.answer.slice(0,s.step).filter(v=>v===j).length;
+        return yBtn(j,name,`<span>${treasure(12)}<b>${placed}</b></span>${name}`,'basket-key '+(s.help>1&&q.answer[s.step]===j?'lit':''));
+      });
+      return yBox(fruitStrip(q.fruit,s,true)+yTitle(s.solved?'全部分好啦！':'点果篮，收好发光的苹果')+group(bins,'bins'),'pick-basket');
+    }
+    case 'shareOut':{
+      const left=q.each*q.groups-s.selected.length;
+      const stock=`<div class="share-stock">${repeat(left,treasure(7))}${left?'还剩 '+left+' 块':'分完了，检查一下'}</div>`;
+      const people=range(q.groups).map(j=>{
+        const n=s.selected.filter(v=>v===j).length;
+        return `<div>${yBtn(j,'送给'+friends[j],pet(j)+`<span>${n} 块</span>`,'diner '+(s.help>1&&n<q.each?'lit':''),'select',!left)}${yBtn(j,'从'+friends[j]+'收回一块','收回','take-back','take',!n)}</div>`;
+      });
+      return yBox(stock+group(people,'guest-list')+group([undo(),okButton()]),'share');
+    }
+    case 'boxUp':{
+      const left=q.n-s.step*q.b;
+      const boxes=repeat(s.step,`<span>${souvenir(9)}<b>${q.b}</b></span>`);
+      return yBox(yTitle(`一共 ${q.n} ${units[q.item]}，还剩 ${left} ${units[q.item]}`)+`<div class="pack-stock">${repeat(left,treasure(q.item))||'正好分完！'}</div><div class="pack-cart">${boxes}<strong>${s.step} 盒</strong></div>`+adjust('装一盒',left<q.b),'box-up');
+    }
+    case 'walk':return yBox(schoolGrid(q.start,s,q)+group([undo(),yTitle(s.solved?'到啦！':'点相邻的一格')]),'walk-board');
+    case 'ruler':return yBox((s.solved?solved():cue()+yTitle('每一大格是 1 厘米'))+scaleBar(...q.answer,false,true,s),'ruler-cue');
+    case 'numberPath':case 'stripOrder':{
+      const strip=q.kind==='stripOrder';
+      const tiles=q.choices.map(v=>{
+        const picked=q.answer.indexOf(v)<s.step;
+        const text=strip?comicScene(v):v;
+        return yBtn(v,strip?['带来','送出','剩下'][v]:v,`${text}${picked?'<b class="step-round">'+(q.answer.indexOf(v)+1)+'</b>':''}`,'progress-card '+(picked?'picked':s.help>1&&q.answer[s.step]===v?'lit':''),'select',picked);
+      });
+      return yBox(group(tiles,strip?'strip-cards':'ticket-cards')+yTitle(s.solved?'排好啦！':`现在点第 ${s.step+1} 张。`),'number-path');
+    }
+    case 'setTime':{
+      const h=Math.floor(s.minutes/60)||12,m=s.minutes%60;
+      const step=(delta,label)=>`<div>${yBtn(-delta,'减'+label,icon('minus'))}<span>${label}</span>${yBtn(delta,'加'+label,icon('plus'),'mint')}</div>`;
+      return yBox(`<div class="time-setter">${movingClock(h,m)}<div>${step(60,'1 时')}${step(5,'5 分')}${step(1,'1 分')}</div></div>${group([`<strong class="y-input">${watchText(h,m)}</strong>`,okButton('拨好啦')])}`,'time-board');
+    }
+    case 'beadSet':return yBox(rods(s.beads,s)+group([yTitle(s.help?s.beads.join(' '):'上珠 5，下珠 1'),okButton('拨好啦')]),'beads');
+    case 'wide':return yBox(widePaper(q,s)+`<div class="wide-keypad">${s.solved?solved():cue()}${numKeys(s,q.answer[i])}</div>`,'long-work');
+    case 'longDiv':return yBox(divisionPaper(q,s)+`<div>${s.solved?solved():cue()}${keys()}</div>`,'long-work division');
+    case 'sudoku':{
+      const grid=q.grid.map((v,j)=>{
+        const k=q.holes.indexOf(j);
+        return `<span class="${k===s.step?'cursor':k>=0&&k<s.step?'written':''}">${k<0||k<s.step?v:k===s.step?'？':''}</span>`;
+      }).join('');
+      return yBox(`<div class="snow-puzzle">${grid}</div>${answerKeys(q,s,[1,2,3,4],q.answer[i])}`,'sudoku');
+    }
+    case 'comicMake':{
+      const [,,k,m]=s.selected,n=k*m;
+      const list=comicPicks[s.step]||q.choices.map(j=>[n-1,n+2,n][j]);
+      const picture=s.step===0?(v,label)=>label?friends[v]:pet(v):s.step===1?(v,label)=>label?items[v]:treasure(v):null;
+      return yBox(comicBook(s.selected,s.solved)+(s.solved?solved():cue()+answerKeys(q,s,list,n,picture)),'make-story');
+    }
+  }
+  throw Error('Missing grade two board '+q.kind);
+}
+function rhymeBook(pos){
+  const x=Math.floor((pos||34)/10),y=(pos||34)%10,key=Math.min(x,y)*10+Math.max(x,y);
+  const top=pos?`<b>${rhyme(x,y)}</b>${x}×${y}＝${x*y}　${x*y}÷${x}＝${y}`:'点一格，听口诀、看乘除法。';
+  const rows=range(9,1).map(b=>`<div>${range(b,1).map(a=>cmd('rhymes',rhyme(a,b),`<small>${a}×${b}</small>${a*b}`,key===a*10+b?'selected':'',a*10+b)).join('')}</div>`).join('');
+  const label=x===y?'再听一次':'换行列';
+  const sample=`<aside class="rhyme-sample"><strong>${x} 行，每行 ${y} 朵</strong>${arrayPatch(x,y)}${cmd('rhymes',label,label,'',y*10+x)}</aside>`;
+  showLayer('rhymes',`<h2 id="modal-title">乘法口诀表</h2><div class="rhyme-note">${top}</div><div class="rhyme-table">${rows}${sample}</div>`,'rhyme-book');
+  if(pos)readAloud(rhyme(x,y)+'。'+x+' 乘 '+y+' 等于 '+x*y+'。',true);
+}
+
+// 雪地车站的花钟。按真实经过时间开花，暂停时不计时，不参与计分。
+let flowerWatch=null;
+function watchFlowers(action){
+  const now=performance.now();
+  if(!action){
+    showLayer('flower-watch',`<h2 id="modal-title">一分钟花钟</h2><p>红色秒针走一小格，花田就开一朵花。</p>
+      <div class="watch-pair"><div class="watch-face"></div><div class="watch-bed"></div></div>
+      <div class="watch-count"></div><p class="watch-tip"></p>
+      <div class="modal-buttons">${pill('watch','开始观察','play','green','toggle')}${pill('watch','重来','redo','','reset')}</div>`,'minute-garden');
+    flowerWatch={elapsed:0,start:null,timer:null,shown:-1};
+    readAloud('一分钟花钟。红色秒针走一小格，花田就开一朵花。看看一分钟能开几朵。');
+  }
+  const w=flowerWatch;if(!w)return;
+  clearTimeout(w.timer);
+  if(action==='close'){flowerWatch=null;return;}
+  if(action==='toggle'){
+    if(w.start===null){
+      if(w.elapsed>=60000)w.elapsed=0;
+      w.start=now;cancelRead();
+    }else{
+      w.elapsed+=now-w.start;w.start=null;
+    }
+  }
+  if(action==='reset'){w.elapsed=0;w.start=null;cancelRead();}
+  const elapsed=w.elapsed+(w.start===null?0:now-w.start),n=Math.min(60,Math.floor(elapsed/1000));
+  const done=n===60;
+  if(done){w.elapsed=60000;w.start=null;}
+  if(n!==w.shown){
+    $('.watch-face').innerHTML=movingClock(3,n/60,n%60);
+    $('.watch-bed').innerHTML=`<div class="garden-array" style="--cols:10;--rows:6">${repeat(60,i=>`<span class="${i<n?'':'empty'}">${i<n?treasure(6):''}</span>`)}</div>`;
+    $('.watch-count').textContent=done?'60 秒 ＝ 1 分钟':n+' 秒　·　'+n+' 朵花';
+    $('.watch-tip').textContent=done?'开了 6 行，共 60 朵。蓝色分针走了一小格！':n>=10?'每排 10 朵。现在有几排开满了？':'先看看，开满第一排要多久？';
+    if(done){chime('bloom');readAloud('一分钟到了。六行，每行十朵，一共六十朵。秒针走一圈，分针走一小格。');}
+    w.shown=n;
+  }
+  const run=$('.minute-garden [data-arg="toggle"]'),label=done?'再看一次':w.start!==null?'暂停数一数':w.elapsed?'接着观察':'开始观察';
+  run.innerHTML=(w.start===null?icon('play'):'')+'<span>'+label+'</span>';run.setAttribute('aria-label',label);
+  if(w.start!==null)w.timer=setTimeout(()=>watchFlowers('tick'),Math.max(1,Math.ceil(1000*(n+1)-elapsed)));
+}
+
 let audioContext,volume,melodyTimer,beat=0,voice,utterance,voiceFailed=false;
 function chooseVoice(){
   if(!window.speechSynthesis)return;
@@ -2302,7 +3663,7 @@ function readAloud(phrase,manual=false){
   if(!voice)chooseVoice();
   if(!voice){if(manual)toast('这台设备暂时没有可用的本地普通话语音');return;}
   try{
-    const clean=String(phrase).replace(/[＋+]/g,'加').replace(/−/g,'减').replace(/＝/g,'等于').replace(/＜/g,'小于').replace(/＞/g,'大于').replaceAll('?','多少').replace(/？\s*([本枚张])/g,'几$1').replaceAll('数数看','数一数').replaceAll('一一配对','一个对一个配对');
+    const clean=String(phrase).replace(/(\d{1,2}):(\d{2})/g,(_,h,m)=>sayTime(+h,+m)).replaceAll('×','乘').replaceAll('÷','除以').replace(/……(?= *[0-9?])/g,'余').replaceAll('……','，').replace(/[＋+]/g,'加').replace(/−/g,'减').replace(/＝/g,'等于').replace(/＜/g,'小于').replace(/＞/g,'大于').replaceAll('?','多少').replace(/？\s*([本枚张])/g,'几$1').replaceAll('数数看','数一数').replaceAll('一一配对','一个对一个配对');
     const u=new SpeechSynthesisUtterance(clean);
     utterance=u;
     u.lang=voice.lang;u.voice=voice;u.rate=.91;u.pitch=1.09;
@@ -2314,6 +3675,12 @@ function readAloud(phrase,manual=false){
 function narration(q,s){
   let text=q.ask;
   const v=q.view;
+  // 考读法时，把数字逐位念出。运算符号由孩子自己辨认。
+  if(/^y2_read(Small|Four|Zero|End)$/.test(q.code))text='各个数字是，'+[...q.pic[1]].map(v=>chinese(+v)).join('，')+'。'+text;
+  else if(q.pic&&!['y2_rowWords','y2_divRead'].includes(q.code)&&['story','equation','words','rhyme'].includes(q.pic[0]))text=q.pic[1]+'。'+text;
+  if(q.kind==='longDiv')text+=`。${q.n} 除以 ${q.b}`;
+  if(q.kind==='wide')text+=`。${q.a}${q.sub?'减':'加'}${q.b}`;
+  if(q.kind==='basketSort')text+='。点果篮，收好发光的苹果。';
   if(q.kind==='choose'&&typeof v==='string')text+='。'+v;
   if(q.kind==='choose'&&Array.isArray(v)){
     if(v[0]==='story'||v[0]==='prices'){
@@ -2332,7 +3699,10 @@ function narration(q,s){
     text+='。从左到右，'+q.choices.join('，')+'。';
   }
   if(q.kind==='hop')text=q.expr+'。'+text;
-  if(q.prompts)text+='。'+(q.prompts[s.step]||q.why);
+  if(q.prompts?.[s.step])text+='。'+q.prompts[s.step];
+  if(q.kind==='trail'&&q.options[s.step]?.every(v=>typeof v==='string')&&q.options[s.step].some(v=>/[\u4E00-\u9FFF]/.test(v))){
+    text+='。从左到右，'+q.options[s.step].join('，')+'。';
+  }
   if(q.kind==='column')text+=`。${q.a}${q.sub?'减':'加'}${q.b}。`;
   if(q.kind==='pay'&&!['payChange','exchange'].includes(q.code))text+=`。售价${cash(q.n)}。`;
   if(q.kind==='shopping')text+='。'+q.items.map((id,i)=>items[id]+q.prices[i]+'元').join('，')+'。';
@@ -2534,16 +3904,36 @@ function artAction(name,arg,e,el){
   save();refreshArt(msg);
 }
 
-/* 云存档只接受已知的一年级关卡数据。画作、声音和动画设置各台设备独立保留。 */
+/* 云存档只接受已知的一、二年级关卡数据。画作、声音和动画设置各台设备独立保留。 */
 const cloudData=(()=>{
   const knownSteps=new Set(levels.flatMap(l=>l.steps));
   const alphabet='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<100000000;
   const check=ok=>{if(!ok)throw Error('damaged')};
+  // 云端仅传关卡编号和两个独立计数。旧版无法把二年级存档误当成空白的一年级存档上传。
+  function toWire(p){
+    const {progress,again,...rest}=snapshot(p);
+    const scores=Object.entries(progress).map(([id,q])=>[id,q.seen,q.independent]);
+    return {schema:2,data:{...rest,scores,review:Object.keys(again)}};
+  }
   function snapshot(p){
-    check(p&&(p.book===0||p.book===1)&&valid(p.seed)&&Array.isArray(p.last)&&p.again&&p.progress&&p.plots);
-    const last=books.slice(0,2).map((cs,i)=>cs.some(c=>c.levels.some(l=>l.id===p.last[i]))?p.last[i]:'');
+    if(p?.schema!==undefined){
+      check(p.schema===2&&Array.isArray(p.data?.scores)&&Array.isArray(p.data.review));
+      const {scores,review,...rest}=p.data;
+      const progress={};
+      for(const row of scores){
+        check(Array.isArray(row)&&row.length===3);
+        const [id,seen,independent]=row;
+        check(typeof id==='string'&&Object.hasOwn(levelById,id)&&!Object.hasOwn(progress,id)&&valid(seen)&&valid(independent));
+        const n=levelById[id].steps.length;
+        progress[id]={best:Math.min(n,seen),step:seen%n,times:Math.floor(seen/n),seen,independent};
+      }
+      check(review.every(id=>knownSteps.has(id)));
+      p={...rest,progress,again:Object.fromEntries(review.map(id=>[id,true]))};
+    }
+    check(p&&mainBooks.includes(p.book)&&valid(p.seed)&&Array.isArray(p.last)&&p.again&&p.progress&&p.plots);
+    const last=books.map((cs,i)=>i!==2&&cs.some(c=>c.levels.some(l=>l.id===p.last[i]))?p.last[i]:'');
     const progress={},again={},plots={};
     for(const l of levels){
       const q=p.progress[l.id];if(!q)continue;
@@ -2555,10 +3945,11 @@ const cloudData=(()=>{
     for(const code of knownSteps)if(p.again[code]===true)again[code]=true;
     for(let i=0;i<21;i++){
       const item=p.plots[i];
-      if(item==='bunny'||course.some(c=>item==='p'+c.id)||plants.some(n=>item==='i'+n))plots[i]=item;
+      if(item==='bunny'||item==='train'||course.some(c=>item==='p'+c.id)||plants.some(n=>item==='i'+n))plots[i]=item;
     }
     const resume=levels.some(l=>l.id===p.resume)?p.resume:'';
-    return {book:p.book,seed:p.seed,last,resume,progress,again,plots};
+    const tale=Array.isArray(p.tale)&&p.tale.length===4&&p.tale.every((v,i)=>comicPicks[i].includes(v))?p.tale.slice():null;
+    return {book:p.book,seed:p.seed,last,resume,progress,again,plots,tale,recent:recentBooks(p)};
   }
   const completed=p=>levels.filter(l=>p.progress[l.id]?.best===l.steps.length).length;
   // 三方合并。只推进同一关的最高完成位置，两台电脑做同一道题不会重复计星。
@@ -2576,8 +3967,10 @@ const cloudData=(()=>{
       if(weak)out.again[code]=true;else delete out.again[code];
     }
     // 在新设备上首次合并时以云端的上次位置为准。两边独有的花园装饰都保留。
-    out.book=choose(base?.book,local.book,remote.book);
-    out.resume=choose(base?.resume,local.resume,remote.resume);
+    const position=p=>[p.book,p.resume,p.last[p.book]];
+    [out.book,out.resume]=choose(base&&position(base),position(local),position(remote));
+    out.recent=out.recent.map((v,i)=>choose(base?.recent?.[i],local.recent[i],v));
+    out.tale=choose(base?.tale,local.tale,remote.tale)||local.tale;
     out.last=out.last.map((id,i)=>choose(base?.last[i],local.last[i],id)||local.last[i]);
     const moved=new Set();
     out.plots={};
@@ -2634,12 +4027,12 @@ const cloudData=(()=>{
     }
     return {proof,seal,open};
   }
-  return {snapshot,completed,merge,equal,randomCode,normalize,validCode,format,keys};
+  return {snapshot,toWire,completed,merge,equal,randomCode,normalize,validCode,format,keys};
 })();
 
 /* 配对要由家长主动开启。未配对的游戏没有云端读写。 */
 const cloud=(()=>{
-  const {keys,snapshot,merge,equal,randomCode,normalize,validCode,format,completed}=cloudData;
+  const {keys,toWire,snapshot,merge,equal,randomCode,normalize,validCode,format,completed}=cloudData;
   const binding='star-sprout.grade-one.sync.v1';
   const backup=binding+'.before';
   let state=null,session=null,busy=null,queued=false,recheck=false,alarm,backoff=3000,status='off';
@@ -2717,7 +4110,7 @@ const cloud=(()=>{
     return {base:snapshot(await s.open(msg.box,msg.version)),version:msg.version};
   }
   function writeBinding(x){
-    try{localStorage.setItem(binding,JSON.stringify(x))}
+    try{localStorage.setItem(binding,JSON.stringify(x.base?{...x,base:toWire(x.base)}:x))}
     catch{throw Error('storage')}
     state=x;
   }
@@ -2755,7 +4148,7 @@ const cloud=(()=>{
       }
       const base=local(),prev=state;
       if(equal(prev.base,base))break;
-      const version=prev.version+1,box=await key.seal(base,version);
+      const version=prev.version+1,box=await key.seal(toWire(base),version);
       current(prev);
       try{
         const data=await api('put',key.proof,prev.version,box);
@@ -2948,7 +4341,7 @@ const cloud=(()=>{
         button('recovery','保存恢复码','book')+button('leave','断开本机','back')+'</div>';
     }else{
       content='<div class="cloud-hero">'+icon('cloud')+'<b>换台电脑，接着玩</b></div>'+
-        note('请家长在有进度的电脑上开启。关卡、星星、复习题和花园在本机加密后存到 Neon（新加坡）。画作和声音设置留在本机。')+
+        note('请家长在有进度的电脑上开启。关卡、星星、复习题、花园和自编绘本在本机加密后存到 Neon（新加坡）。画室作品和声音设置留在本机。')+
         '<div class="cloud-stack">'+mainButton('create','用本机进度开启')+button('join','连接已有存档','plus','sync-btn')+'</div>';
     }
     showLayer('cloud','<h2 id="modal-title">'+title+'</h2>'+content+'<p role="status" class="cloud-message">'+esc(error||message)+'</p>','cloud-sheet');
@@ -3017,12 +4410,18 @@ const $=s=>document.querySelector(s);
 const app=$('#app'),layer=$('#layer');
 const saveKey='star-sprout.grade-one.v1';
 let storeOK=true,view='map',popup='',toastTimer,round=null,helpMessage='';
-let profile={book:0,sound:true,talk:true,music:false,motion:true,progress:{},again:{},last:['',''],plots:{},seed:Math.floor(Math.random()*1048576)};
+let profile={book:0,sound:true,talk:true,music:false,motion:true,progress:{},again:{},last:['','','','',''],plots:{},tale:null,seed:Math.floor(Math.random()*1048576)};
 try{
   const prev=JSON.parse(localStorage.getItem(saveKey));
   if(prev?.progress&&prev.last&&prev.plots&&prev.again)profile={...profile,...prev};
 }catch{storeOK=false;}
+// 旧版只记两册。原地补齐空位，不改关卡种子和一年级的进度。
+if(!mainBooks.includes(profile.book))profile.book=0;
+profile.last=books.map((cs,i)=>i!==2&&cs.some(c=>c.levels.some(l=>l.id===profile.last[i]))?profile.last[i]:'');
+if(!Array.isArray(profile.tale)||profile.tale.length!==4||!profile.tale.every((v,i)=>comicPicks[i].includes(v)))profile.tale=null;
+profile.recent=recentBooks(profile);
 function save(fromCloud=false){
+  profile.recent=recentBooks(profile);
   try{localStorage.setItem(saveKey,JSON.stringify(profile));storeOK=true;}
   catch{if(storeOK)toast('浏览器没能保存进度，关掉页面前可以继续玩。');storeOK=false;}
   if(!fromCloud)cloud.saved();
@@ -3037,22 +4436,41 @@ const progress=c=>c.levels.filter(finished).length;
 const starCount=(list=levels)=>list.reduce((sum,l)=>sum+record(l).best,0);
 const earned=id=>progress(course[id])>0;
 const reviewList=()=>Object.keys(profile.again).filter(k=>levels.some(l=>l.steps.includes(k)));
+const bookLevels=b=>books[b].flatMap(c=>c.levels);
+const trainEarned=()=>[3,4].every(b=>bookLevels(b).every(finished));
+const guestName=id=>friends[hostId(id)];
+const prizeName=id=>id<16?friends[id]:souvenirs[id-16];
+const prizeIcon=id=>id<16?pet(id):souvenir(id-16);
 function nextFor(book){
   const resume=levelById[profile.resume];
   if(resume&&(course[resume.area].book===book||resume.area===15)&&record(resume).step)return resume;
   const list=books[book].flatMap(c=>c.levels),entry=levelById[profile.last[book]];
   if(entry&&record(entry).step)return entry;
   const i=entry?list.indexOf(entry):0;
-  return [...list.slice(i),...list.slice(0,i)].find(l=>!finished(l))||list[0];
+  const here=[...list.slice(i),...list.slice(0,i)].find(l=>!finished(l));
+  if(here)return here;
+  // 先接上本年级另一册。只玩二年级的孩子通关后留在自己的旅程里。
+  const remaining=book>=3?[book===3?4:3]:[book===0?1:0,3,4];
+  const follow=remaining.find(b=>bookLevels(b).some(l=>!finished(l)));
+  return follow===undefined?list[0]:nextFor(follow);
+}
+function visitBook(book){
+  if(profile.book!==book){profile.book=book;profile.resume='';save();}
+  mapScreen();readAloud(bookNames[book]+'，'+routes[book]+'！');
+}
+function visitGrade(first){
+  if([first,first+1].includes(profile.book))return;
+  visitBook(profile.recent[first===3?1:0]);
 }
 function nextAfter(l){
   const list=course[l.area].levels;
   const same=list.slice(l.index+1).concat(list.slice(0,l.index)).find(k=>!finished(k));
   if(same)return same;
   if(l.area===15)return null;
-  const path=levels.filter(k=>k.area<15),i=path.indexOf(l);
-  return path.slice(i+1).concat(path.slice(0,i)).find(k=>!finished(k));
+  const next=nextFor(course[l.area].book);
+  return finished(next)?null:next;
 }
+const travelLabel=(from,to)=>from<2&&to>=3?'去二年级':from<to?'去下册':'回上册';
 function cmd(action,label,html,cls='',data='',extra=''){
   return `<button class="${cls}" data-cmd="${action}" data-arg="${esc(data)}" aria-label="${esc(label)}" ${extra}>${html}</button>`;
 }
@@ -3095,6 +4513,7 @@ function flyItem(box,item,to,returning=false){
   if(animation)animation.onfinish=()=>travel.remove();else travel.remove();
 }
 function hideLayer(){
+  if(popup==='flower-watch')watchFlowers('close');
   cloud.onClose();
   layer.hidden=true;layer.innerHTML='';popup='';app.inert=false;
 }
@@ -3119,7 +4538,9 @@ function scene(name,html){
 }
 const tallPoints=[
   [74,71],[23,65.3],[69,55.8],[28,48.8],[69,42],[29,34.9],[75,24.4],
-  [26,72.5],[74,71.5],[29,56],[75,55.2],[26,42.7],[75,41.5],[26,28.6],[74,23.7]
+  [26,72.5],[74,71.5],[29,56],[75,55.2],[26,42.7],[75,41.5],[26,28.6],[74,23.7],null,
+  [26,73.3],[74,73.2],[25,56.9],[74,56.8],[27,41.2],[74,40.7],[27,24.7],[73,24.5],
+  [26,76.4],[74,75],[27,59.5],[73,59.3],[26,42.2],[74,42.3],[75,20.9]
 ];
 function mapScreen(){
   round=null;
@@ -3127,21 +4548,25 @@ function mapScreen(){
   const intro=curr===locations[0].levels[0]&&starCount(locations.flatMap(c=>c.levels))===0;
   const weak=reviewList().length;
   const done=locations.every(c=>c.levels.every(finished));
-  const message=done?'所有小岛都点亮啦！':intro?(book?'一起去海边寻宝吧！':'和我一起摘草莓吧！'):`去${course[curr.area].name}吧！`;
-  const tabs=cmd('book','一年级上册',icon('seed')+'上册','book-tab',0,`aria-pressed="${!book}"`)+cmd('book','一年级下册',icon('flower')+'下册','book-tab',1,`aria-pressed="${!!book}"`);
+  const first=book>=3?3:0,grade=first?'二年级':'一年级',destination=course[curr.area].book;
+  const crossing=done&&destination!==book&&destination!==2;
+  const invitation=['和我一起摘草莓吧！','一起去海边寻宝吧！','','飞行节就要开始啦！','赶上星光列车吧！'];
+  const message=crossing?'下一站，'+routes[destination]+'！':done?'这张地图点亮啦！':intro?invitation[book]:`去${course[curr.area].name}吧！`;
+  const grades=[0,3].map(i=>cmd('grade',bookNames[i].slice(0,3),bookNames[i].slice(0,3),'grade-tab',i,`aria-pressed="${i===first}"`)).join('');
+  const tabs=[first,first+1].map((i,k)=>cmd('book',bookNames[i],icon(k?'flower':'seed')+(k?'下册':'上册'),'book-tab',i,`aria-pressed="${i===book}"`)).join('');
   const nodes=locations.map(c=>{
     const active=c.id===curr.area&&!done,p=progress(c),full=p===c.levels.length;
     const no=full?icon('check'):c.no;
     const [px,py]=tallPoints[c.id];
     const attrs=`style="left:${c.point[0]}%;top:${c.point[1]}%;--px:${px}%;--py:${py}%"`;
-    const guest=p?`<span class="node-guest">${pet(c.id)}</span>`:'';
+    const guest=p?`<span class="node-guest">${prizeIcon(c.id)}</span>`:'';
     const label=`${guest}<span class="node-badge"><b>${no}</b><strong>${c.name}</strong>${full?`<i>${treasure(1)}</i>`:''}</span>${p>0&&!full?`<small class="node-meter"><i style="width:${p/c.levels.length*100}%"></i></small>`:''}`;
     return cmd('area',`${c.name}，${c.unit}，完成 ${p} 关`,label,'node '+(active?'active ':full?'complete ':'')+'node'+c.id,c.id,attrs);
   }).join('');
-  const dock=[['album','伙伴图鉴',13],['garden','我的花园',14],['area','游乐场',15]].map(([action,title,i])=>cmd(action,title,`${treasure(i)}<span>${title}</span>`,'dock-item',i)).join('');
-  const nextLabel=record(curr).step?'继续冒险':done?'再玩一次':intro?'开始冒险':'继续冒险';
-  scene('map',`<div class="map-wrap ${book?'sea':'spring'}"><div class="map-world">${particles(22)}${nodes}</div></div>
-    <header class="map-header"><h1 class="logo" aria-label="星芽数学岛 · 一年级"><span>一年级</span></h1><nav class="book-switch raised" aria-label="一年级数学">${tabs}</nav><div class="tools">${counter()}${soundButton()}${tool('settings','设置和成长记录','settings')}${weak?pill('review',`再练练 · ${weak}`,'redo','review-now'):''}</div></header>
+  const dock=[['album','伙伴图鉴',13],['garden','我的花园',14],['area','游乐场',15]].map(([action,title,i])=>cmd(action,i===13&&book>=3?'旅行纪念册':title,`${treasure(i)}<span>${i===13&&book>=3?'旅行纪念册':title}</span>`,'dock-item',i)).join('');
+  const nextLabel=crossing?travelLabel(book,destination):record(curr).step?'继续冒险':done?'再玩一次':intro?'开始冒险':'继续冒险';
+  scene('map',`<div class="map-wrap ${mapNames[book]}"><div class="map-world">${particles(22)}${nodes}</div></div>
+    <header class="map-header"><h1 class="logo" aria-label="星芽数学岛 · ${grade}"><span>${routes[book]}</span></h1><nav class="book-switch raised year${first}" aria-label="年级和册次">${grades}<i class="book-divider"></i>${tabs}</nav><div class="tools">${counter()}${soundButton()}${tool('settings','设置和成长记录','settings')}${weak?pill('review',`再练练 · ${weak}`,'redo','review-now'):''}</div></header>
     <div class="map-bottom">${cmd('hello',message,`${bunny()}<span class="speech">${message}</span>`,'guide-btn',message)}
     <nav class="dock" aria-label="小岛乐园">${dock}</nav>
     ${cmd('start',nextLabel,`${icon('play')}<span>${nextLabel}</span>`,'cta raised',curr.id)}</div>
@@ -3154,11 +4579,14 @@ function openArea(i,announce=true){
     const p=record(l);
     return cmd('start',`第${l.index+1}关 ${l.title}`,`<b class="level-index">${finished(l)?icon('check'):l.index+1}</b><span>${l.title}</span>${rating(p.best)}`,`level-tile ${finished(l)?'complete':''} ${l===suggest?'next':''}`,l.id);
   }).join('');
-  showLayer('area',`<div class="chapter-head"><div>${pet(i)}</div><div><p>${c.unit}</p><h2 id="modal-title">${c.name}</h2><div class="chapter-story">${line}${tool('sound','听故事','speak',line)}</div></div></div>
+  showLayer('area',`<div class="chapter-head"><div>${pet(hostId(i))}</div><div><p>${i===15?'':bookNames[c.book]+' · '}${c.unit}</p><h2 id="modal-title">${c.name}</h2><div class="chapter-story">${line}${tool('sound','听故事','speak',line)}</div></div></div>
     <div class="chapter-content"><div class="chapter-meta"><h3>选一关</h3>${paging()}${i===15?cmd('practice','数字练字本',icon('book')+'数字练字本','practice-link',1):''}<span>${icon('star')}${n} / ${c.levels.length} 关</span></div>
     <div class="level-tiles ${c.levels.length<5?'short':''}">${tiles}</div>
+    ${i===29&&profile.tale?pill('myComic','我的绘本','book','green'):''}
+    ${i===24?cmd('watch','一分钟花钟',icon('flower')+'一分钟花钟','practice-link'):''}
+    ${[17,18,22,23,25,26,15].includes(i)?cmd('rhymes','乘法口诀表',icon('star')+'乘法口诀表','practice-link'):''}
     ${i===7||i===15?`<div class="studio-links">${cmd('artMode','七巧板画室',icon('flower')+'七巧板画室','practice-link','tiles')}${cmd('artMode','点点画',icon('star')+'点点画','practice-link','dots')}</div>`:''}</div>`,'chapter');
-  if(announce)readAloud(`${friends[i]}说，${line}`);
+  if(announce)readAloud(`${guestName(i)}说，${line}`);
 }
 let writing=null;
 function openWriting(n){
@@ -3203,7 +4631,7 @@ function progressScreen(book=profile.book){
   const seen=records.reduce((n,p)=>n+p.seen,0),independent=records.reduce((n,p)=>n+p.independent,0);
   const summary=seen?`本页闯关完成 ${seen} 次挑战，其中 ${independent} 次没答错也没看提示。复习另算。`:'每关有三个挑战。点任意一行可直接玩。';
   showLayer('progress',`<h2 id="modal-title">成长记录</h2><div class="progress-head"><b>过关 ${levels.filter(finished).length} / ${levels.length}</b>${weak?pill('review',`再练练 · ${weak}`,'redo','green'):''}</div>
-    <div class="record-tabs">${['上册','下册','游乐场'].map((t,i)=>cmd('progress',t,t,i===book?'chosen':'',i)).join('')}${paging()}</div>
+    <div class="record-tabs">${[0,1,3,4,2].map(i=>cmd('progress',bookNames[i],i===2?'游乐场':bookNames[i][0]+bookNames[i][3],i===book?'chosen':'',i)).join('')}${paging()}</div>
     <p class="status-info">${summary}答错过或看过提示的题，独立答对后移出复习。</p>
     <div class="progress-rows">${rows}</div>`,'progress-sheet');
 }
@@ -3223,9 +4651,28 @@ const postcards=[
   '我们帮圆圆找回了最后一页。故事的结尾写着，最厉害的侦探，总会回头检查一次。',
   '糖糖把小票折成一只纸鹤。送给今天最细心的小店长，明天也欢迎你来玩！',
   '星星驮着我飞过云朵。往下一看，每一个我们去过的地方，都变成了夜空里的一朵烟花。',
-  '栗子和我坐上草莓摩天轮。我们约好，转到最高处时，就一起向远处的朋友挥手。'
+  '栗子和我坐上草莓摩天轮。我们约好，转到最高处时，就一起向远处的朋友挥手。',
+  '莓莓在小篮子底下找到了一颗花火。原来你在彩云王宫许的愿，真的飞到了秋天！',
+  '布丁第一次种出了方方正正的花田。他说，下次想请你来设计一片心形的。',
+  '松鼠果果把馅饼分成一样多的几份，还另外烤了一只，留给第一个来帮忙的你。',
+  '可可在校门口立起了一块方向牌。现在就算是第一次来的朋友，也能走到彩带桥。',
+  '团团量了好多次。最后一根彩带刚好够在桥头打一个漂亮的蝴蝶结。',
+  '桃桃用自己的小蹄子量路，我用自己的脚量路。我们量的步数不同，走过的路却一样长。',
+  '金宝把灯串了起来。每唱一句口诀，木马就转过一片新风景。',
+  '风把气球轻轻托起来。脚下的海岛变成了一朵蓝色的花，远处的雪地里传来了汽笛声。',
+  '阿蓝早早调好了小闹钟。它说，和好朋友约好的事，一分钟也不想错过。',
+  '船长把最后几件小礼物装进一只新盒。多带一只箱子，就能让每个孩子都收到礼物。',
+  '泡泡把姜饼做成了小火车。每节车厢都一样长，再接一节，香气也跟着跑得更远。',
+  '豆豆把最后一盏灯挂到了最高的树枝。一万盏小灯，就像一万颗小星星。',
+  '章鱼博士收起八支笔，仔细验算了一次。今天的信，都可以放心出发啦！',
+  '糖糖合上画册，问我故事里最喜欢谁。我说，最喜欢那个想出了结尾的你。',
+  '春天我们一起数到三，冬天我们一起数到了一万。星光列车把四季的朋友都送回了你的花园。'
 ];
 function photo(id){
+  if(id>=16){
+    const c=course[id],world=mapNames[c.book];
+    return `<div class="photo voyage-photo" role="img" aria-label="${c.name}的纪念照" style="--scene:var(--${world});--x:${c.point[0]}%;--y:${Math.max(0,c.point[1]-15)}%">${pet(hostId(id))}${prizeIcon(id)}</div>`;
+  }
   const cell=id%4;
   return `<div class="photo" role="img" aria-label="${course[id].name}的纪念照" style="--photo:var(--memories${Math.floor(id/4)});--x:${cell%2*100}%;--y:${Math.floor(cell/2)*100}%"></div>`;
 }
@@ -3234,22 +4681,33 @@ function memoryScreen(id){
   if(progress(c)!==c.levels.length){openArea(id);return;}
   showLayer('memory',`<h2 id="modal-title">${c.name}的来信</h2>${photo(id)}
     <div class="letter">${tool('sound','读信','speak',postcards[id])}<p>${postcards[id]}</p></div>
-    <div class="modal-buttons">${pill('album','回图鉴','book')}${pill('area','再去玩','play','green',id)}</div>`,'memory');
+    <div class="modal-buttons">${pill('album','回图鉴','book','',id>=16?2:1)}${id===29&&profile.tale?pill('myComic','我的绘本','flower'):''}${pill('area','再去玩','play','green',id)}</div>`,'memory');
   readAloud(postcards[id]);
 }
-function album(){
-  const count=course.filter(c=>earned(c.id)).length;
-  const entries=course.map(c=>cmd(progress(c)===c.levels.length?'memory':'area',`${friends[c.id]}，${c.name}`,`${pet(c.id)}<b>${friends[c.id]}</b><small>${progress(c)===c.levels.length?'看纪念照':earned(c.id)?'去找它玩':c.name}</small>`,earned(c.id)?'sticker':'sticker hidden-pet',c.id)).join('');
-  showLayer('album',`<h2 id="modal-title">伙伴图鉴　<small>${count} / ${course.length}</small></h2>
-    <p>每处过一关交朋友，全部过关收纪念照！</p><div class="album-grid">${entries}</div>
+function album(year=profile.book>=3?2:1){
+  const second=year===2,list=course.filter(c=>(c.id>=16)===second);
+  const count=list.filter(c=>earned(c.id)).length;
+  const entries=list.map(c=>cmd(progress(c)===c.levels.length?'memory':'area',`${prizeName(c.id)}，${c.name}`,`${prizeIcon(c.id)}<b>${prizeName(c.id)}</b><small>${progress(c)===c.levels.length?'看纪念照':earned(c.id)?'去找它玩':c.name}</small>`,earned(c.id)?'sticker':'sticker hidden-pet',c.id)).join('');
+  const bonus=second?cmd(trainEarned()?'garden':'progress','星光列车',`${souvenir(15)}<b>星光列车</b><small>${trainEarned()?'去花园':'通关二年级'}</small>`,trainEarned()?'sticker':'sticker hidden-pet'):'';
+  showLayer('album',`<h2 id="modal-title">${second?'旅行纪念册':'伙伴图鉴'}　<small>${count+Number(second&&trainEarned())} / 16</small></h2>
+    <div class="record-tabs album-tabs">${['一年级伙伴','二年级纪念品'].map((v,i)=>cmd('album',v,v,year===i+1?'chosen':'',i+1)).join('')}</div>
+    <p>${second?'每站过一关收纪念品，全过关收来信！':'每处过一关交朋友，全部过关收纪念照！'}</p><div class="album-grid">${entries}${bonus}</div>
     <div class="modal-buttons">${pill('garden','去花园','seed','green')}${pill('progress','成长记录','book')}${paging()}</div>`,'album');
+}
+function myComic(){
+  if(!profile.tale)return;
+  const sentence=comicLine(profile.tale);
+  showLayer('myComic',`<h2 id="modal-title">我的礼物小书</h2>${comicBook(profile.tale,true)}
+    <p>${sentence}</p><div class="modal-buttons">${pill('speak','听故事','sound','',sentence)}${pill('start','再编一本','book','green','29-1')}</div>`,'comic-modal');
+  readAloud(sentence);
 }
 let gardenTool='bunny',gardenTab='pet';
 const plants=[6,10,11,0,2,3,4,5,8,14,15,1],thresholds=[0,1,3,5,9,14,20,30,40,55,75,100];
 function stamp(key){
   if(key==='bunny')return bunny();
   if(key==='erase')return icon('undo');
-  return key[0]==='p'?pet(+key.slice(1)):treasure(+key.slice(1));
+  if(key==='train')return souvenir(15);
+  return key[0]==='p'?prizeIcon(+key.slice(1)):treasure(+key.slice(1));
 }
 function fitStamps(){
   const bar=$('.stamps');
@@ -3265,11 +4723,11 @@ function fitStamps(){
 window.addEventListener('resize',fitStamps);
 function garden(){
   const count=starCount();
-  const tools=gardenTab==='pet'?['bunny',...course.filter(c=>earned(c.id)).map(c=>'p'+c.id)]:plants.filter((_,i)=>count>=thresholds[i]).map(i=>'i'+i);
+  const tools=gardenTab==='pet'?['bunny',...course.slice(0,16).filter(c=>earned(c.id)).map(c=>'p'+c.id)]:gardenTab==='trip'?[...course.slice(16).filter(c=>earned(c.id)).map(c=>'p'+c.id),...(trainEarned()?['train']:[])]:plants.filter((_,i)=>count>=thresholds[i]).map(i=>'i'+i);
   const upcoming=thresholds.findIndex(n=>count<n);
-  const tip=gardenTab==='pet'?'选一个伙伴，点草地请它来玩！':upcoming<0?'所有装饰都收齐啦！':`再集 ${thresholds[upcoming]-count} 颗星，得到${items[plants[upcoming]]}！`;
+  const tip=gardenTab==='trip'?(tools.length?'把旅行带回的纪念品摆进花园吧！':'去二年级过一关，带回第一件纪念品吧！'):gardenTab==='pet'?'选一个伙伴，点草地请它来玩！':upcoming<0?'所有装饰都收齐啦！':`再集 ${thresholds[upcoming]-count} 颗星，得到${items[plants[upcoming]]}！`;
   const stamps=tools.map(key=>{
-    const name=key==='bunny'?'芽芽':key[0]==='p'?friends[+key.slice(1)]:items[+key.slice(1)];
+    const name=key==='bunny'?'芽芽':key==='train'?'星光列车':key[0]==='p'?prizeName(+key.slice(1)):items[+key.slice(1)];
     return cmd('tool',name,stamp(key),'stamp '+(gardenTool===key?'chosen':''),key,`title="${name}"`);
   }).join('');
   const plots=range(21).map(i=>{
@@ -3277,13 +4735,14 @@ function garden(){
     return cmd('place',`花园位置 ${i+1}`,key?stamp(key):icon('plus'),`plot ${key?'planted':''}`,i);
   }).join('');
   scene('garden',`<header class="bar">${backToMap()}<h2 class="screen-title">我的花园</h2><div class="tools">${counter()}${soundButton()}</div></header>
-    ${particles()}<div class="garden-plot">${plots}</div><div class="garden-footer"><p>${tip}</p><div class="garden-palette"><div>${['伙伴','装饰'].map((label,i)=>cmd('palette',label,label,(gardenTab==='pet')===!i?'chosen':'',i)).join('')}</div>
+    ${particles()}<div class="garden-plot">${plots}</div><div class="garden-footer"><p>${tip}</p><div class="garden-palette"><div>${['伙伴','装饰','旅行'].map((label,i)=>cmd('palette',label,label,['pet','plant','trip'][i]===gardenTab?'chosen':'',i)).join('')}</div>
     ${cmd('slide','往左翻',icon('back'),'palette-arrow',-1,'hidden')}
     <div class="stamps">${stamps}</div>
     ${cmd('slide','往右翻',icon('arrow'),'palette-arrow',1,'hidden')}${cmd('tool','收起',icon('undo')+'收起','eraser '+(gardenTool==='erase'?'chosen':''),'erase')}</div></div>`);
   fitStamps();
 }
 function putInGarden(i){
+  if(!gardenTool){toast('去二年级冒险，收集纪念品吧！');return;}
   if(gardenTool==='erase')delete profile.plots[i];
   else {
     if(!gardenTool.startsWith('i'))for(const id in profile.plots)if(profile.plots[id]===gardenTool)delete profile.plots[id];
@@ -3313,8 +4772,8 @@ function playTools(){
   const {i,c,l,review}=round;
   let mission='';
   if(!review&&!i&&!l.index){
-    const who=friends[c.id];
-    mission=cmd('speak',`听${who}的心愿`,`${pet(c.id)}<span><b>${who}</b>${c.story}</span>`,'mission',`${who}说，${c.story}`);
+    const who=guestName(c.id);
+    mission=cmd('speak',`听${who}的心愿`,`${pet(hostId(c.id))}<span><b>${who}</b>${c.story}</span>`,'mission',`${who}说，${c.story}`);
   }
   return `${cmd('hint','芽芽提示',`${bunny(2)}<span>${icon('light')}提示</span>`,'hint-button')}<div class="feedback" aria-live="polite">${mission}</div>${tool('redo','这题重来','reset','','retry')}`;
 }
@@ -3325,9 +4784,9 @@ function startChallenge(){
   }
   const q=makeTask(r.list[r.i],r.seed+r.i*79),s=freshBoard();
   Object.assign(r,{q,s,usedHelp:false,gotFriend:false,gotAll:false});
-  const bg=q.kind==='hop'||q.kind==='order'?'pond':r.c.id===13?'shop':r.c.book===1?'beach':r.c.id===0?'berry':'garden';
+  const bg=r.c.book===3?'valley':r.c.book===4?'snow':q.kind==='hop'||q.kind==='order'?'pond':r.c.id===13?'shop':r.c.book===1?'beach':r.c.id===0?'berry':'garden';
   const caption=r.review?'再练练':r.l.title;
-  scene('play',`<section class="play-scene bg-${bg} type-${q.kind}">
+  scene('play',`<section class="play-scene bg-${bg} ${r.c.id>=16?'second-play':''} type-${q.kind}">
     <header class="bar">${backToMap()}${pill('lessons',caption,'list','level-name',r.c.id)}
       <div class="tools"><div class="task-meter raised">${rating(r.i,r.list.length)}</div>${soundButton()}</div></header>
     <div class="prompt-bubble">${readButton('听题目')}<h2>${esc(q.ask)}</h2></div>
@@ -3345,6 +4804,7 @@ function renderBoard(){
 }
 function registerStep(){
   const r=round,{l,c,q,s}=r,clean=!r.usedHelp&&!s.mistakes;
+  if(q.kind==='comicMake')profile.tale=s.selected.slice();
   if(clean)delete profile.again[q.code];
   else profile.again[q.code]=true;
   if(!r.review){
@@ -3395,6 +4855,7 @@ function attempt(action,v,el){
   renderBoard();
   if(action==='select'&&from&&(q.kind==='hop'||q.kind==='order')&&result.status!=='wrong')jump(q,from);
   if(action==='select'&&s.selected.length!==selected){
+    if(q.kind==='shareOut'&&s.selected.length>selected)flyItem($('.share-stock')?.getBoundingClientRect(),7,$('.diner[data-n="'+v+'"]'));
     if(q.kind==='pick')flyItem(box,q.item,$('.basket'),s.selected.length<selected);
     if(q.kind==='match')flyItem(box,7,$('.dish>span:nth-child('+Math.min(s.selected.length>selected?s.selected.length:selected,q.n)+')'),s.selected.length<selected);
     if(q.kind==='split')flyItem(box,2,$('.receiver'));
@@ -3416,15 +4877,17 @@ function attempt(action,v,el){
 function winScreen(){
   const r=round;
   const n=nextAfter(r.l);
-  const final=levels.filter(l=>l.area<15).every(finished)&&!r.review&&r.c.id!==15;
-  const title=r.review?'练习完成！':final&&r.gotAll?'点亮两座岛！':r.gotAll?`${r.c.name}点亮啦！`:r.gotFriend?'交到新朋友啦！':'闯关成功！';
-  const message=r.review?(reviewList().length?'认真想过的题，下次再来试试吧！':'今天的复习都完成啦！'):r.gotAll?r.c.ending:r.gotFriend?`${friends[r.c.id]}来花园找你玩啦！`:r.newPlant>=0?`获得花园装饰“${items[plants[r.newPlant]]}”！`:`${r.l.title}完成啦！你点亮了 ${progress(r.c)} / ${r.c.levels.length} 关。`;
-  const next=r.review?(reviewList().length?pill('review','再练练','redo','green'):''):n?pill('start','下一关','play','green',n.id):pill('album','看图鉴','book','green');
-  scene('win',`<section class="win-room ${r.c.book===1?'bg-beach':'bg-garden'}">
-    <div class="win-card ${r.gotAll?'won-photo':''}"><div class="prize">${r.gotAll?cmd('memory','打开纪念照',photo(r.c.id)+'<b>读来信</b>','prize-photo',r.c.id):r.review?bunny(1):pet(r.c.id)}</div>
+  const second=r.c.id>=16;
+  const final=!r.review&&r.c.id!==15&&(second?trainEarned():levels.filter(l=>l.area<15).every(finished));
+  const travel=n&&course[n.area].book!==r.c.book;
+  const title=r.review?'练习完成！':final&&r.gotAll?(second?'星光列车到家啦！':'点亮两座岛！'):r.gotAll?`${r.c.name}点亮啦！`:r.gotFriend?(second?'收到纪念品啦！':'交到新朋友啦！'):'闯关成功！';
+  const message=r.review?(reviewList().length?'认真想过的题，下次再来试试吧！':'今天的复习都完成啦！'):final&&r.gotAll&&second?'二年级两册都完成了！去花园的“旅行”里摆上星光列车吧！':r.gotAll?r.c.ending:r.gotFriend?(second?`带着${prizeName(r.c.id)}，去花园的“旅行”里看看吧！`:`${friends[r.c.id]}来花园找你玩啦！`):r.newPlant>=0?`获得花园装饰“${items[plants[r.newPlant]]}”！`:`${r.l.title}完成啦！你点亮了 ${progress(r.c)} / ${r.c.levels.length} 关。`;
+  const next=r.review?(reviewList().length?pill('review','再练练','redo','green'):''):n?pill('start',travel?travelLabel(r.c.book,course[n.area].book):'下一关','play','green',n.id):pill('album',second?'看纪念册':'看图鉴','book','green');
+  scene('win',`<section class="win-room ${['bg-garden','bg-beach','bg-garden','bg-valley','bg-snow'][r.c.book]}">
+    <div class="win-card ${r.gotAll?'won-photo':''}"><div class="prize">${r.gotAll?cmd('memory','打开纪念照',photo(r.c.id)+'<b>读来信</b>','prize-photo',r.c.id):r.review?bunny(1):prizeIcon(r.c.id)}</div>
     <h2>${title}</h2>${rating(r.list.length,r.list.length)}<p>${message}</p>
     <div class="modal-buttons">${backToMap()}${pill('garden','去花园','seed')}${next}</div>
-    ${n&&!r.review?`<small>下一关　${course[n.area].name} · ${n.title}</small>`:''}</div></section>`);
+    ${n&&!r.review?`<small>${travel?bookNames[course[n.area].book]:'下一关'}　${course[n.area].name} · ${n.title}</small>`:''}</div></section>`);
   chime('win');burst($('.prize'),true);readAloud(title+message);
 }
 function dispatch(cmdName,arg,el,event){
@@ -3436,7 +4899,8 @@ function dispatch(cmdName,arg,el,event){
       updatePages();break;
     }
     case 'map':mapScreen();break;
-    case 'book':profile.book=+arg;profile.resume='';save();mapScreen();readAloud(+arg?'一年级下册，海岛寻宝！':'一年级上册，森林探险！');break;
+    case 'grade':visitGrade(+arg);break;
+    case 'book':visitBook(+arg);break;
     case 'area':case 'lessons':openArea(+arg);break;
     case 'start':cloud.startAt(arg);break;
     case 'settings':settings();break;
@@ -3459,15 +4923,22 @@ function dispatch(cmdName,arg,el,event){
     case 'retry':restoreFooter();break;
     case 'reset':attempt('reset',0,el);break;
     case 'next':if(round?.s.solved){round.i++;if(round.i>=round.list.length)winScreen();else startChallenge();}break;
-    case 'album':album();break;
+    case 'album':album(arg==='1'||arg==='2'?+arg:undefined);break;
+    case 'myComic':myComic();break;
     case 'memory':memoryScreen(+arg);break;
     case 'artMode':startStudio(arg);break;
     case 'paint':case 'artTool':case 'tile':case 'ink':artAction(cmdName,arg,event,el);break;
+    case 'rhymes':rhymeBook(+arg);break;
+    case 'watch':watchFlowers(arg);break;
     case 'practice':openWriting(+arg);break;
     case 'progress':progressScreen(arg===''?profile.book:+arg);break;
     case 'review':startReview();break;
     case 'garden':garden();break;
-    case 'palette':gardenTab=+arg?'plant':'pet';gardenTool=+arg?'i6':'bunny';garden();break;
+    case 'palette':{
+      gardenTab=['pet','plant','trip'][+arg];
+      const first=course.slice(16).find(c=>earned(c.id));
+      gardenTool=['bunny','i6',first?'p'+first.id:''][+arg];garden();break;
+    }
     case 'slide':{
       const bar=$('.stamps');
       bar.scrollLeft+=Number(arg)*Math.max(bar.clientWidth*.8,bar.firstElementChild.offsetWidth);
@@ -3491,6 +4962,9 @@ document.addEventListener('click',e=>{
     if(!['next','hint','reset','place'].includes(command))chime();
     dispatch(command,arg,el,e);
   }
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&flowerWatch&&flowerWatch.start!==null)watchFlowers('toggle');
 });
 document.addEventListener('pointermove',previewArt);
 document.addEventListener('keydown',e=>{
