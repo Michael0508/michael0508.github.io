@@ -417,6 +417,44 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 @media(max-aspect-ratio:11/10){
  .node-guest{width:2.91em;transform:translateX(-26%)}
 }
+/* 矮屏把照片和来信并排，给选关、翻页和返回按钮留出位置。 */
+@media(max-height:520px) and (min-aspect-ratio:11/10){
+ .memory{display:grid;grid-template-columns:43% 1fr;width:min(49em,92vw);padding:.75em 1em .96em;gap:.54em 1em;justify-items:center}
+ .memory h2,.memory .modal-buttons{grid-column:1/-1}
+ .memory h2{font-size:1.35em}
+ .memory .photo{width:min(100%,70dvh)}
+ .letter{flex-direction:column;gap:.5em}
+ .chapter-head>div:first-child{width:auto}
+ .chapter-head .friends{font-size:15dvh}
+ .chapter-head{padding:.6em 3em .6em 1em}
+ .chapter-content{padding:.5em 1em .85em}
+ .chapter-meta{margin-bottom:.35em}
+ .level-tile{font-size:13px;padding:.42em .45em}
+ .node{font-size:clamp(12px,1.75vw,15px)}
+ .node:before{inset:-.45em -.2em}
+ .node-guest{width:2.55em}
+ .dock{left:45%;gap:1.4vw}
+ .dock-item{flex-direction:row;font-size:clamp(12px,1.7vw,14px)}
+ .dock-item .sprite{font-size:2.65em;z-index:1}
+ .dock-item span{margin:0 0 0 -.58em;padding-left:.76em}
+ .cta{font-size:clamp(15px,2.35vw,19px)}
+}
+@media(max-height:445px) and (min-aspect-ratio:11/10){
+ .win-card{padding:.62em 1.1em .9em;gap:.32em;font-size:14px}
+ .win-card h2{font-size:1.32em}
+ .win-card .modal-buttons{margin-top:.16em}
+ .win-card .pill{min-height:37px;font-size:14px}
+ .prize-photo{width:45dvh}
+}
+@media(max-height:540px) and (max-aspect-ratio:11/10){
+ .memory{padding:.66em .58em .9em;gap:.52em;width:95vw}
+ .memory .photo{width:min(100%,60dvh)}
+ .memory .letter{flex-direction:row;gap:.62em;font-size:14px}
+ .memory .modal-buttons{gap:.45em}
+ .memory .pill{font-size:13px;padding:0 .65em}
+ .memory .pill .ico{display:none}
+ .garden-plot{top:19%;height:49%}
+}
 
 /* 题面上方只保留任务、朗读和进度。操作区用同一基准适配不同屏幕。 */
 .play-scene{position:absolute;inset:0;--a:min(2.02vw,3.15dvh);--pad:clamp(12px,1.4vw,36px);background-position:center;isolation:isolate}
@@ -864,11 +902,16 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .target-box.row:has(:nth-child(6)){font-size:.88em}
 }
 @media(max-height:480px) and (min-aspect-ratio:11/10){
+ .play-footer:has(.on){gap:.55em;padding-right:0;font-size:clamp(13px,3.65dvh,16px)}
+ .feedback.on{max-width:none}
+ .explain{gap:.44em;padding:.29em .64em;line-height:1.26}
  .prompt-bubble{font-size:clamp(14px,4.2dvh,19px);min-height:0;padding:.12em .77em .12em .27em}
  .prompt-bubble .listen{min-width:clamp(27px,8.3dvh,36px);min-height:clamp(27px,8.3dvh,36px)}
 }
 @media(max-height:500px) and (max-aspect-ratio:11/10){
  .prompt-bubble{font-size:clamp(14px,3.3dvh,16px);padding:.16em .6em .16em .3em}
+ .play-footer .explain{display:block;font-size:13px;padding:.38em .58em;line-height:1.3}
+ .explain b{margin-right:.3em}
 }
 @media(max-aspect-ratio: 11/10) and (min-aspect-ratio: 3/4){
  .arena{gap:.84em;padding:.7em .6em 1em}
@@ -992,6 +1035,24 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 }
 .digit-slot{display:grid;justify-items:center;gap:.38em}
 .digit-slot .mark{width:2em;height:2.13em;font-size:2em;background:#def6e4;border-color:#76c596;box-shadow:0 .11em #5ca886}
+@media(max-height:650px){
+ .practice{padding:.7em .62em 1em;gap:.46em}
+ .practice .digit-row,.practice .paper,.practice .modal-buttons{margin:0}
+ .practice .paper{font-size:min(3.8vw,2.5dvh)}
+ .practice .trace-area:not(.wide){width:13.2em}
+ .practice .writing-note{font-size:14px}
+}
+@media(max-height:530px) and (min-aspect-ratio:11/10){
+ .practice{display:grid;width:min(53em,94vw);grid-template-columns:1fr min(42vw,64dvh);justify-items:center;font-size:clamp(14px,1.9vw,16px)}
+ .practice .digit-row{max-width:18em}
+ .practice .paper{grid-column:2;grid-row:1/4;font-size:min(3.62dvh,1.83vw)}
+ .practice .paper:has(.wide){font-size:min(2.8dvh,1.65vw);margin-top:1.3em}
+ .practice .modal-buttons{grid-column:1/-1}
+}
+@media(max-height:455px) and (max-aspect-ratio:11/10){
+ .practice{gap:.33em}
+ .practice .trace-area:not(.wide){width:11.6em}
+}
 
 /* 自由创作，预览和落笔用同一个坐标系。 */
 .studio-links,.art-message,.art-tabs,.art-desk,.art-shelf,.ink-row{display:flex;align-items:center;justify-content:center}
@@ -1060,6 +1121,19 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .art-key{font-size:.9em;min-height:39px}
  .art-key .ico{width:1em}
 }
+@media(max-height:520px) and (min-aspect-ratio:11/10){
+ .studio-links{margin-top:.55em}
+}
+@media(max-height:490px) and (max-aspect-ratio:11/10){
+ .art-desk{gap:3dvh}
+ .art-paper{width:52dvh}
+ .art-room .art-shelf{padding:.5em;gap:.54em}
+ .tile-tools button{height:2.85em}
+}
+@media(max-height:410px) and (min-aspect-ratio:11/10){
+ .art-room{font-size:13px}
+ .art-paper{width:min(61vw,89dvh)}
+}
 
 /* 家长设置沿用岛上的奶油纸卡和大按钮。 */
 .sync-controls,.cloud-actions,.cloud-buttons,.cloud-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.86em .72em}
@@ -1108,6 +1182,12 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
   .code-key{height:36px;min-height:36px}
   .settings:has(.sync-controls) .toggles{grid-template-columns:1fr 1fr;gap:0 1em;margin:.2em 0 .5em}
   .settings:has(.sync-controls){width:min(36em,92vw)}
+}
+@media(max-height:500px){
+  .cloud-sheet:has(#cloud-code){gap:.38em;padding:.58em .75em .94em}
+  .code-keys{gap:.42em}
+  .code-key{min-height:36px;height:36px}
+  #cloud-code{padding-block:.28em}
 }
 
 /* 四季地图、年级入口与旅行纪念品 */
@@ -1425,7 +1505,7 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 .tale-items .sprite{font-size:1.44em}
 .make-story .answer-keys .sprite{font-size:1.72em}
 .comic-modal{text-align:center;gap:.88em;align-items:center}
-.comic-modal .story-panels{font-size:min(3.13vw,1.22em)}
+.comic-modal .story-panels{font-size:min(3.13vw,1.22em,27px)}
 @media(max-aspect-ratio:11/10){
  .autumn{--portrait:var(--autumnTall)}
  .winter{--portrait:var(--winterTall)}
@@ -1509,6 +1589,21 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .second-play .prompt-bubble{font-size:4.38vw}
  .answer-keys.wordy .y-key{max-width:29cqw;font-size:1.03em}
  .second-play .explain{font-size:3.75vw;padding:.44em .54em}
+}
+@media(max-height:540px) and (max-aspect-ratio:11/10){
+ .node:before{inset:-1.45em -.1em -.28em}
+ .guide-btn{bottom:calc(8dvh + 25px);margin-bottom:0;left:1.5em}
+ .guide-btn .sprite{font-size:8.9dvh}
+ .guide-btn .speech{margin-bottom:.1em;padding:.3em .75em .3em 1.15em}
+}
+@media(max-height:555px) and (min-aspect-ratio:11/10){
+ .rhyme-book{gap:.16em;padding:.72em}
+ .map-header .review-now{position:fixed;top:49dvh;right:1.2vw;font-size:12px;min-height:32px;padding:0 .52em}
+}
+@media(max-height:490px){
+ .comic-modal{padding:.8em 1em 1em;gap:.56em}
+ .comic-modal .modal-buttons{margin-top:0}
+ .comic-modal .story-panels{font-size:min(3.13vw,4.85dvh)}
 }
 </style>
 </head>
