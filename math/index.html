@@ -822,7 +822,7 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .graphics .option,.piece{width:3.4em}
  .graphics.size5 .option{width:3.1em}
  .graphics.size3 .option{width:4em}
- .visual>.shape{width:10.3em}
+ .visual>.shape{width:min(10.3em,24dvh)}
  .visual.compact>.shape{width:7.88em}
  .bar-model{width:94%}
  .type-order .stone{font-size:1.66em}
@@ -862,6 +862,13 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
  .coin{width:3.45em;height:3.45em}
  .money-list{font-size:1.16em}
  .target-box.row:has(:nth-child(6)){font-size:.88em}
+}
+@media(max-height:480px) and (min-aspect-ratio:11/10){
+ .prompt-bubble{font-size:clamp(14px,4.2dvh,19px);min-height:0;padding:.12em .77em .12em .27em}
+ .prompt-bubble .listen{min-width:clamp(27px,8.3dvh,36px);min-height:clamp(27px,8.3dvh,36px)}
+}
+@media(max-height:500px) and (max-aspect-ratio:11/10){
+ .prompt-bubble{font-size:clamp(14px,3.3dvh,16px);padding:.16em .6em .16em .3em}
 }
 @media(max-aspect-ratio: 11/10) and (min-aspect-ratio: 3/4){
  .arena{gap:.84em;padding:.7em .6em 1em}
@@ -1253,8 +1260,9 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 .year-board .ok-btn{font-size:1.17em;min-height:2.46em}
 .year-board .ico{font-size:.88em}
 .fruit-tray{display:flex;justify-content:center;gap:.22em;flex-wrap:wrap;max-width:28em;background:#f8e3ae;border:.15em solid #e8bd68;box-shadow:0 .23em #c48845;border-radius:1.3em;padding:.4em .6em}
-.fruit-slot{position:relative;display:grid;place-items:center;width:2.43em;height:2.72em}
+.fruit-slot{position:relative;display:grid;grid-template-columns:100%;place-items:center;width:2.43em;height:2.72em}
 .orchard-fruit{display:block;width:100%;line-height:0}
+.orchard-fruit svg{display:block;width:100%}
 .orchard-fruit.tiny{width:60%}
 .fruit-slot.now{background:#fff9bd;border-radius:50%;box-shadow:0 0 0 .18em #f39b21,0 0 1.1em .35em white;scale:1.08}
 .fruit-slot.packed{opacity:.16}
@@ -1299,7 +1307,7 @@ button,nav,.tools,.bar,.group,.modal-buttons,.raised,.book-tab,.rating,.pill,.to
 .pack-cart{min-height:3em}
 .pack-cart>span{position:relative;font-size:2.32em;line-height:1}
 .pack-cart b{position:absolute;inset:auto -.17em -.04em auto;font-size:.46em;background:#fffbe5;border-radius:1em;min-width:1.36em;border:1px solid #c38041}
-.compass-rose{display:flex;align-items:center;justify-content:center;gap:.85em;height:100%}
+.compass-rose{display:flex;align-items:center;justify-content:center;gap:.85em;width:100%;height:100%}
 .compass-rose svg{height:98%;max-width:68cqw}
 .compass-rose strong{max-width:6em;line-height:1.65;color:#334ca2}
 .campus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.38em;position:relative}
@@ -2816,6 +2824,7 @@ function playAction(q,s,action,value){
       if(value!==q.answer[s.step])return fail(hintText(q,s));
       if(q.kind==='basketSort')return advance(s.step+1+' 个放好啦！');
       if(q.kind==='ruler')return advance('从这里开始，往右数格子。');
+      if(q.pic?.[0]==='fruit'&&s.step+1<q.answer.length)s.counted=[];
       return advance(q.prompts?.[s.step+1]||'');
     }
     case 'sow':case 'boxUp':{
